@@ -16,7 +16,7 @@
         </svg>
       </div>
 
-      <div class="flex flex-col lg:flex-row justify-between items-end gap-[170px] md:gap-6 z-10">
+      <div class="flex flex-col lg:flex-row justify-between items-end gap-[150px] md:gap-6 z-10">
         <div class="flex flex-col items-start gap-8 md:gap-16 w-full lg:max-w-[600px]">
           <nav class="flex flex-col md:flex-row items-start md:items-center gap-5 md:gap-14 text-[20px] md:text-[24px] text-white">
             <NuxtLink :to="localePath('/careers')" class="hover:text-[#0043FF] transition-colors">
@@ -34,16 +34,22 @@
 
           <div class="flex flex-col gap-1 text-[16px] md:text-[20px] text-[#D9DDE8] leading-[1.5]">
             <p>{{ $t('footer.locations') }}</p>
-            <p class="hover:text-white transition-colors cursor-pointer">business@adsmarch.com</p>
-            <p>010-6295 6881</p>
+            <a href="mailto:business@adsmarch.com" class="hover:text-[#0043FF] transition-colors cursor-pointer">business@adsmarch.com</a>
+            <a href="tel:01062956881" class="hover:text-[#0043FF] transition-colors cursor-pointer">010-6295 6881</a>
           </div>
 
-          <div class="flex gap-1 sm:gap-5 text-[14px] md:text-[16px] text-[#D9DDE8]"
-          :class="locale === 'en' ? 'flex-col items-start' : 'flex-col sm:flex-row items-start sm:items-center sm:gap-5'">
-            <p>{{ $t('footer.copyright') }}</p>
-            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="hover:underline">
-              {{ $t('footer.icp') }}
-            </a>
+          <div class="text-[14px] md:text-[16px] text-[#D9DDE8]"
+          >
+            <p class="mb-2">{{ $t('footer.copyright') }}</p>
+            <div class="flex gap-1 sm:gap-5"
+            :class="locale === 'en' ? 'flex-col items-start' : 'items-start sm:items-center gap-5'">
+              <nuxt-link to="/privacy-policy" class="hover:text-[#0043FF] transition-colors">
+                {{ $t('footer.privacyPolicy') }}
+              </nuxt-link>
+              <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0043FF] transition-colors">
+                {{ $t('footer.icp') }}
+              </a>
+            </div>
           </div>
         </div>
 

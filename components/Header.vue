@@ -210,14 +210,12 @@
                 @click="setLocale('zh'); isMobileLangOpen = false" 
                 class="w-full flex items-center px-4 py-2 text-sm text-white hover:text-[#0043FF] transition gap-2.5"
               >
-                <span class="w-[5px] h-[12px] -skew-x-[15deg] transition-colors duration-200" :class="locale === 'zh' ? 'bg-[#0043FF]' : 'bg-[#454C5F]'"></span>
                 <span>中文</span>
               </button>
               <button 
                 @click="setLocale('en'); isMobileLangOpen = false" 
                 class="w-full flex items-center px-4 py-2 text-sm text-white hover:text-[#0043FF] transition gap-2.5"
               >
-                <span class="w-[5px] h-[12px] -skew-x-[15deg] transition-colors duration-200" :class="locale === 'en' ? 'bg-[#0043FF]' : 'bg-[#454C5F]'"></span>
                 <span>English</span>
               </button>
             </div>
