@@ -25,6 +25,7 @@ const ogImageUrl = `${requestUrl.origin}/adsmarch.png`
 useSeoMeta({
   ogType: 'website',
   ogImage: ogImageUrl,
+  ogSiteName: 'AdsMarch',
   twitterCard: 'summary_large_image',
   twitterImage: ogImageUrl
 })
