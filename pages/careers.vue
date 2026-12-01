@@ -18,7 +18,11 @@ const { t } = useI18n()
 
 useSeoMeta({
   title: () => t('careers.join.title'),
-  description: () => t('careers.join.desc')
+  description: () => t('careers.join.desc'),
+  ogTitle: () => t('careers.join.title'),
+  ogDescription: () => t('careers.join.desc'),
+  twitterTitle: () => t('careers.join.title'),
+  twitterDescription: () => t('careers.join.desc')
 })
 </script>
 <style scoped></style>

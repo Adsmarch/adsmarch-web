@@ -123,7 +123,23 @@ useSeoMeta({
       : currentArticle.value.title
     return `${dynamicTitle} | ${t('seoMeta.title')}`
   },
-  description: () => t('seoMeta.description')
+  description: () => t('seoMeta.description'),
+  ogTitle: () => {
+    if (!currentArticle.value) return t('seoMeta.title')
+    const isEn = locale.value === 'en'
+    const dynamicTitle = isEn
+      ? (currentArticle.value.title_en || currentArticle.value.title)
+      : currentArticle.value.title
+    return `${dynamicTitle} | ${t('seoMeta.title')}`
+  },
+  ogDescription: () => t('seoMeta.description'),
+  twitterTitle: () => {
+    if (!currentArticle.value) return t('seoMeta.title')
+    const isEn = locale.value === 'en'
+    const dynamicTitle = isEn ? (currentArticle.value.title_en || currentArticle.value.title) : currentArticle.value.title
+    return `${dynamicTitle} | ${t('seoMeta.title')}`
+  },
+  twitterDescription: () => t('seoMeta.description')
 })
 
 const sanitizeRichContent = (html = '') => {

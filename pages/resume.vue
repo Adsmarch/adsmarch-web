@@ -9,7 +9,11 @@ import ResumeForm from '~/components/resume/resume-form.vue';
 const { t } = useI18n()
 useSeoMeta({
   title: () => `${t('resume.title')} | ${t('seoMeta.title')}`,
-  description: () => t('seoMeta.description')
+  description: () => t('seoMeta.description'),
+  ogTitle: () => `${t('resume.title')} | ${t('seoMeta.title')}`,
+  ogDescription: () => t('seoMeta.description'),
+  twitterTitle: () => `${t('resume.title')} | ${t('seoMeta.title')}`,
+  twitterDescription: () => t('seoMeta.description')
 })
 </script>
 <style scoped></style>

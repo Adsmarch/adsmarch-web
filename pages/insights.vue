@@ -12,7 +12,11 @@ const { t } = useI18n()
 
 useSeoMeta({
   title: () => t('seoMeta.insights_title'),
-  description: () => t('seoMeta.description')
+  description: () => t('seoMeta.description'),
+  ogTitle: () => t('seoMeta.insights_title'),
+  ogDescription: () => t('seoMeta.description'),
+  twitterTitle: () => t('seoMeta.insights_title'),
+  twitterDescription: () => t('seoMeta.description')
 })
 </script>
 <style scoped></style>

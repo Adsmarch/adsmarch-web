@@ -184,7 +184,11 @@ const { $pb } = useNuxtApp()
 
 useSeoMeta({
   title: () => `${t('jobs.title')} | ${t('seoMeta.title')}`,
-  description: () => t('seoMeta.description')
+  description: () => t('seoMeta.description'),
+  ogTitle: () => `${t('jobs.title')} | ${t('seoMeta.title')}`,
+  ogDescription: () => t('seoMeta.description'),
+  twitterTitle: () => `${t('jobs.title')} | ${t('seoMeta.title')}`,
+  twitterDescription: () => t('seoMeta.description')
 })
 
 const rawList = ref([])

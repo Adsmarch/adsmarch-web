@@ -23,7 +23,13 @@ const { t } = useI18n()
 
 useSeoMeta({
   title: () => t('seoMeta.about_title'),
-  description: () => t('seoMeta.description')
+  description: () => t('seoMeta.description'),
+
+  ogTitle: () => t('seoMeta.about_title'),
+  ogDescription: () => t('seoMeta.description'),
+
+  twitterTitle: () => t('seoMeta.about_title'),
+  twitterDescription: () => t('seoMeta.description'),
 })
 
 onMounted(async () => {

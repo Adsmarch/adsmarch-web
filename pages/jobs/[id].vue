@@ -62,7 +62,25 @@ useSeoMeta({
       ? `${currentTitle} | ${t('seoMeta.title')}` 
       : t('seoMeta.title')
   },
-  description: () => t('seoMeta.description')
+  description: () => t('seoMeta.description'),
+  ogTitle: () => {
+    if (!career.value) return t('seoMeta.title')
+    const isEn = locale.value === 'en'
+    const currentTitle = isEn
+      ? (career.value.title_en || career.value.title)
+      : career.value.title
+    return currentTitle
+      ? `${currentTitle} | ${t('seoMeta.title')}`
+      : t('seoMeta.title')
+  },
+  ogDescription: () => t('seoMeta.description'),
+  twitterTitle: () => {
+    if (!career.value) return t('seoMeta.title')
+    const isEn = locale.value === 'en'
+    const currentTitle = isEn ? (career.value.title_en || career.value.title) : career.value.title
+    return currentTitle ? `${currentTitle} | ${t('seoMeta.title')}` : t('seoMeta.title')
+  },
+  twitterDescription: () => t('seoMeta.description')
 })
 
 const fetchDetail = async () => {

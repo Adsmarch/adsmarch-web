@@ -72,12 +72,32 @@ useSeoMeta({
       
     return currentTitle ? `${currentTitle} | ${t('seoMeta.title')}` : t('seoMeta.title')
   },
+  ogTitle: () => {
+    const isEn = locale.value === 'en'
+    const currentTitle = isEn ? (pageData.value.title_en || pageData.value.title) : pageData.value.title
+    return currentTitle ? `${currentTitle} | ${t('seoMeta.title')}` : t('seoMeta.title')
+  },
   description: () => {
     const isEn = locale.value === 'en'
     const currentSubtitle = isEn 
       ? (pageData.value.subtitle_en || pageData.value.subtitle) 
       : pageData.value.subtitle
       
+    return currentSubtitle || t('seoMeta.description')
+  },
+  ogDescription: () => {
+    const isEn = locale.value === 'en'
+    const currentSubtitle = isEn ? (pageData.value.subtitle_en || pageData.value.subtitle) : pageData.value.subtitle
+    return currentSubtitle || t('seoMeta.description')
+  },
+  twitterTitle: () => {
+    const isEn = locale.value === 'en'
+    const currentTitle = isEn ? (pageData.value.title_en || pageData.value.title) : pageData.value.title
+    return currentTitle ? `${currentTitle} | ${t('seoMeta.title')}` : t('seoMeta.title')
+  },
+  twitterDescription: () => {
+    const isEn = locale.value === 'en'
+    const currentSubtitle = isEn ? (pageData.value.subtitle_en || pageData.value.subtitle) : pageData.value.subtitle
     return currentSubtitle || t('seoMeta.description')
   }
 })
