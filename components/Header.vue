@@ -1,9 +1,12 @@
 <template>
   <header class="sticky top-0 z-50 bg-black text-white shadow-[0_2px_8px_0_#5258701F] w-full">
-    <div class="w-full max-w-site mx-auto px-[15px] md:px-[40px] xl:px-[120px] h-[72px] xl:h-[96px] flex items-center justify-between gap-4">
-      
+    <div class="w-full max-w-site mx-auto 
+    px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]
+    h-[64px] md:h-[38.4px] lg:h-[51.2px] xl:h-[64px] 2xl:h-[76.8px] 3xl:h-[96px]
+    flex items-center justify-between gap-4">
+
       <NuxtLinkLocale to="/" class="flex items-center shrink-0">
-        <img src="/logo.svg" alt="AdsMarch Logo" class="h-6 xl:h-10 w-auto" />
+        <img src="/logo.svg" alt="AdsMarch Logo" class="h-6 md:h-4 lg:h-[21.3px] xl:h-[26.67px] 2xl:h-8 3xl:h-10 w-auto" />
       </NuxtLinkLocale>
 
       <div class="flex items-center space-x-4 xl:space-x-8 2xl:gap-[120px] xl:gap-[40px] h-full">

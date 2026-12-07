@@ -14,6 +14,9 @@ export default {
       },
       maxWidth: {
         'site': '1920px'
+      },
+      screens: {
+        '3xl': '1920px',
       }
     },
   },
