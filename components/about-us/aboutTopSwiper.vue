@@ -46,8 +46,15 @@
         class="about-swiper w-full"
       >
         <SwiperSlide v-for="(img, index) in loopImages" :key="index">
-          <div class="overflow-hidden rounded-[4px] md:rounded-xl  aspect-[3/2] bg-[#131416]">
-            <img :src="img" class="w-full md:h-auto object-cover select-none" alt="" loading="lazy" />
+          <div class="overflow-hidden rounded-[4px] md:rounded-xl  aspect-[12/7.5] bg-[#131416]">
+            <img
+              :src="img.large"
+              :srcset="`${img.small} 400w, ${img.large} 1200w`"
+              sizes="(min-width: 768px) 48vw, 72vw"
+              class="w-full md:h-auto object-cover select-none"
+              alt=""
+              loading="lazy"
+              decoding="async" />
           </div>
         </SwiperSlide>
       </Swiper>
@@ -83,7 +90,10 @@ const displayDescription = computed(() => isEn.value ? (props.data.description_e
 const images = computed(() => {
   if (!props.data?.file_url) return []
   const fileUrls = Array.isArray(props.data.file_url) ? props.data.file_url : [props.data.file_url]
-  return fileUrls.map(f => $pb.files.getURL(props.data, f))
+  return fileUrls.map(f => ({
+    small: $pb.files.getURL(props.data, f, { thumb: '400x0' }),
+    large: $pb.files.getURL(props.data, f, { thumb: '1200x0' })
+  }))
 })
 
 const loopImages = computed(() => images.value.length ? [...images.value, ...images.value] : [])

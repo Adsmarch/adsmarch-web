@@ -1,5 +1,6 @@
 <template>
-    <div class="pb-14 xl:pb-[120px] md:pb-[64px] px-[15px] lg:px-[120px] m-auto">
+    <div class="pb-14 xl:pb-[120px] md:pb-[64px] m-auto"
+        :class="showOfficeSwiper ? '' : 'px-[15px] lg:px-[120px]'">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
@@ -11,7 +12,10 @@
             </h2>
         </div>
 
+        <OfficeSwiper v-if="showOfficeSwiper" :images="officeImages" />
+
         <div 
+            v-else
             v-motion
             :initial="{ opacity: 0, y: 40 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, delay: 150, ease: 'easeOut' } }"
@@ -19,6 +23,7 @@
         >
             <img v-if="!cities[activeIndex]?.videoUrl" :src="cities[activeIndex]?.cover"
                 :alt="cities[activeIndex]?.name"
+                loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover" />
 
             <video v-else :key="cities[activeIndex]?.videoUrl" ref="videoRef"
@@ -51,7 +56,9 @@
             </div>
         </div>
 
-        <div class="hidden lg:grid grid-cols-5 gap-3 mt-[40px]">
+        <div class="hidden lg:grid grid-cols-5 gap-3 mt-[40px]"
+             :class="showOfficeSwiper ? 'px-[15px] lg:px-[120px]' : ''"
+        >
             <div v-for="(city, index) in cities" :key="index"
                 @click="selectCity(index)"
                 v-motion
@@ -86,6 +93,7 @@
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, delay: 300, ease: 'easeOut' } }"
             class="lg:hidden"
+            :class="showOfficeSwiper ? 'px-[15px] lg:px-[120px]' : ''"
         >
             <div class="mt-[32px] mb-[24px]">
                 <h3 class="text-[32px]  font-[600] mb-[8px] text-white">
@@ -141,6 +149,7 @@
 import { ref, onMounted, nextTick } from 'vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation as SwiperNavigation } from 'swiper/modules'
+import OfficeSwiper from './office-swiper.vue'
 
 import 'swiper/css'
 import 'swiper/css/navigation'
@@ -148,6 +157,8 @@ import 'swiper/css/navigation'
 
 const { $pb } = useNuxtApp()
 const cities = ref([])
+const showOfficeSwiper = ref(false)
+const officeImages = ref([])
 
 onMounted(async () => {
     try {
@@ -163,6 +174,26 @@ onMounted(async () => {
         }))
     } catch (e) {
         console.error('Failed to fetch office locations:', e)
+    }
+
+    try {
+        const records = await $pb.collection('office_swiper').getFullList({
+            sort: 'created',
+            requestKey: null
+        })
+        const config = records[0]
+        if (config?.open_imgae && Array.isArray(config.image)) {
+            const images = config.image.map(f => ({
+                small: $pb.files.getURL(config, f, { thumb: '400x0' }),
+                large: $pb.files.getURL(config, f, { thumb: '1200x0' })
+            }))
+            if (images.length) {
+                officeImages.value = images
+                showOfficeSwiper.value = true
+            }
+        }
+    } catch (e) {
+        console.warn('读取 office_swiper 配置失败:', e)
     }
 })
 
