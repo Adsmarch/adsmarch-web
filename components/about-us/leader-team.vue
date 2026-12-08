@@ -52,7 +52,14 @@
                         <SwiperSlide v-for="(member, index) in members" :key="index" class="h-auto box-border shrink-0">
                             <div class="team-card bg-[#131416] border border-transparent transition-colors duration-300 h-full flex flex-col justify-between">
                                 <div class="aspect-[1/1] overflow-hidden">
-                                    <img :src="member.photo" :alt="member.name" class="w-full h-full object-cover" loading="lazy" />
+                                    <img
+                                        :src="member.photo.large"
+                                        :srcset="`${member.photo.small} 400w, ${member.photo.large} 800w`"
+                                        sizes="(min-width: 1280px) 24vw, 32vw"
+                                        :alt="member.name"
+                                        class="w-full h-full object-cover"
+                                        loading="lazy"
+                                        decoding="async" />
                                 </div>
                                 <div class="px-[16px] py-[24px] md:py-[32px] flex-1 flex flex-col justify-start md:min-h-[280px] lg:min-h-[320px] xl:min-h-[350px] 2xl:min-h-[300px]">
                                     <div>
@@ -127,8 +134,14 @@
                     <SwiperSlide v-for="(member, index) in members" :key="index">
                         <div class="team-card bg-[#131416]">
                             <div class="aspect-[1/1] overflow-hidden">
-                                <img :src="member.photo" :alt="member.name" class="w-full h-full object-cover"
-                                    loading="lazy" />
+                                <img
+                                    :src="member.photo.large"
+                                    :srcset="`${member.photo.small} 400w, ${member.photo.large} 800w`"
+                                    sizes="88vw"
+                                    :alt="member.name"
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                    decoding="async" />
                             </div>
                             <div class="p-4">
                                 <div class="member-name text-[28px] font-[600] text-white mb-1">
@@ -193,7 +206,10 @@ const members = computed(() => {
         name: isEn && r.name_en ? r.name_en : r.name,
         role: isEn && r.position_en ? r.position_en : r.position,
         desc: isEn && (r.desc_en || r.short_desc_en) ? (r.desc_en || r.short_desc_en) : (r.desc || r.short_desc),
-        photo: r.avatar ? $pb.files.getURL(r, r.avatar) : ''
+        photo: r.avatar ? {
+            small: $pb.files.getURL(r, r.avatar, { thumb: '400x0' }),
+            large: $pb.files.getURL(r, r.avatar, { thumb: '800x0' })
+        } : { small: '', large: '' }
     }))
 })
 
