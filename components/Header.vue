@@ -2,16 +2,16 @@
   <header class="sticky top-0 z-50 bg-black text-white shadow-[0_2px_8px_0_#5258701F] w-full">
     <div class="w-full max-w-site mx-auto 
     px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]
-    h-[64px] md:h-[38.4px] lg:h-[51.2px] xl:h-[64px] 2xl:h-[76.8px] 3xl:h-[96px]
+    h-[clamp(38.4px,5vw,96px)]
     flex items-center justify-between gap-4">
 
       <NuxtLinkLocale to="/" class="flex items-center shrink-0">
         <img src="/logo.svg" alt="AdsMarch Logo" class="h-6 md:h-4 lg:h-[21.3px] xl:h-[26.67px] 2xl:h-8 3xl:h-10 w-auto" />
       </NuxtLinkLocale>
 
-      <div class="flex items-center space-x-4 xl:space-x-8 2xl:gap-[120px] xl:gap-[40px] h-full">
+      <div class="flex items-center space-x-4 xl:space-x-8 md:gap-[48px] lg:gap-[64px] xl:gap-[80px] 2xl:gap-[96px] 3xl:gap-[120px] h-full">
         
-        <nav class="hidden xl:flex items-center space-x-6 2xl:space-x-10 h-full">
+        <nav class="hidden md:flex items-center space-x-6 2xl:space-x-10 h-full">
           <div 
             v-for="(item, index) in navList" 
             :key="index" 
@@ -22,7 +22,7 @@
               :to="item.path" 
               class="group/nav flex items-center space-x-1.5 cursor-pointer transition"
             >
-              <span class="text-[16px] 2xl:text-[20px] whitespace-nowrap font-[400] transition-colors duration-200"
+              <span class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] whitespace-nowrap font-[400] transition-colors duration-200"
                 :class="isItemActive(item) ? 'text-[#0043FF]' : 'text-white group-hover/nav:text-[#0043FF]'">
                 {{ item.title }}
               </span>
@@ -32,7 +32,7 @@
               v-else 
               class="group/nav flex items-center space-x-1.5 cursor-pointer transition"
             >
-              <span class="text-[16px] 2xl:text-[20px] whitespace-nowrap font-[400] transition-colors duration-200"
+              <span class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] whitespace-nowrap font-[400] transition-colors duration-200"
                 :class="isItemActive(item) ? 'text-[#0043FF]' : 'text-white group-hover/nav:text-[#0043FF]'">
                 {{ item.title }}
               </span>
@@ -57,7 +57,7 @@
         <div class="flex items-center space-x-3 xl:space-x-6 shrink-0 h-full">
           <NuxtLinkLocale 
             to="/contact" 
-            class="hidden sm:inline-flex items-center leading-none justify-center gap-2 px-4 py-2 xl:px-6 xl:py-3 text-sm xl:text-base 2xl:text-[20px] font-semibold bg-[#0043FF] text-white rounded hover:bg-[#103C93] transition whitespace-nowrap h-[40px]"
+            class="hidden md:inline-flex items-center leading-none justify-center gap-2 px-4 py-2 md:px-2 md:py-1.2 lg:px-2.5 lg:py-[6.4px] xl:px-[13.3px] xl:py-2 2xl:px-[16px] 2xl:py-[9.6px] 3xl:px-[20px] 3xl:py-[12px] text-[12px] md:text-[8px] lg:text-[10.6px] xl:text-[13.3px] 2xl:text-[16px]  3xl:text-[20px] font-semibold bg-[#0043FF] text-white rounded hover:bg-[#103C93] transition whitespace-nowrap h-[24px] md:h-[16px] lg:h-[21px] xl:h-[26.6px] 2xl:h-[32px] 3xl:h-[40px]"
           >
             {{ $t('nav.contact') }}
             <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1.5 h-3">
@@ -65,7 +65,7 @@
             </svg>
           </NuxtLinkLocale>
 
-          <div class="hidden xl:flex items-center relative group h-full cursor-pointer">
+          <div class="hidden md:flex items-center relative group h-full cursor-pointer">
             <button class="text-sm xl:text-base 2xl:text-[20px] text-[#7D86A1] flex items-center space-x-2 hover:text-[#0043FF] font-semibold focus:outline-none">
               <span>{{ currentLocaleName }}</span>
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="transition-transform duration-200 group-hover:rotate-180">
@@ -92,7 +92,7 @@
 
         <button 
           @click="isMobileMenuOpen = !isMobileMenuOpen"
-          class="xl:hidden p-2 text-gray-300 hover:text-white focus:outline-none"
+          class="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none"
           aria-label="Toggle Menu"
         >
           <svg v-if="!isMobileMenuOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -105,7 +105,7 @@
 
         <NuxtLinkLocale 
           to="/contact" 
-          class="sm:hidden inline-flex items-center leading-none justify-center gap-1 px-2 text-sm font-semibold bg-[#0043FF] text-white hover:opacity-80 transition active:scale-95 whitespace-nowrap h-[24px] rounded-[2px]"
+          class="md:hidden inline-flex items-center leading-none justify-center gap-1 px-2 text-sm font-semibold bg-[#0043FF] text-white hover:opacity-80 transition active:scale-95 whitespace-nowrap h-[24px] rounded-[2px]"
         >
           {{ $t('nav.contact') }}
           <svg width="4" height="8" viewBox="0 0 4 8" fill="none" xmlns="http://www.w3.org/2000/svg">
