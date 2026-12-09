@@ -1,5 +1,5 @@
 <template>
-  <section class="relative w-full h-[70vh] xl:h-[calc(100vh-96px)] max-h-[1080px] overflow-hidden bg-black text-white flex items-center">
+  <section class="relative w-full h-[80vh] xl:h-[calc(100vh-96px)] max-h-[1080px] overflow-hidden bg-black text-white flex items-center">
     <div class="absolute inset-0 z-0">
       <video
         autoplay
