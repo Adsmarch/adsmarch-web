@@ -1,6 +1,6 @@
 <template>
   <div class="bg-[#000] w-full">
-    <div class="px-[15px] md:px-[40px] xl:px-[120px] m-auto text-white max-w-site mx-auto">
+    <div class="px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] m-auto text-white max-w-site mx-auto">
       <InsightFilter />
     </div>
   </div>

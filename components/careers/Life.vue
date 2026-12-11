@@ -1,13 +1,13 @@
 <template>
-    <div class="pt-[56px] md:pt-[120px] pb-[0] md:pb-[0] text-[#131416]">
+    <div class="pt-[56px] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-[0] md:pb-[0] text-[#131416]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-8 pt-[0] md:pt-[120px] mb-[32px] opacity-0"
+            class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-8 md:gap-4 lg:gap-5 xl:gap-6 2xl:gap-7 3xl:gap-8 pt-[0] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] mb-[32px] opacity-0"
         >
             <div class="flex items-start gap-3 xl:gap-6">
-                <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[84px] 2xl:text-[96px] font-semibold leading-[1.2]">
+                <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                     {{ $t('careers.worklife.title') }}
                 </h2>
             </div>
@@ -16,7 +16,7 @@
             </p>
         </div>
 
-        <div v-if="loading" class="hidden md:block relative overflow-hidden pt-[32px] md:pt-[64px]">
+        <div v-if="loading" class="hidden md:block relative overflow-hidden pt-[32px] md:pt-[38px] lg:pt-[42px] xl:pt-[48px] 2xl:pt-[52px] 3xl:pt-[64px]">
             <div class="w-full flex gap-6 px-[10%]">
                 <div class="w-full aspect-[16/10] bg-[#E5E7EB] rounded-[8px] animate-pulse relative overflow-hidden">
                     <div class="absolute top-6 left-6 w-24 h-16 bg-[#D1D5DB] rounded animate-pulse"></div>
@@ -33,7 +33,7 @@
             v-motion
             :initial="{ opacity: 0, y: 40 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-            class="hidden md:block relative overflow-hidden pt-[32px] md:pt-[64px] opacity-0"
+            class="hidden md:block relative overflow-hidden pt-[32px] md:pt-[38px] lg:pt-[42px] xl:pt-[48px] 2xl:pt-[52px] 3xl:pt-[64px] opacity-0"
         >
             <Swiper
                 :modules="[SwiperNavigation, SwiperPagination, SwiperAutoplay]"
@@ -68,15 +68,19 @@
             >
                 <SwiperSlide v-for="(item, index) in loopSlides" :key="index">
                     <div class="slide-card relative rounded-[8px] overflow-hidden aspect-[16/10]">
-                        <img :src="item.image" :alt="item.title" class="w-full h-full object-cover select-none" draggable="false" />
+                        <img :src="item.image" :alt="item.title" 
+                          loading="lazy"
+                          decoding="async"
+                        class="w-full h-full object-cover select-none" 
+                        draggable="false" />
                         
-                        <div class="absolute top-6 left-6 text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[84px] 2xl:text-[96px] font-[300] leading-[1.2] text-[#0043FF] select-none z-10">
+                        <div class="absolute top-6 left-6 text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-[300] leading-[1.2] text-[#0043FF] select-none z-10">
                             {{ item.number }}
                         </div>
 
                         <div class="absolute left-0 max-w-[560px] bg-[#0043FF] xl:px-12 xl:py-8 xl:bottom-16 lg:px-10 lg:py-6 lg:bottom-14 md:px-8 md:py-4 md:bottom-12 text-white flex flex-col justify-center z-10">
-                            <h3 class="text-[24px] sm:text-[32px] md:text-[32px] lg:text-[48px] font-semibold leading-[1.2] mb-2">{{ item.title }}</h3>
-                            <p class="text-[16px] md:text-[16px] lg:text-[24px] text-[#F2F4F7] leading-[1.5] letter-spacing-[-1%]">{{ item.subtitle }}</p>
+                            <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[40px] 3xl:text-[48px] font-semibold leading-[1.2] mb-2">{{ item.title }}</h3>
+                            <p class="text-[16px] md:text-[12px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] 3xl:text-[24px] text-[#F2F4F7] leading-[1.5] letter-spacing-[-1%]">{{ item.subtitle }}</p>
                         </div>
                     </div>
                 </SwiperSlide>

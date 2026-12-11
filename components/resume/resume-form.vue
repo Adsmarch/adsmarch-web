@@ -8,7 +8,7 @@
                     :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
                     class="opacity-0"
                 >
-                    <h1 class="text-[40px] sm:text-[48px] md:text-[52px] xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                    <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
                         {{ $t('resume.title') }}
                     </h1>
                 </div>
@@ -17,9 +17,9 @@
                         v-motion
                         :initial="{ opacity: 0, scale: 0.8 }"
                         :enter="{ opacity: 1, scale: 1, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-                        class="rounded-full flex items-center justify-center relative w-[78px] h-[78px] min-[1120px]:w-[162px] min-[1120px]:h-[162px] opacity-0"
+                        class="rounded-full flex items-center justify-center relative w-[80px] h-[80px] lg:w-[106px] lg:h-[106px] xl:w-[133px] xl:h-[133px] 2xl:w-[160px] 2xl:h-[160px] 3xl:w-[200px] 3xl:h-[200px] opacity-0"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none" class="w-[27px] md:w-[67px]">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none" class="w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 3xl:w-16 3xl:h-16">
                             <path fill-rule="evenodd" clip-rule="evenodd"
                                 d="M48.6947 21.78L67.504 8.27968V49.3586L59.0784 55.4455L59.0744 55.4404L59.0676 55.4455L59.0674 55.432L44.6406 37.4046L33.8718 47.8376L23.0305 37.4065L8.50313 55.4236V55.4455L8.49193 55.4374L8.48562 55.4455L0 49.3586L0.0105046 49.3431V8.27968L18.9207 21.7609L33.84 0L48.6947 21.78ZM53.4983 28.8234L59.0165 36.9141L58.9796 23.5134L53.4983 28.8234ZM8.55425 36.8812L14.0911 28.8052L8.59114 23.5134L8.55425 36.8812ZM29.5411 29.332L33.8718 32.4195L38.1775 29.3287L33.8769 23.955L29.5411 29.332Z"
                                 fill="#0043FF" />

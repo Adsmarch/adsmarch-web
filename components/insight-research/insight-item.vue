@@ -69,7 +69,7 @@
                     {{ displayCategory }}
                 </p>
                 <div class="relative pb-[24px] md:pb-0">
-                    <h3 class="text-white text-[28px] md:text-[32px] lg:text-[40px] font-[600] leading-[120%] mt-[8px] md:mt-[12px] line-clamp-2">
+                    <h3 class="text-white text-[28px] md:text-[32px] lg:text-[34px] xl:text-[36px] 2xl:text-[38px] 3xl:text-[40px] font-[600] leading-[120%] mt-[8px] md:mt-[12px] line-clamp-2">
                         {{ item?.title }}
                     </h3>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"

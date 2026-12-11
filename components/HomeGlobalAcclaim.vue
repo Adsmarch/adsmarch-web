@@ -1,6 +1,6 @@
 <template>
   <section ref="sectionRef" class="relative w-full bg-black text-white min-h-[100vh]">
-    <div class="sticky top-0 min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-[15px] md:px-[40px] xl:px-[120px] pt-[28px] pb-[56px] md:pt-[120px] md:pb-[120px] max-w-site mx-auto">
+    <div class="sticky top-0 min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[28px] pb-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] max-w-site mx-auto">
       <div 
         class="flex flex-col items-center transition-transform duration-700 ease-out z-20 gap-3 xl:gap-6"
         :class="[
@@ -13,7 +13,7 @@
           <path fill-rule="evenodd" clip-rule="evenodd" d="M35.3466 15.7127L49 5.97319V35.6087L42.884 40L42.8811 39.9963L42.8762 40L42.876 39.9902L32.4039 26.9848L24.5869 34.5114L16.7175 26.9861L6.17228 39.9842V40L6.16414 39.9941L6.15957 40L0 35.6087L0.00762511 35.5976V5.97319L13.7342 15.6989L24.5639 0L35.3466 15.7127ZM38.8335 20.794L42.8391 26.6309L42.8123 16.9632L38.8335 20.794ZM6.20938 26.6071L10.2285 20.7809L6.23616 16.9632L6.20938 26.6071ZM21.4433 21.1609L24.5869 23.3883L27.7124 21.1586L24.5907 17.2818L21.4433 21.1609Z" fill="#0043FF"/>
         </svg>
 
-        <h2 class="text-[40px] sm:text-[48px] md:text-[56px] lg:text-[64px] xl:text-[96px] font-semibold text-center leading-[1.2]">
+        <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold text-center leading-[1.2]">
           {{ $t('homeGlobalAcclaim.title') }}
         </h2>
       </div>
@@ -54,11 +54,11 @@
         </div>
 
         <div v-else class="w-full">
-          <div class="hidden md:grid grid-cols-3 gap-6">
+          <div class="hidden md:grid grid-cols-3 gap-6 md:gap-2 xl:gap-0">
             <div 
               v-for="(item, index) in listData" 
               :key="index"
-              class="group p-8 flex flex-col justify-between h-[560px] xl:h-[640px] transition-all duration-700 ease-out hover:bg-[#131416]"
+              class="group p-8 md:p-4 xl:p-6 2xl:p-8 flex flex-col justify-between transition-all duration-700 ease-out hover:bg-[#131416]"
               :class="[
                 isScrolled 
                   ? 'opacity-100 translate-y-0' 
@@ -91,7 +91,7 @@
                 <p 
                   :class="[
                     'font-semibold text-[#0043FF] leading-[1.3] text-left line-clamp-2 xl:min-h-[64px]',
-                    isEn ? 'text-[14px] xl:text-[18px]' : 'text-[18px] xl:text-[24px]'
+                    isEn ? 'text-[14px] xl:text-[18px]' : 'text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px]'
                   ]"
                 >
                   {{ item.title }}
@@ -116,7 +116,7 @@
               class="w-full !overflow-visible"
             >
               <SwiperSlide v-for="(item, index) in listData" :key="index">
-                <div class="border-l border-l-[#454C5F] flex flex-col justify-between h-[440px] px-[20px] py-[24px] bg-[#131416]/30">
+                <div class="flex flex-col justify-between h-[440px] px-[20px] py-[24px] bg-[#131416]/30">
                   <div class="flex justify-between items-center text-base font-semibold text-[#454C5F]">
                     <span></span>
                     <span>0{{ index + 1 }}</span>
@@ -157,9 +157,13 @@
           </div>
         </div>
       </div>
-        <nuxtLink to="/awards" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-8 sm:py-4 bg-[#0043FF] text-white text-[14px] sm:text-[20px] font-semibold rounded hover:bg-[#103C93] transition-colors duration-200 w-auto min-w-[120px] sm:w-[240px] h-[40px] sm:h-[64px] md:mt-16 mt-12">
+      <nuxtLink
+          to="/awards"
+          class="inline-flex items-center justify-center gap-2 md:gap-1 xl:gap-2 px-4 py-2.5 3xl:px-8 3xl:py-4 bg-[#0043FF] text-white text-[14px] md:text-[8px] lg:text-[10.6px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] font-semibold rounded hover:bg-[#103C93] transition-all duration-700 ease-out w-[144px] md:w-[96px] lg:w-[128px] xl:w-[160px] 2xl:w-[192px] 3xl:w-[240px] h-[40px] md:h-[25.6px] lg:h-[34.13px] xl:h-[42.67px] 2xl:h-[51.2px] 3xl:h-[64px]md:mt-16 mt-12"
+          :class="isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20 pointer-events-none'"
+        >
         {{ $t('homeGlobalAcclaim.viewMore') }}
-        <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1.5 h-2.5 sm:w-2 sm:h-3 ml-1"><path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"></path></svg>
+        <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1.5 h-2.5 md:w-1 md:h-1.5 xl:w-[4.8px] xl:h-[9.6px] 2xl:w-[6px] 2xl:h-[12px] ml-1"><path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"></path></svg>
       </nuxtLink>
     </div>
   </section>

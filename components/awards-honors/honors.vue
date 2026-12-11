@@ -1,12 +1,12 @@
 <template>
-    <div class="pt-[56px] md:pt-[120px] pb-[28px] md:pb-[0px]">
+    <div class="pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-[28px] md:pb-[0px]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-start md:gap-[24px] gap-[12px] mb-[32px] md:mb-[64px]"
+            class="flex items-start md:gap-[24px] gap-[12px] mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px]"
         >
-            <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2]">
+            <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                 {{ $t('awards.honors.title') }}
             </h2>
         </div>
@@ -50,6 +50,8 @@
                             :key="item.id"
                             :src="item.image" 
                             :alt="item.name" 
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-auto object-cover transition-opacity duration-300 ease-in-out"
                             :class="index === hoverIndex ? 'relative opacity-100 z-10' : 'absolute inset-0 opacity-0 z-0'"
                         />
@@ -92,6 +94,8 @@
                             :key="item.id"
                             :src="item.image" 
                             :alt="item.name" 
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-auto object-cover transition-opacity duration-300 ease-in-out"
                             :class="index === activeIndex ? 'relative opacity-100 z-10' : 'absolute inset-0 opacity-0 z-0'"
                         />

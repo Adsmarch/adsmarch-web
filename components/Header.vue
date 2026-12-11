@@ -2,7 +2,7 @@
   <header class="sticky top-0 z-50 bg-black text-white shadow-[0_2px_8px_0_#5258701F] w-full">
     <div class="w-full max-w-site mx-auto 
     px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]
-    h-[clamp(38.4px,5vw,96px)]
+    h-[64px] md:h-[38.4px] lg:h-[51.2px] xl:h-[64px] 2xl:h-[76.8px] 3xl:h-[96px]
     flex items-center justify-between gap-4">
 
       <NuxtLinkLocale to="/" class="flex items-center shrink-0">
@@ -40,13 +40,13 @@
 
             <div 
                 v-if="item.children && item.children.length > 0"
-                class="absolute top-full left-0 -ml-6 w-60 bg-[#131416] backdrop-blur-md py-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-xl"
+                class="absolute top-full left-0 -ml-3 2xl:-ml-5 3xl:-ml-4 md:w-24 lg:w-32 xl:w-40 2xl:w-52 3xl:w-60 bg-[#131416] backdrop-blur-md py-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-xl"
               >
               <NuxtLinkLocale 
                 v-for="(sub, subIdx) in item.children" 
                 :key="subIdx"
                 :to="sub.path"
-                class="flex items-center px-6 py-2.5 text-sm xl:text-base 2xl:text-[18px] text-white hover:text-[#0043FF] transition group/sub gap-2.5"
+                class="flex items-center px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition group/sub gap-2.5"
               >
                 <span>{{ sub.title }}</span>
               </NuxtLinkLocale>
@@ -60,29 +60,29 @@
             class="hidden md:inline-flex items-center leading-none justify-center gap-2 px-4 py-2 md:px-2 md:py-1.2 lg:px-2.5 lg:py-[6.4px] xl:px-[13.3px] xl:py-2 2xl:px-[16px] 2xl:py-[9.6px] 3xl:px-[20px] 3xl:py-[12px] text-[12px] md:text-[8px] lg:text-[10.6px] xl:text-[13.3px] 2xl:text-[16px]  3xl:text-[20px] font-semibold bg-[#0043FF] text-white rounded hover:bg-[#103C93] transition whitespace-nowrap h-[24px] md:h-[16px] lg:h-[21px] xl:h-[26.6px] 2xl:h-[32px] 3xl:h-[40px]"
           >
             {{ $t('nav.contact') }}
-            <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1.5 h-3">
+            <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1 h-2 xl:w-[4.8px] xl:h-[9.6px] 2xl:w-[6px] 2xl:h-[12px]">
               <path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"/>
             </svg>
           </NuxtLinkLocale>
 
           <div class="hidden md:flex items-center relative group h-full cursor-pointer">
-            <button class="text-sm xl:text-base 2xl:text-[20px] text-[#7D86A1] flex items-center space-x-2 hover:text-[#0043FF] font-semibold focus:outline-none">
+            <button class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] text-[#7D86A1] flex items-center space-x-2 hover:text-[#0043FF] font-semibold focus:outline-none">
               <span>{{ currentLocaleName }}</span>
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="transition-transform duration-200 group-hover:rotate-180">
                 <path d="M9.9931 12.9921L4 9.54386L4 7L10 10.4522L16 7L16 9.54386L10.0069 12.9921L10.0069 13L10 12.996L9.9931 13L9.9931 12.9921Z" fill="currentColor"/>
               </svg>
             </button>
 
-            <div class="absolute top-full left-0 -ml-6 w-36 bg-[#131416] backdrop-blur-md py-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-xl">
+            <div class="absolute top-full left-0 -ml-3 2xl:-ml-5 3xl:-ml-4 w-auto lg:w-24 xl:w-28 2xl:w-32 3xl:w-36 bg-[#131416] backdrop-blur-md py-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-xl">
             <button 
               @click="setLocale('zh')" 
-              class="w-full flex items-center px-6 py-2.5 text-sm xl:text-base text-white hover:text-[#0043FF] transition group/lang gap-2.5"
+              class="w-full flex items-center  px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition group/lang gap-2.5"
             >
               <span>中文</span>
             </button>
             <button 
               @click="setLocale('en')" 
-              class="w-full flex items-center px-6 py-2.5 text-sm xl:text-base text-white hover:text-[#0043FF] transition group/lang gap-2.5"
+              class="w-full flex items-center  px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition group/lang gap-2.5"
             >
               <span>English</span>
             </button>

@@ -1,12 +1,12 @@
 <template>
-  <section class="relative w-full bg-black text-white py-[56px] md:pt-[120px] md:pb-[120px] overflow-hidden">
+  <section class="relative w-full bg-black text-white py-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] overflow-hidden">
     <div
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }" 
-    class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-12 md:mb-[120px] px-[15px] md:px-[40px] xl:px-[120px] max-w-site mx-auto">
+    class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-12 md:mb-[120px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] max-w-site mx-auto">
       
-      <h2 class="text-[clamp(40px,5vw,96px)] font-semibold leading-[1.2]">
+      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
         {{ $t('homeSocialMedia.title') }}
       </h2>
 
@@ -15,14 +15,14 @@
           <i18n-t 
             keypath="homeSocialMedia.subtitle" 
             tag="div" 
-            class="text-[clamp(28px,5vw,64px)] font-semibold leading-[1.2] mb-3"
+            class="text-[28px] md:text-[25.6px] lg:text-[34.13px] xl:text-[42.67px] 2xl:text-[51.2px] 3xl:text-[64px] font-semibold leading-[1.2] mb-3"
           >
             <template #count>
               <span class="text-[#0043FF] font-semibold">200+</span>
             </template>
           </i18n-t>
 
-          <p class="text-[#0043FF] text-[18px] sm:text-[24px] xl:text-[40px] font-semibold">
+          <p class="text-[#0043FF] text-[18px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold">
             {{ $t('homeSocialMedia.tag') }}
           </p>
         </div>
@@ -42,7 +42,9 @@
               <img 
                 :src="imgSrc" 
                 :alt="`media-icon-${index + 1}`" 
-                class="w-[200px] h-[80px] xl:w-auto xl:h-auto object-contain transition-all duration-300"
+                loading="lazy"
+                decoding="async"
+                class="w-[200px] h-[80px] md:w-[128px] md:h-[64px] lg:w-[170.67px] lg:h-[85.33px] xl:w-[213.33px] xl:h-[106.67px] 2xl:w-[256px] 2xl:h-[128px] 3xl:w-auto 3xl:h-auto object-contain transition-all duration-300"
               />
             </div>
           </template>
@@ -60,7 +62,9 @@
               <img 
                 :src="imgSrc" 
                 :alt="`media-icon-${index + 7}`" 
-                class="w-[200px] h-[80px] xl:w-auto xl:h-auto object-contain transition-all duration-300"
+                loading="lazy"
+                decoding="async"
+                class="w-[200px] h-[80px] md:w-[128px] md:h-[64px] lg:w-[170.67px] lg:h-[85.33px] xl:w-[213.33px] xl:h-[106.67px] 2xl:w-[256px] 2xl:h-[128px] 3xl:w-auto 3xl:h-auto object-contain transition-all duration-300"
               />
             </div>
           </template>

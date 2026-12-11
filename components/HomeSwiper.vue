@@ -6,8 +6,8 @@
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }" 
-    class="flex items-start justify-end gap-6 my-8 md:my-[96px] xl:my-[120px] max-w-site mx-auto">
-      <h2 class="text-[40px] sm:text-[64px] xl:text-[96px] font-semibold leading-[1.2] tracking-tight text-left w-[240px] sm:w-[480px] md:w-[680px] xl:w-[1064px]">
+    class="flex items-start justify-end gap-6 my-8 md:my-[48px] lg:my-[64px] xl:my-[80px] 2xl:my-[96px] 3xl:my-[120px] max-w-site mx-auto">
+      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] tracking-tight text-left w-[240px] sm:w-[480px] md:w-[680px] xl:w-[1064px]">
         {{ $t('homeValue.title') }}
       </h2>
     </div>
@@ -23,11 +23,10 @@
         }"
         :loop="true"
         :breakpoints="{
-          '640': { slidesPerView: 2.2, spaceBetween: 20 },
-          '1024': { slidesPerView: 3.2, spaceBetween: 24 },
+          '769': { slidesPerView: 3, spaceBetween: 20 },
           '1280': { slidesPerView: 3.5, spaceBetween: 24 },
-          '1440': { slidesPerView: 3.8, spaceBetween: 24 },
-          '1600': { slidesPerView: 4.2, spaceBetween: 24 },
+          '1536': { slidesPerView: 3.8, spaceBetween: 24 },
+          '1920': { slidesPerView: 4.2, spaceBetween: 24 },
         }"
         @swiper="onSwiper"
         class="w-full !overflow-visible max-w-site mx-auto"
@@ -90,6 +89,8 @@
                     v-if="item.cover_image"
                     :src="`https://api.adsmarch.bot.cd/api/files/services/${item.id}/${item.cover_image}`" 
                     :alt="item.title" 
+                    loading="lazy"
+                    decoding="async"
                     class="w-full h-full object-cover" 
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
@@ -97,11 +98,11 @@
 
                 <div class="relative z-10 h-full px-4 py-5 xl:px-6 xl:py-8 flex flex-col justify-end">                 
                   <div class="relative flex flex-col justify-end">
-                    <h3 class="text-[28px] xl:text-[40px] font-semibold text-white mb-2 leading-[1.2]">
+                    <h3 class="text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold text-white mb-2 leading-[1.2]">
                       {{ item.title }}
                     </h3>
 
-                    <p class="text-[18px] xl:text-[24px] text-white font-semibold leading-[1.2] mb-4">
+                    <p class="text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-white font-semibold leading-[1.2] mb-4">
                       {{ item.subtitle }}
                     </p>
 
@@ -115,7 +116,7 @@
                     >
                       <div class="overflow-hidden">
                         <div 
-                          class="text-[16px] xl:text-[20px] text-[#7D86A1] leading-[1.5] rich-text-desc"
+                          class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] text-[#7D86A1] leading-[1.5] rich-text-desc"
                           v-html="item.shortdesc"
                         ></div>
                       </div>

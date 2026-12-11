@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-white text-[#131416] px-[15px] md:px-[40px] xl:px-[120px] pb-[64px] md:pb-[120px] m-auto overflow-hidden max-w-site">
+    <div class="bg-white text-[#131416] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pb-[64px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] m-auto overflow-hidden max-w-site">
         <Join />
         <Life />
         <EmployeeQuotes />

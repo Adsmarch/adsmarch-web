@@ -1,13 +1,13 @@
 <template>
-    <div class="pb-14 xl:pb-[120px] md:pb-[64px] m-auto"
-        :class="showOfficeSwiper ? '' : 'px-[15px] lg:px-[120px]'">
+    <div class="pb-14 md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] m-auto"
+        :class="showOfficeSwiper ? '' : 'px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]'">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-start justify-end gap-3 mb-[32px] lg:mb-[64px]"
+            class="flex items-start justify-end gap-3 mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]"
         >
-            <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2] text-right">
+            <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] text-right">
                 {{ $t('about.bottomVideo.title') }}
             </h2>
         </div>
@@ -57,7 +57,7 @@
         </div>
 
         <div class="hidden lg:grid grid-cols-5 gap-3 mt-[40px]"
-             :class="showOfficeSwiper ? 'px-[15px] lg:px-[120px]' : ''"
+             :class="showOfficeSwiper ? 'px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]' : ''"
         >
             <div v-for="(city, index) in cities" :key="index"
                 @click="selectCity(index)"
@@ -93,7 +93,7 @@
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, delay: 300, ease: 'easeOut' } }"
             class="lg:hidden"
-            :class="showOfficeSwiper ? 'px-[15px] lg:px-[120px]' : ''"
+            :class="showOfficeSwiper ? 'px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]' : ''"
         >
             <div class="mt-[32px] mb-[24px]">
                 <h3 class="text-[32px]  font-[600] mb-[8px] text-white">

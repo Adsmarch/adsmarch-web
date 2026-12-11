@@ -1,5 +1,5 @@
 <template>
-  <section class="relative w-full bg-black text-white px-[15px] md:px-[40px] xl:px-[120px] overflow-hidden max-w-site mx-auto">
+  <section class="relative w-full bg-black text-white px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] overflow-hidden max-w-site mx-auto">
     
     <div v-if="loading" class="w-[300px] md:w-[450px] h-[48px] md:h-[80px] bg-[#2A2F3D] rounded animate-pulse mb-8 md:mb-[64px]"></div>
     <div v-else 
@@ -7,7 +7,7 @@
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 300, ease: 'easeOut' } }"
     class="flex items-start gap-3 xl:gap-6 shrink-0 mb-8 md:mb-[64px] opacity-0">
-      <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2] whitespace-nowrap">
+      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] whitespace-nowrap">
         {{ $t('appService.title', '我们的服务') }}
       </h2>
     </div>
@@ -31,7 +31,10 @@
             class="service-card single-card-m group relative flex flex-col justify-between h-[480px] p-6 overflow-hidden w-full transition-all duration-300"
           >
             <div class="card-bg-wrap absolute inset-0 z-0">
-              <img :src="item.image" :alt="displayItemTitle(item)" class="w-full h-full object-cover" />
+              <img :src="item.image" :alt="displayItemTitle(item)"
+                loading="lazy"
+                decoding="async"
+              class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80"></div>
             </div>
 
@@ -62,7 +65,10 @@
 
         <div class="single-card-pc hidden md:flex w-full bg-transparent overflow-hidden min-h-[500px] lg:min-h-[580px] group transition-all duration-300">
           <div class="w-1/2 relative overflow-hidden group/img">
-            <img :src="items[0].image" :alt="displayItemTitle(items[0])" class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105" />
+            <img :src="items[0].image" :alt="displayItemTitle(items[0])"
+              loading="lazy"
+              decoding="async"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
           </div>
 
@@ -76,7 +82,7 @@
               <h3 class="text-[32px] lg:text-[40px] xl:text-[48px] font-bold mb-6 leading-tight text-white group-hover:text-[#0043FF] transition-colors duration-300">
                 {{ displayItemTitle(items[0]) }}
               </h3>
-              <ul class="space-y-3 text-[18px] lg:text-[20px] xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300 leading-relaxed">
+              <ul class="space-y-3 text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300 leading-relaxed">
                 <li v-if="getPoint(items[0], 1)">{{ getPoint(items[0], 1) }}</li>
                 <li v-if="getPoint(items[0], 2)">{{ getPoint(items[0], 2) }}</li>
                 <li v-if="getPoint(items[0], 3)">{{ getPoint(items[0], 3) }}</li>
@@ -103,7 +109,10 @@
             <SwiperSlide v-for="(item, index) in items" :key="item.id" v-slot="{ isActive }" class="h-auto box-border shrink-0">
               <div class="service-card group relative flex flex-col justify-between h-[420px] p-6 overflow-hidden transition-all duration-300 w-full">
                 <div class="card-bg-wrap absolute inset-0 z-0">
-                  <img :src="item.image" :alt="displayItemTitle(item)" class="w-full h-full object-cover" />
+                  <img :src="item.image" :alt="displayItemTitle(item)"
+                    loading="lazy"
+                    decoding="async"
+                  class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80"></div>
                 </div>
 
@@ -150,7 +159,10 @@
             <div v-for="(item, index) in items" :key="item.id" class="h-auto box-border shrink-0 w-full">
               <div class="service-card group relative flex flex-col justify-between p-6 h-[520px] overflow-hidden transition-all duration-300 w-full">
                 <div class="card-bg-wrap absolute inset-0 z-0">
-                  <img :src="item.image" :alt="displayItemTitle(item)" class="w-full h-full object-cover" />
+                  <img :src="item.image" :alt="displayItemTitle(item)"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80"></div>
                 </div>
 
@@ -162,12 +174,12 @@
                 </div>
 
                 <div class="relative z-10 mt-auto">
-                  <h3 class="card-title md:text-[28px] lg:text-[32px] xl:text-[40px] font-bold mb-4 leading-tight transition-colors duration-300 text-white">
+                  <h3 class="card-title text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-bold mb-4 leading-tight transition-colors duration-300 text-white">
                     {{ displayItemTitle(item) }}
                   </h3>
                   <div class="grid transition-all duration-500 ease-in-out grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:mb-4">
                     <div class="overflow-hidden">
-                      <ul class="card-points space-y-2 md:text-[16px] lg:text-[18px] xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300">
+                      <ul class="card-points space-y-2 text-[16px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300">
                         <li v-if="getPoint(item, 1)">{{ getPoint(item, 1) }}</li>
                         <li v-if="getPoint(item, 2)">{{ getPoint(item, 2) }}</li>
                         <li v-if="getPoint(item, 3)">{{ getPoint(item, 3) }}</li>
@@ -200,7 +212,10 @@
               <SwiperSlide v-for="(item, index) in items" :key="item.id" v-slot="{ isActive }" class="h-auto box-border shrink-0">
                 <div class="service-card group relative flex flex-col justify-between aspect-[4.4/5.6] p-6 overflow-hidden  w-full">
                   <div class="card-bg-wrap absolute inset-0 z-0">
-                    <img :src="item.image" :alt="displayItemTitle(item)" class="w-full h-full object-cover" />
+                    <img :src="item.image" :alt="displayItemTitle(item)" 
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80"></div>
                   </div>
 
@@ -212,7 +227,7 @@
                   </div>
 
                   <div class="relative z-10 mt-auto">
-                    <h3 class="card-title md:text-[28px] lg:text-[32px] xl:text-[40px] font-bold mb-4 leading-tight transition-colors duration-300 text-white">
+                    <h3 class="card-title text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-bold mb-4 leading-tight transition-colors duration-300 text-white">
                       {{ displayItemTitle(item) }}
                     </h3>
                     <div 
@@ -224,7 +239,7 @@
                       ]"
                     >
                       <div class="overflow-hidden">
-                        <ul class="card-points space-y-2 md:text-[16px] lg:text-[18px] xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300">
+                        <ul class="card-points space-y-2 text-[16px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300">
                           <li v-if="getPoint(item, 1)">{{ getPoint(item, 1) }}</li>
                           <li v-if="getPoint(item, 2)">{{ getPoint(item, 2) }}</li>
                           <li v-if="getPoint(item, 3)">{{ getPoint(item, 3) }}</li>

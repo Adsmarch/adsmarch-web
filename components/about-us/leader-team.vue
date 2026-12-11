@@ -1,12 +1,12 @@
 <template>
-    <div class="pb-[28px] md:pb-[120px] px-[15px] md:px-[40px] xl:px-[120px] m-auto">
+    <div class="pb-[28px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] m-auto">
         <div v-if="loading" class="grid xl:grid-cols-4 md:grid-cols-3 gap-[24px] animate-pulse">
             <div class="col-span-2 md:col-span-1 xl:col-span-2 pr-10 md:pr-4 h-[300px] bg-[#131416] rounded"></div>
             <div v-for="i in 3" :key="i" class="h-[400px] bg-[#131416] rounded"></div>
         </div>
         <template v-else>
             <div class="hidden md:block w-full">
-                <div class="grid xl:grid-cols-4 md:grid-cols-3 gap-[24px] mb-[24px]">
+                <div class="grid xl:grid-cols-4 md:grid-cols-3 gap-[24px] mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px]">
                     <div 
                         v-motion
                         :initial="{ opacity: 0, y: 30 }"
@@ -14,7 +14,7 @@
                         class="col-span-2 md:col-span-1 xl:col-span-2 pr-10 md:pr-4 flex flex-col justify-center"
                     >
                         <div class="flex items-start gap-3 mb-[20px] md:mb-[24px]">
-                            <h2 class="text-[40px] sm:text-[48px] lg:text-[64px] xl:text-[96px] font-semibold leading-[1.2]">
+                            <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                                 {{ $t('about.leaderTeam.title') }}
                             </h2>
                         </div>
