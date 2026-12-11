@@ -1,13 +1,13 @@
 <template>
-    <div class="pt-[56px] md:pt-[120px] pb-[0] md:pb-[0]">
+    <div class="pt-[56px] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-[0] md:pb-[0]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pt-[0] md:pt-[120px] mb-[32px] md:mb-[48px]"
+            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pt-[0] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] mb-[32px] 3xl:mb-[48px]"
         >
             <div class="flex items-start gap-3 xl:gap-6">
-                <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[84px] 2xl:text-[96px] font-semibold leading-[1.2]">
+                <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                     {{ $t('careers.recruitItem.title') }}
                 </h2>
             </div>
@@ -46,7 +46,7 @@
                         </div>
 
                         <div class="flex items-start gap-3 flex-col">
-                            <h3 class="text-[20px] md:text-[24px] xl:text-[32px] font-semibold leading-[1.2] text-[#131416] group-hover:text-[#0043FF] transition line-clamp-2">
+                            <h3 class="text-[20px] md:text-[12.8px] lg:text-[17px] xl:text-[21px] 2xl:text-[25.6px] 3xl:text-[32px] font-semibold leading-[1.2] text-[#131416] group-hover:text-[#0043FF] transition line-clamp-2">
                                 {{ item.title }}
                             </h3>
                         </div>
@@ -67,7 +67,7 @@
                     type="button" 
                     @click="loadMore"
                     :disabled="loadingMore"
-                    class="md:px-[56px] md:py-[16px] w-[160px] h-[40px] md:w-[240px] md:h-[64px] bg-[#0043FF] text-white md:text-[20px] text-[14px] font-[600] rounded-[4px] hover:bg-[#103C93] disabled:cursor-not-allowed"
+                    class="px-4 py-2.5 3xl:px-8 3xl:py-4 w-[144px] md:w-[96px] lg:w-[128px] xl:w-[160px] 2xl:w-[192px] 3xl:w-[240px] h-[40px] md:h-[25.6px] lg:h-[34.13px] xl:h-[42.67px] 2xl:h-[51.2px] 3xl:h-[64px] bg-[#0043FF] text-white text-[14px] md:text-[8px] lg:text-[10.6px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] font-[600] rounded-[4px] hover:bg-[#103C93] disabled:cursor-not-allowed"
                 >
                     {{ loadingMore ? $t('insights.loading') : $t('insights.loadMore') }}
                 </button>

@@ -1,5 +1,5 @@
 <template>
-    <div class="relative w-full px-[15px] md:px-[40px] xl:px-[120px] mt-[56px] md:mt-[120px] mb-[56px] md:mb-[120px] mx-auto text-[#131416] bg-white max-w-site">
+    <div class="relative w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] mt-[56px] md:mt-[120px] mb-[56px] md:mb-[120px] mx-auto text-[#131416] bg-white max-w-site">
         
         <div 
             v-motion
@@ -8,7 +8,7 @@
             class="flex flex-col lg:flex-row lg:items-end justify-between gap-[32px] lg:gap-[48px] pb-[32px] md:pb-[56px] mb-[32px] md:mb-[56px] border-b border-[#D9DDE8]"
         >
             <div class="flex items-flex-start gap-[16px] md:gap-[24px]">
-                <h1 class="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] xl:text-[80px] 2xl:text-[96px] font-semibold leading-[1.2] tracking-tight">
+                <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] tracking-tight">
                     {{ $t('jobs.title') }}
                 </h1>
             </div>
@@ -40,7 +40,7 @@
             <div class="hidden md:block shrink-0 w-[26%] lg:w-[25%] xl:w-[26%]">
                 <div class="flex items-center justify-between pb-[32px] mb-[32px] border-b border-[#D9DDE8]">
                     <span class="text-[18px] md:text-[24px] xl:text-[32px] font-semibold text-[#131416]">{{ $t('jobs.filter') }}</span>
-                    <button @click="resetFilter" class="text-[12px] md:text-[18px] xl:text-[24px] font-semibold text-[#7D86A1] flex items-center gap-[4px]">
+                    <button @click="resetFilter" class="text-[12px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] font-semibold text-[#7D86A1] flex items-center gap-[4px]">
                         {{ $t('jobs.clear') }}
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3.3089 9.67277C4.5954 4.8716 9.53038 2.02243 14.3316 3.3089C15.9843 3.75176 17.4058 4.62803 18.507 5.78156L18.5075 3.88781H19.7075L19.707 8.10949H15.8298V6.90949H17.9093C16.9222 5.76232 15.5933 4.88918 14.021 4.46789C9.85999 3.35295 5.58285 5.82231 4.46789 9.98332C3.35295 14.1443 5.82233 18.4215 9.98332 19.5364C14.1443 20.6514 18.4215 18.182 19.5364 14.021L20.6954 14.3316C19.4089 19.1327 14.474 21.9819 9.67277 20.6954C4.87162 19.4089 2.02243 14.4739 3.3089 9.67277Z" fill="#7D86A1"/>
@@ -49,9 +49,9 @@
                 </div>
 
                 <div class="mb-[32px]">
-                    <h3 class="text-[12px] md:text-[18px] xl:text-[24px] font-semibold text-[#131416] mb-[20px]">{{ $t('jobs.city') }}</h3>
+                    <h3 class="text-[12px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] font-semibold text-[#131416] mb-[20px]">{{ $t('jobs.city') }}</h3>
                     <div class="space-y-[12px]">
-                        <label v-for="city in dynamicCities" :key="city" class="flex items-center gap-[8px] text-[12px] md:text-[16px] xl:text-[20px] text-[#454C5F] cursor-pointer hover:text-[#0043FF] group">
+                        <label v-for="city in dynamicCities" :key="city" class="flex items-center gap-[8px] text-[12px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] text-[#454C5F] cursor-pointer hover:text-[#0043FF] group">
                             <input 
                                 type="checkbox" 
                                 :value="city" 
@@ -64,9 +64,9 @@
                 </div>
 
                 <div class="mb-[32px]">
-                    <h3 class="text-[12px] md:text-[18px] xl:text-[24px] font-semibold text-[#131416] mb-[20px]">{{ $t('jobs.type') }}</h3>
+                    <h3 class="text-[12px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] font-semibold text-[#131416] mb-[20px]">{{ $t('jobs.type') }}</h3>
                     <div class="space-y-[12px]">
-                        <label v-for="type in dynamicTypes" :key="type" class="flex items-center gap-[8px] text-[12px] md:text-[16px] xl:text-[20px] text-[#454C5F] cursor-pointer hover:text-[#0043FF] group">
+                        <label v-for="type in dynamicTypes" :key="type" class="flex items-center gap-[8px] text-[12px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] text-[#454C5F] cursor-pointer hover:text-[#0043FF] group">
                             <input 
                                 type="checkbox" 
                                 :value="type" 
@@ -107,7 +107,7 @@
                             </svg>
 
                         </h3>
-                        <p class="text-[16px] md:text-[18px] xl:text-[20px] text-[#454C5F] mt-[8px] md:mt-[12px] flex items-center gap-[8px]">
+                        <p class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] text-[#454C5F] mt-[8px] md:mt-[12px] flex items-center gap-[8px]">
                             <span>{{ item.type }}</span>
                             <span class="text-[#454C5F]">|</span>
                             <span>{{ Array.isArray(item.city) ? item.city.join('/') : item.city }}</span>

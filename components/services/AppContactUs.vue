@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col md:flex-row md:gap-[80px] pb-[56px] md:pb-[120px] max-w-site mx-auto px-[15px] md:px-[40px] xl:px-[120px]">
+    <div class="flex flex-col md:flex-row md:gap-[80px] pb-[56px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
         <div class="md:w-[40%] flex flex-col md:justify-between justify-center md:mb-[0px]">
             <div 
                 v-motion
@@ -7,7 +7,7 @@
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
                 class="flex items-start gap-3 xl:gap-6 shrink-0 mb-8 md:mb-[64px] justify-center md:justify-start opacity-0"
             >
-                <h1 class="text-[40px] sm:text-[52px] md:text-[64px] xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
                     {{ $t('contact.title') }}
                 </h1>
             </div>
@@ -17,9 +17,9 @@
                     v-motion
                     :initial="{ opacity: 0, scale: 0.8 }"
                     :enter="{ opacity: 1, scale: 1, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-                    class="rounded-full flex items-center justify-center relative w-[78px] h-[78px] min-[1120px]:w-[162px] min-[1120px]:h-[162px] opacity-0">
+                    class="rounded-full flex items-center justify-center relative w-[80px] h-[80px] lg:w-[106px] lg:h-[106px] xl:w-[133px] xl:h-[133px] 2xl:w-[160px] 2xl:h-[160px] 3xl:w-[200px] 3xl:h-[200px] opacity-0">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none"
-                        class="w-[32px] min-[1120px]:w-[68px]">
+                        class="w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 3xl:w-16 3xl:h-16">
                         <path fill-rule="evenodd" clip-rule="evenodd"
                             d="M48.6947 21.78L67.504 8.27968V49.3586L59.0784 55.4455L59.0744 55.4404L59.0676 55.4455L59.0674 55.432L44.6406 37.4046L33.8718 47.8376L23.0305 37.4065L8.50313 55.4236V55.4455L8.49193 55.4374L8.48562 55.4455L0 49.3586L0.0105046 49.3431V8.27968L18.9207 21.7609L33.84 0L48.6947 21.78ZM53.4983 28.8234L59.0165 36.9141L58.9796 23.5134L53.4983 28.8234ZM8.55425 36.8812L14.0911 28.8052L8.59114 23.5134L8.55425 36.8812ZM29.5411 29.332L33.8718 32.4195L38.1775 29.3287L33.8769 23.955L29.5411 29.332Z"
                             fill="#0043FF" />
@@ -39,13 +39,13 @@
             <form @submit.prevent="onSubmit">
                 <div class="grid grid-cols-1 xl:grid-cols-2 md:gap-x-[24px] md:gap-y-[24px]">
                     <div v-for="field in currentConfig.fields" :key="field.key">
-                        <label class="block text-[18px] md:text-[20px] xl:text-[24px] md:mb-[12px] mb-[8px]">
+                        <label class="block text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] md:mb-[12px] mb-[8px]">
                             {{ field.label }}<span v-if="field.required"> *</span>
                         </label>
                         <input v-model="form[field.key]" :type="field.type || 'text'" :placeholder="field.placeholder"
                             :required="field.required" @blur="touched[field.key] = true"
                             :class="showError(field.key) ? 'border-[#FF6B6B]' : 'border-[#2A2D33]'"
-                            class="w-full h-[44px] mb-[20px] md:mb-[0px] md:h-[48px] bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] px-[12px] text-white text-[16px] md:text-[18px] xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200" />
+                            class="w-full h-[44px] mb-[20px] md:mb-[0px] md:h-[48px] bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] px-[12px] text-white text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200" />
                         <p v-if="showError(field.key)" class="text-[14px] text-[#FF6B6B] mt-[12px] mb-[20px] md:mb-[0px]">
                             {{ errors[field.key] }}
                         </p>
@@ -53,7 +53,7 @@
                 </div>
 
                 <template v-for="group in currentConfig.checkboxGroups" :key="group.key">
-                    <p class="text-[18px] md:text-[20px] xl:text-[24px] md:mb-[12px] mb-[8px] mt-[24px]">
+                    <p class="text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] md:mb-[12px] mb-[8px] mt-[24px]">
                         {{ group.title }}
                     </p>
                     <div class="flex md:flex-row flex-col flex-wrap md:gap-[12px] gap-[8px] md:gap-y-[12px] md:gap-x-[24px] items-start md:items-center">
@@ -62,7 +62,7 @@
                             <input type="checkbox" :value="opt" v-model="form[group.key]"
                                 @change="handleOptionChange(group.key)"
                                 class="area-checkbox w-[16px] h-[16px] md:w-[20px] md:h-[20px] shrink-0" />
-                            <span class="text-[16px] md:text-[18px] xl:text-[20px]"
+                            <span class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px]"
                                 :class="form[group.key]?.includes(opt) ? 'text-white' : 'text-[#454C5F]'">
                                 {{ opt }}
                             </span>
@@ -88,7 +88,7 @@
                         :placeholder="currentConfig.messagePlaceholder || $t('contact.messagePlaceholder')"
                         @blur="touched.message = true"
                         :class="showError('message') ? 'border-[#FF6B6B]' : 'border-[#2A2D33]'"
-                        class="w-full bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] p-[12px] text-white text-[16px] md:text-[18px] xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200 resize-y"></textarea>
+                        class="w-full bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] p-[12px] text-white text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200 resize-y"></textarea>
                     <p v-if="showError('message')" class="text-[14px] text-[#FF6B6B] mt-[4px]">{{ errors.message }}</p>
                 </div>
 

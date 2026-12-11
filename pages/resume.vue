@@ -1,5 +1,5 @@
 <template>
-    <div class="text-[#131416] w-full px-[15px] md:px-[40px] xl:px-[120px] m-auto max-w-site">
+    <div class="text-[#131416] w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] m-auto max-w-site">
         <ResumeForm />
     </div>
 </template>

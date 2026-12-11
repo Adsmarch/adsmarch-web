@@ -1,5 +1,5 @@
 <template>
-  <section class="relative w-full h-[80vh] xl:h-[calc(100vh-96px)] max-h-[1080px] overflow-hidden bg-black text-white flex items-center">
+  <section class="relative w-full h-[70vh] md:h-[50vh] lg:h-[60vh] xl:h-[70vh] 2xl:h-[calc(100vh-96px)] max-h-[1080px] overflow-hidden bg-black text-white flex items-center">
     <div class="absolute inset-0 z-0">
       <video
         autoplay
@@ -23,13 +23,13 @@
       <div class="absolute inset-0 bg-black/40"></div>
     </div>
 
-    <div class="relative z-10 max-w-site w-full mx-auto h-full flex flex-col justify-between px-[15px] md:px-[40px] xl:px-[120px]">
+    <div class="relative z-10 max-w-site w-full mx-auto h-full flex flex-col justify-between px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
       <div
       v-motion
       :initial="{ opacity: 0, y: 50 }"
       :visible-once="{ opacity: 1, y: 0, transition: { duration: 300, ease: 'easeOut' } }" 
       class="mt-[56px] md:mt-[120px] max-w-[980px] opacity-0">
-        <h1 class="text-[40px] sm:text-[48px] md:text-[64px] xl:text-[96px] font-semibold leading-[1.2]">
+        <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
           {{ $t('homeBanner.title') }}
         </h1>
       </div>
@@ -41,7 +41,7 @@
             :enter="{ opacity: 1, scale: 1, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
             class="shrink-0 opacity-0"
           > 
-          <div class="relative w-[80px] h-[80px] md:w-[200px] md:h-[200px] flex items-center justify-center">
+          <div class="relative w-[80px] h-[80px] lg:w-[106px] lg:h-[106px] xl:w-[133px] xl:h-[133px] 2xl:w-[160px] 2xl:h-[160px] 3xl:w-[200px] 3xl:h-[200px] flex items-center justify-center">
             <svg 
               class="w-full h-full animate-[spin_12s_linear_infinite]" 
               viewBox="0 0 200 200"
@@ -59,7 +59,7 @@
               </text>
             </svg>
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <img src="/logo-icon.svg" alt="Logo Icon" class="w-8 h-8 md:w-16 md:h-16 object-contain" />
+              <img src="/logo-icon.svg" alt="Logo Icon" class="w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 3xl:w-16 3xl:h-16 object-contain" />
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
           v-motion
           :initial="{ opacity: 0, y: 50 }"
           :visible-once="{ opacity: 1, y: 0, transition: { duration: 300, ease: 'easeOut' } }" 
-          class="text-[20px] sm:text-[24px] xl:text-[32px] text-white leading-[1.4] font-normal opacity-0">
+          class="text-[20px] md:text-[12.8px] lg:text-[17px] xl:text-[21px] 2xl:text-[25.6px] 3xl:text-[32px] text-white leading-[1.4] font-normal opacity-0">
             {{ $t('homeBanner.subtitle') }}
           </p> 
 
@@ -80,10 +80,10 @@
           class="opacity-0">
             <NuxtLinkLocale
               to="/contact"
-              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-8 sm:py-4 bg-[#0043FF] text-white text-[14px] sm:text-[20px] font-semibold rounded hover:bg-[#103C93] transition-colors duration-200 w-auto min-w-[120px] sm:w-[240px] h-[40px] sm:h-[64px]"
+              class="inline-flex items-center justify-center gap-2 md:gap-1 xl:gap-2 px-4 py-2.5 3xl:px-8 3xl:py-4 bg-[#0043FF] text-white text-[14px] md:text-[8px] lg:text-[10.6px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] font-semibold rounded hover:bg-[#103C93] transition-colors duration-200 w-[144px] md:w-[96px] lg:w-[128px] xl:w-[160px] 2xl:w-[192px] 3xl:w-[240px] h-[40px] md:h-[25.6px] lg:h-[34.13px] xl:h-[42.67px] 2xl:h-[51.2px] 3xl:h-[64px]"
             >
               <span>{{ $t('homeBanner.btn') }}</span>
-              <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1.5 h-2.5 sm:w-2 sm:h-3 ml-1">
+              <svg width="6" height="12" viewBox="0 0 6 12" fill="none" class="w-1.5 h-2.5 md:w-1 md:h-1.5 xl:w-[4.8px] xl:h-[9.6px] 2xl:w-[6px] 2xl:h-[12px] ml-1">
                 <path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"/>
               </svg>
             </NuxtLinkLocale>

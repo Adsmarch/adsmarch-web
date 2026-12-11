@@ -1,8 +1,8 @@
 <template>
-  <footer class="relative w-full text-white overflow-hidden bg-black">
-    <div class="mx-auto p-6 md:p-12 xl:p-[120px] pt-14 pb-14 md:pt-16 md:pb-10 flex flex-col justify-between max-w-site footer-bg">
+  <footer class="relative w-full text-white overflow-hidden bg-[#131416]">
+    <div class="mx-auto p-6 md:p-12 lg:p-[64px] xl:p-[80px] 2xl:p-[96px] 3xl:p-[120px] pt-14 pb-14 md:pt-16 md:pb-10 flex flex-col justify-between max-w-site footer-bg">
       
-      <div class="z-10 mb-14 md:mb-[120px]">
+      <div class="z-10 mb-14 md:mb-[48px] lg:mb-[64px] xl:mb-[80px] 2xl:mb-[96px] 3xl:mb-[120px]">
         <svg class="h-10 md:h-14 w-auto" viewBox="0 0 338 56" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M49.1816 21.9978L68.179 8.36247V49.8521L59.6692 56L59.6652 55.9948L59.6583 56L59.6581 55.9863L45.087 37.7787L34.2105 48.3159L23.2608 37.7806L8.58816 55.9778V56L8.57684 55.9917L8.57048 56L0 49.8521L0.0106097 49.8366V8.36247L19.1099 21.9785L34.1784 0L49.1816 21.9978ZM54.0333 29.1117L59.6067 37.2832L59.5694 23.7485L54.0333 29.1117ZM8.63979 37.25L14.232 29.0933L8.67705 23.7485L8.63979 37.25ZM29.8365 29.6253L34.2105 32.7437L38.5593 29.622L34.2157 24.1945L29.8365 29.6253Z" fill="white"/>
           <path d="M168.936 19.7731C171.476 19.5655 173.971 20.043 176.255 21.1459C178.54 22.2488 181.112 23.8498 179.205 26.5034C177.158 29.3497 175.578 26.8294 173.377 25.8955C171.44 25.0742 167.887 24.4902 166.399 26.3907C164.406 28.9316 167.593 30.1116 169.506 30.6957C174.105 32.0951 180.571 32.7919 181.118 38.9054C182.003 48.8171 169.884 50.7622 162.838 47.2962C160.738 46.2615 157.951 43.8894 159.728 41.4048C161.605 38.7751 162.802 40.5422 164.739 41.6363C167.365 43.1157 170.603 44.1622 173.517 42.7628C175.605 41.7607 175.795 39.5104 173.953 38.108C170.261 35.3032 162.291 36.3853 160.363 30.6601C158.278 24.4635 163.132 20.2475 168.942 19.7731H168.936Z" fill="white"/>
@@ -80,7 +80,7 @@ const localePath = useLocalePath()
   background-position: right bottom;
   background-size: cover;
   background-repeat: no-repeat;
-  background-color: #000;
+  background-color: #131416;
 }
 @media (min-width: 768px) and (max-width: 999px) {
   .footer-bg {

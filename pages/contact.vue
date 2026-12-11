@@ -1,6 +1,6 @@
 <template>
     <div class="bg-black w-full">
-      <div class="max-w-site m-auto px-[15px] md:px-[40px] xl:px-[120px] text-white">
+      <div class="max-w-site m-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] text-white">
         <ContactUs />
       </div>
     </div>

@@ -1,6 +1,6 @@
 <template>
     <div class="pt-[56px] md:pt-[0] pb-[0px] text-[#131416]">
-        <div v-if="loading" class="pt-[56px] md:pt-[120px] pb-8 animate-pulse">
+        <div v-if="loading" class="pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-8 animate-pulse">
             <div class="flex flex-col items-center justify-center mb-12">
                 <div class="h-16 bg-[#D9DDE8] rounded w-1/3"></div>
             </div>
@@ -17,10 +17,10 @@
                 v-motion
                 :initial="{ opacity: 0, y: 30 }"
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-                class="flex flex-col items-center text-center pt-[0] md:pt-[120px]"
+                class="flex flex-col items-center text-center pt-[0] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px]"
             >
                 <div class="flex items-start justify-center gap-3 mb-8 md:mb-0">
-                    <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[84px] 2xl:text-[96px] font-semibold leading-[1.2]">
+                    <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                         {{ $t('careers.employeeQuotes.title') }}
                     </h2>
                 </div>
@@ -30,7 +30,7 @@
                 v-motion
                 :initial="{ opacity: 0, y: 40 }"
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-                class="hidden md:block relative pt-[32px] md:pt-[64px]"
+                class="hidden md:block relative pt-[32px] md:pt-[38px] lg:pt-[42px] xl:pt-[48px] 2xl:pt-[52px] 3xl:pt-[64px]"
             >
                 <Swiper
                     :modules="[SwiperNavigation, SwiperPagination, SwiperAutoplay]"
@@ -57,12 +57,12 @@
                                         <path d="M42.3433 56C43.564 45.3333 46.0055 35.2 49.6676 25.6C53.4823 16 58.2888 7.46667 64.0872 0H84C80.3379 7.31429 77.3624 16.2286 75.0736 26.7429C72.9373 37.1048 71.8692 46.8571 71.8692 56H42.3433ZM0 56C1.22071 45.6381 3.66213 35.6571 7.32425 26.0571C10.9864 16.3048 15.7166 7.61905 21.515 0H41.6567C37.9945 7.16191 35.0191 16 32.7302 26.5143C30.594 37.0286 29.5259 46.8571 29.5259 56H0Z" fill="#D9DDE8"/>
                                     </svg>
                                 </div>
-                                <p class="relative z-10 text-[24px] md:text-[32px] xl:text-[48px] font-semibold leading-[1.5] text-[#454C5F] mb-[32px]">
+                                <p class="relative z-10 text-[24px] md:text-[28px] lg:text-[32px] xl:text-[40px] 3xl:text-[48px] font-semibold leading-[1.5] text-[#454C5F] mb-[32px]">
                                     {{ item.content }}
                                 </p>
                                 <div class="relative z-10 flex items-center justify-end">
                                     <div class="text-right">
-                                        <div class="text-[20px] md:text-[28px] xl:text-[40px] font-semibold text-[#0043FF]">—— {{ item.name }}</div>
+                                        <div class="text-[20px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold text-[#0043FF]">—— {{ item.name }}</div>
                                         <div class="text-[16px] md:text-[24px] xl:text-[32px] text-[#7D86A1] font-semibold">{{ item.role }}</div>
                                     </div>
                                 </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="px-[15px] md:px-[40px] xl:px-[120px] m-auto">
+  <div class="px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px]  2xl:px-[96px] 3xl:px-[120px] m-auto">
     <div v-if="loading" class="pt-[56px] animate-pulse space-y-4">
       <div class="h-16 bg-[#2A2F3D] rounded w-1/2"></div>
       <div class="h-24 bg-[#131416] rounded w-full"></div>
@@ -9,13 +9,13 @@
       v-motion
       :initial="{ opacity: 0, y: 40 }"
       :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }"
-      v-else class="relative flex min-[1120px]:flex-row flex-col justify-between pt-[56px] min-[1120px]:pt-[120px] overflow-hidden min-h-[420px] min-[1120px]:min-h-[380px]">
+      v-else class="relative flex min-[1120px]:flex-row flex-col justify-between pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] overflow-hidden min-h-[420px] min-[1120px]:min-h-[380px]">
       <div class="flex flex-col w-full min-[1120px]:w-[45%]">
         <div class="z-10">
             <div 
-              class=" rounded-full  flex items-center justify-center relative w-[96px] h-[96px] md:w-[160px] md:h-[160px] lg:w-[200px] lg:h-[200px]">
+              class=" rounded-full  flex items-center justify-center relative w-[80px] h-[80px] lg:w-[106px] lg:h-[106px] xl:w-[133px] xl:h-[133px] 2xl:w-[160px] 2xl:h-[160px] 3xl:w-[200px] 3xl:h-[200px]">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none"
-                  class="w-[32px] md:w-[54px] lg:w-[68px]">
+                  class="w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 3xl:w-16 3xl:h-16">
                   <path fill-rule="evenodd" clip-rule="evenodd"
                       d="M48.6947 21.78L67.504 8.27968V49.3586L59.0784 55.4455L59.0744 55.4404L59.0676 55.4455L59.0674 55.432L44.6406 37.4046L33.8718 47.8376L23.0305 37.4065L8.50313 55.4236V55.4455L8.49193 55.4374L8.48562 55.4455L0 49.3586L0.0105046 49.3431V8.27968L18.9207 21.7609L33.84 0L48.6947 21.78ZM53.4983 28.8234L59.0165 36.9141L58.9796 23.5134L53.4983 28.8234ZM8.55425 36.8812L14.0911 28.8052L8.59114 23.5134L8.55425 36.8812ZM29.5411 29.332L33.8718 32.4195L38.1775 29.3287L33.8769 23.955L29.5411 29.332Z"
                       fill="#0043FF" />
@@ -36,11 +36,11 @@
 
       <div class="flex flex-col w-full min-[1120px]:w-[45%]">
         <div class="relative z-10 flex flex-col min-[1120px]:flex-row md:justify-start justify-end gap-4">
-          <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2] min-[1120px]:text-left text-right min-[1120px]:mb-[64px] mb-[32px]">
+          <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] min-[1120px]:text-left text-right mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[54px] 3xl:mb-[64px]">
             {{ displayTitle2 }}
           </h2>
         </div>
-        <div class="min-[1120px]:mt-[24px] mt-[16px] font-[400] text-[16px] md:text-[18px] lg:text-[20px] leading-[1.5]">
+        <div class="font-[400] text-[16px] md:text-[12px] lg:text-[14px] xl:text-[16px] 2xl:text-[18px] 3xl:text-[20px] leading-[1.5]">
           <p style="white-space: pre-line;" v-html="displayDesc2">
           </p>
         </div>
@@ -50,7 +50,7 @@
     </div>
     </div>
 
-    <div class="mb-[28px] lg:mb-[120px] md:mb-[64px]">
+    <div class="mb-[28px] md:mb-[48px] lg:mb-[64px] xl:mb-[80px] 2xl:mb-[96px] 3xl:mb-[120px]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
@@ -58,7 +58,7 @@
             class="flex items-center justify-between mb-[32px] md:mb-[64px] md:mt-[120px] mt-[56px]"
         >
         <div class="flex items-start gap-3 xl:gap-6">
-          <h3 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2]">
+          <h3 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
             {{ $t('about.development.devTitle', '发展历程') }}
           </h3>
         </div>
@@ -137,20 +137,20 @@
                               ease: 'easeOut' 
                           } 
                       }"
-                      class="swiper-progress timeline-card border-l-[#454C5F] border-l-[1px] py-[24px] pl-[8px] pr-[20px] md:py-[40px] md:pl-[12px] md:pr-[32px] md:p-6 h-[320px] md:h-[460px] justify-between flex flex-col transition-all"
+                      class="swiper-progress timeline-card border-l-[#454C5F] border-l-[1px] py-[24px] pl-[8px] pr-[20px] md:py-[40px] md:pl-[12px] md:pr-[32px] md:p-6 h-[320px] md:h-[320px] lg:h-[360px] xl:h-[380px] 2xl:h-[420px] 3xl:h-[460px] justify-between flex flex-col transition-all"
                   >
                       <span></span>
                       <div>
                           <div
-                              class="card-year text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] leading-[1.2] font-[400] md:mb-[40px] mb-[32px] transition-colors duration-300">
+                              class="card-year text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] leading-[1.2] font-[400] mb-[32px] md:mb-[24px] lg:mb-[28px] xl:mb-[32px] 2xl:mb-[36px] 3xl:mb-[40px] transition-colors duration-300">
                               {{ item.year }}
                           </div>
                           <div
-                              class="card-title text-[28px] md:text-[34px] xl:text-[40px] leading-[1.2] font-[600] mb-[12px] md:mb-[20px] transition-colors duration-300">
+                              class="card-title text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] leading-[1.2] font-[600] mb-[12px] md:mb-[20px] transition-colors duration-300">
                               {{ item.title }}
                           </div>
                           <p
-                              class="card-desc text-[16px] md:text-[20px] leading-relaxed transition-colors duration-300">
+                              class="card-desc text-[16px] md:text-[12px] lg:text-[14px] xl:text-[16px] 2xl:text-[18px] 3xl:text-[20px] leading-relaxed transition-colors duration-300">
                               {{ item.desc }}
                           </p>
                       </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full px-[15px] md:px-[40px] xl:px-[120px] py-[56px] md:py-[120px] text-[#131416] bg-white max-w-site mx-auto">
+  <div class="w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] py-[56px] md:py-[120px] text-[#131416] bg-white max-w-site mx-auto">
     <button type="button" @click="goBack"
       class="inline-block text-[#7D86A1] text-[16px] md:text-[18px] lg:text-[20px] font-[600] leading-[1] text-left">
       <div class="flex gap-[8px] items-center">

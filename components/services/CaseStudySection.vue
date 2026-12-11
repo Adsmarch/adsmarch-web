@@ -1,12 +1,12 @@
 <template>
-  <section class="relative w-full bg-black text-white py-[56px] md:pt-[120px] md:pb-[120px] overflow-hidden select-none max-w-site mx-auto px-[15px] md:px-[40px] xl:px-[120px]">
+  <section class="relative w-full bg-black text-white py-[56px] md:py-[48px] lg:py-[64px] xl:py-[80px] 2xl:py-[96px] 3xl:py-[120px] overflow-hidden select-none max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
     <div v-if="loading" class="w-[300px] md:w-[450px] h-[48px] md:h-[80px] bg-[#2A2F3D] rounded animate-pulse mb-8 md:mb-[64px]"></div>
     <div v-else 
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 300, ease: 'easeOut' } }"
      class="flex items-start gap-3 xl:gap-6 shrink-0 mb-8 md:mb-[64px] justify-center opacity-0">
-      <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2]">
+      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
         {{ $t('classicCases.title') }}
       </h2>
     </div>
@@ -49,7 +49,10 @@
               :class="{ 'cursor-pointer': item.has_video && item.videoUrl }"
               @click="handleMediaClick(item)"
             >
-              <img :src="item.coverImage" :alt="displayTitle(item)" class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-[1.02]" />
+              <img :src="item.coverImage" :alt="displayTitle(item)" 
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-[1.02]" />
               
               <div v-if="item.has_video && item.videoUrl" class="absolute inset-0 bg-black/20 group-hover/img:bg-black/40 transition-colors flex items-center justify-center">
                 <div class="w-10 h-10 md:w-16 md:h-16 rounded-full bg-black/50 backdrop-blur-sm border border-white/30 flex items-center justify-center transition-transform duration-300 group-hover/img:scale-110">
@@ -58,12 +61,14 @@
               </div>
             </div>
 
-            <div class="px-4 py-6 md:px-8 md:py-12 flex flex-col md:flex-row md:justify-between items-center md:items-center relative flex-1 md:gap-4"
+            <div class="px-4 py-6 md:px-8 md:py-4 lg:py-6 xl:px-8 2xl:px-10 3xl:py-12 flex flex-col md:flex-row md:justify-between items-center md:items-center relative flex-1 md:gap-4"
                 :class="{ 'text-area-container': displaySubtitle(item) || displayDescription(item) }"
             >
               
               <div class="mb-2 md:mb-0 w-full md:w-auto">
-                <img v-if="item.titleLogo" :src="item.titleLogo" :alt="displayTitle(item)"
+                <img v-if="item.titleLogo" :src="item.titleLogo" :alt="displayTitle(item)" 
+                  loading="lazy"
+                  decoding="async"
                   class="h-[86px] w-auto object-contain m-auto" />
                 <template v-else>
                   <h3
@@ -73,7 +78,7 @@
                   </h3>
 
                   <h3
-                    class="hidden md:block md:text-[56px]  font-semibold leading-[1.2] text-white"
+                    class="hidden md:block md:text-[28px] lg:text-[32px] xl:text-[42px] 2xl:text-[48px] 3xl:text-[56px]  font-semibold leading-[1.2] text-white"
                     :class="{ 'md:max-w-[320px]': displaySubtitle(item) || displayDescription(item) }"
                     v-html="formatPcTitle(item)"
                   />
@@ -86,7 +91,7 @@
               >
                 <h4 
                   v-if="displaySubtitle(item)" 
-                  class="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[24px] xl:text-[28px] font-semibold text-white leading-snug"
+                  class="text-[18px] sm:text-[18px] md:text-[16px] lg:text-[18px] xl:text-[20px] 2xl:text-[24px] 3xl:text-[28px] font-semibold text-white leading-snug"
                   v-html="formatSubtitle(item)"
                 />
                 

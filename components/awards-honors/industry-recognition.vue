@@ -1,13 +1,13 @@
 <template>
-    <div class="pt-[28px] md:pt-[120px]">
+    <div class="pt-[28px] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-center justify-between mb-[32px] md:mb-[48px] xl:mb-[64px]"
+            class="flex items-center justify-between mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px]"
         >
             <div class="flex items-start md:gap-[24px] gap-[12px]">
-                <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2]">
+                <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                     {{ $t('awards.industry.title') }}
                 </h2>
             </div>
@@ -72,7 +72,7 @@
                     <div class="h-full rounded-[4px] overflow-hidden bg-[#1A1B1E] flex flex-col">
                         <img :src="item.image" :alt="item.desc" class="w-full aspect-[16/9] object-cover" loading="lazy" />
                         <div class="px-[16px] py-[20px] md:px-[24px] md:py-[30px] xl:px-[32px] xl:py-[40px] flex flex-col">
-                            <span class="text-[#0043FF] text-[24px] md:text-[32px] xl:text-[40px] font-[600] leading-[1.2] mt-[24px] md:mb-[12px] mb-[8px]">
+                            <span class="text-[#0043FF] text-[24px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-[600] leading-[1.2] mt-[24px] md:mb-[12px] mb-[8px]">
                                 {{ item.year }}
                             </span>
                             <p class="text-white text-[18px] md:text-[24px] xl:text-[32px] font-[600] leading-[1.2]">

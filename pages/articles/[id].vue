@@ -1,5 +1,5 @@
 <template>
-    <div class="w-full px-[15px] md:px-[40px] xl:px-[120px]  py-[56px] md:py-[120px] text-[#131416] max-w-site mx-auto">
+    <div class="w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]  py-[56px] md:py-[120px] text-[#131416] max-w-site mx-auto">
         <button @click="goBack" class="inline-block text-[#7D86A1] text-[16px] md:text-[18px] lg:text-[20px] font-[600] leading-[1] text-left">
             <div class="flex gap-[8px] items-center">
                 <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -10,7 +10,7 @@
         </button>
 
         <div v-if="currentArticle">
-            <h1 v-if="currentArticle.title" class="text-[40px] sm:text-[48px] md:text-[60px] xl:text-[72px] font-semibold mb-[24px] md:mb-[32px] leading-[1.2] mt-[48px] md:mt-[64px]">
+            <h1 v-if="currentArticle.title" class="text-[40px] md:text-[48px] lg:text-[52px] xl:text-[58px] 2xl:text-[64px] 3xl:text-[72px] font-semibold mb-[24px] md:mb-[32px] leading-[1.2] mt-[48px] md:mt-[64px]">
                 {{ currentArticle.title }}
             </h1>
 
@@ -88,9 +88,9 @@
     </div>
 
     <div v-if="visibleList.length > 0" class="bg-[#000] text-[#fff] py-[56px] w-full">
-        <div class="max-w-site mx-auto px-[15px] md:px-[40px] xl:px-[120px]">
+        <div class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
             <div class="flex md:gap-[24px] gap-[12px] mb-[32px] md:mb-[64px]">
-                <p class="text-[40px] sm:text-[52px] md:text-[64px] xl:text-[96px] font-semibold leading-[1.2]">{{ $t('insightId.title') }}</p>
+                <p class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">{{ $t('insightId.title') }}</p>
             </div>
             <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-y-[32px] gap-y-[12px] md:items-start">
                 <NuxtLink v-for="item in visibleList" :key="item.id" :to="{ path: localePath(`/articles/${item.slug || item.id}`), query: { collection: $route.query.collection || 'blogs' } }"
@@ -293,6 +293,7 @@ const visibleList = computed(() => {
             slug: r.slug || '',
             date: (d && !isNaN(d.getTime())) ? `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}` : '',
             category: r.category || '',
+            category_zh: r.category_zh || '',
             title: isEn && r.title_en ? r.title_en : (r.title || ''),
             shortdesc: isEn && r.shortdesc_en ? r.shortdesc_en : (r.shortdesc || ''),
             image: r.cover_image ? `https://api.adsmarch.bot.cd/api/files/${r.collectionId || route.query.collection || 'blogs'}/${r.id}/${r.cover_image}` : ''

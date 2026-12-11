@@ -1,5 +1,5 @@
 <template>
-    <div class="pt-[56px] md:pt-[120px] pb-[0] md:pb-[0]">
+    <div class="pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-[0] md:pb-[0]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 40 }"
@@ -28,7 +28,11 @@
             <div class="w-full md:w-1/2 flex items-center justify-start md:justify-center gap-8 md:gap-20 h-[160px] lg:h-[240px]">
                 <div class="flex flex-col items-start">
                     <div class="w-[120px] h-[120px] md:w-[164px] md:h-[164px] bg-white rounded-[4px] md:rounded-[8px] flex items-center justify-center">
-                        <img :src="wechatQr" :alt="$t('careers.contact.wechatLabel')" class="w-full h-full object-contain select-none" draggable="false" />
+                        <img :src="wechatQr" :alt="$t('careers.contact.wechatLabel')"
+                          loading="lazy"
+                          decoding="async"
+                        class="w-full h-full object-contain select-none" 
+                        draggable="false" />
                     </div>
                     <p class="text-[20px] md:text-[24px] text-[#454C5F] font-semibold mt-3 md:mt-6 w-full text-center">
                         {{ $t('careers.contact.wechatLabel') }}
@@ -37,7 +41,11 @@
                 
                 <div class="flex flex-col items-start">
                     <div class="w-[120px] h-[120px] md:w-[164px] md:h-[164px] bg-white rounded-[4px] md:rounded-[8px] flex items-center justify-center">
-                        <img :src="xiaohongshuQr" :alt="$t('careers.contact.xiaohongshuLabel')" class="w-full h-full object-contain select-none" draggable="false" />
+                        <img :src="xiaohongshuQr" :alt="$t('careers.contact.xiaohongshuLabel')"
+                          loading="lazy"
+                          decoding="async"
+                        class="w-full h-full object-contain select-none" 
+                        draggable="false" />
                     </div>
                     <p class="text-[20px] md:text-[24px] text-[#454C5F] font-semibold mt-3 md:mt-6 w-full text-center">
                         {{ $t('careers.contact.xiaohongshuLabel') }}

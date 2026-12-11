@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col md:flex-row  md:gap-[80px] py-[56px] md:py-[120px]">
+    <div class="flex flex-col md:flex-row  md:gap-[80px] py-[56px] md:py-[48px] lg:py-[64px] xl:py-[80px] 2xl:py-[96px] 3xl:py-[120px]">
         <div class="md:w-[40%] flex flex-col md:justify-between mb-[56px] md:mb-[0px]">
             <div 
             v-motion
@@ -7,15 +7,15 @@
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
             class="opacity-0"
             >
-                <h1 class="text-[40px] sm:text-[52px] md:text-[64px] xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
                     {{ $t('contact.title') }}
                 </h1>
-                <p class="text-[28px] sm:text-[32px] md:text-[36px] xl:text-[40px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                <p class="text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
                     {{ $t('contact.subtitle') }}
                 </p>
 
                 <div
-                    class="mt-[32px] md:mt-[80px] space-y-[8px] md:space-y-[12px] text-[#7D86A1] text-[18px] md:text-[20px] xl:text-[24px]">
+                    class="mt-[32px] md:mt-[80px] space-y-[8px] md:space-y-[12px] text-[#7D86A1] text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px]">
                     <p>business@adsmarch.com</p>
                     <p>010-6295 6881</p>
                     <p>{{ $t('footer.locations') }}</p>
@@ -48,26 +48,26 @@
             <form @submit.prevent="onSubmit">
                 <div class="grid grid-cols-1 xl:grid-cols-2 md:gap-x-[24px] md:gap-y-[24px]">
                     <div v-for="field in fields" :key="field.key">
-                        <label class="block text-[18px]  md:text-[20px] xl:text-[24px] md:mb-[12px] mb-[8px]">
+                        <label class="block text-[18px]  md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] md:mb-[12px] mb-[8px]">
                             {{ field.label }}<span v-if="field.required"> *</span>
                         </label>
                         <input v-model="form[field.key]" :type="field.type || 'text'" :placeholder="field.placeholder"
                             :required="field.required" @blur="touched[field.key] = true"
                             :class="showError(field.key) ? 'border-[#FF6B6B]' : 'border-[#2A2D33]'"
-                            class="w-full h-[44px] mb-[20px] md:mb-[0px] md:h-[48px] bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] px-[12px] text-white text-[16px] md:text-[18px] xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200" />
+                            class="w-full h-[44px] mb-[20px] md:mb-[0px] md:h-[48px] bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] px-[12px] text-white text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200" />
                         <p v-if="showError(field.key)" class="text-[14px] text-[#FF6B6B] mt-[12px] mb-[20px] md:mb-[0px]">
                             {{ errors[field.key] }}
                         </p>
                     </div>
                 </div>
 
-                <p class="text-[18px]  md:text-[20px] xl:text-[24px]  md:mb-[12px] mb-[8px] mt-[24px]">{{ $t('contact.businessTitle') }}</p>
+                <p class="text-[18px]  md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px]  md:mb-[12px] mb-[8px] mt-[24px]">{{ $t('contact.businessTitle') }}</p>
                 <div class="flex md:flex-row flex-col flex-wrap md:gap-[12px] gap-[8px] md:gap-y-[12px] md:gap-x-[24px]">
                     <label v-for="area in businessAreas" :key="area.id"
                         class="flex items-center gap-[8px] cursor-pointer select-none">
                         <input type="checkbox" :value="area.id" v-model="form.areas"
                             class="area-checkbox w-[16px] h-[16px] md:w-[20px] md:h-[20px] shrink-0" />
-                        <span class="text-[16px] md:text-[18px] xl:text-[20px]"
+                        <span class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px]"
                             :class="form.areas.includes(area.id) ? 'text-white' : 'text-[#454C5F]'">
                             {{ $t(`contact.businessAreas.${area.id}`) }}
                         </span>
@@ -78,7 +78,7 @@
                 <textarea v-model="form.message" required rows="4" :placeholder="$t('contact.messagePlaceholder')"
                     @blur="touched.message = true"
                     :class="showError('message') ? 'border-[#FF6B6B]' : 'border-[#2A2D33]'"
-                    class="w-full bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] p-[12px] text-white text-[16px] md:text-[18px] xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200 resize-y"></textarea>
+                    class="w-full bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] p-[12px] text-white text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200 resize-y"></textarea>
                 <p v-if="showError('message')" class="text-[14px] text-[#FF6B6B] mt-[4px]">{{ errors.message }}</p>
 
                 <button type="submit" :disabled="!isFormValid || submitting"

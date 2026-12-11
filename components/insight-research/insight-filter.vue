@@ -6,7 +6,7 @@
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
             class="flex md:gap-[24px] gap-[12px] mb-[32px] md:mb-[64px]"
         >
-            <p class="text-[40px] sm:text-[52px] md:text-[64px] xl:text-[96px] font-semibold leading-[1.2]">
+            <p class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
                 {{ $t('insightFilter.title') }}
             </p>
         </div>

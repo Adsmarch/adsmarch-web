@@ -1,19 +1,19 @@
 <template>
-  <div class="px-[15px] md:px-[40px] xl:px-[120px] pb-[64px] md:pb-[120px] m-auto">
-    <div v-if="loading" class="pt-[56px] md:pt-[120px] animate-pulse space-y-6">
+  <div class="px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pb-[64px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] m-auto">
+    <div v-if="loading" class="pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] animate-pulse space-y-6">
       <div class="h-16 md:h-24 bg-[#2A2F3D] rounded w-3/4"></div>
       <div class="h-32 bg-[#131416] rounded w-full"></div>
       <div class="w-full aspect-[16/9] md:aspect-[21/9] bg-[#131416] rounded-[4px] md:rounded-xl mt-8"></div>
     </div>
 
     <template v-else>
-      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8 mb-[32px] md:mb-[64px] pt-[56px] md:pt-[120px]">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8 mb-[32px] md:mb-[64px] pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px]">
         <div
         v-motion
         :initial="{ opacity: 0, y: 50 }"
         :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
          class="flex flex-col opacity-0">
-          <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2] whitespace-pre-line" v-html="displayTitle">
+          <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] whitespace-pre-line" v-html="displayTitle">
           </h2>
         </div>
       </div>
@@ -24,7 +24,7 @@
         :initial="{ opacity: 0, y: 50 }"
         :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
          class="md:order-2 order-1 text-sm md:text-base flex flex-col gap-[12px] md:gap-[14px] xl:gap-[24px] opacity-0">
-          <div class="text-[16px] sm:text-[20px] md:text-[24px] lg:text-[28px] xl:text-[32px] font-[400] leading-[150%] text-white" v-html="displayDescription"></div>
+          <div class="text-[16px] md:text-[18px] lg:text-[20px] xl:text-[24px] 2xl:text-[28px] 3xl:text-[32px] font-[400] leading-[150%] text-white" v-html="displayDescription"></div>
         </div>
       </div>
     </template>

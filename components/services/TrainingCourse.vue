@@ -1,5 +1,5 @@
 <template>
-  <section class="relative w-full bg-black text-white px-[15px] md:px-[40px] xl:px-[120px] pt-[56px] md:pt-[120px] overflow-hidden max-w-site mx-auto">
+  <section class="relative w-full bg-black text-white px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] overflow-hidden max-w-site mx-auto">
     
     <div v-if="loading" class="mx-auto w-[300px] md:w-[450px] h-[48px] md:h-[80px] bg-[#2A2F3D] rounded animate-pulse mb-8 md:mb-[64px]"></div>
     <div v-else 
@@ -9,7 +9,7 @@
       class="flex flex-col items-center justify-center text-center gap-3 xl:gap-4 shrink-0 mb-8 md:mb-[64px]"
     >
       <div class="flex items-center justify-center gap-3 xl:gap-6 shrink-0">
-        <h2 class="text-[40px] sm:text-[48px] md:text-[54px] lg:text-[72px] xl:text-[96px] font-semibold leading-[1.2] whitespace-nowrap">
+        <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] whitespace-nowrap">
           {{ $t('training.course_title', '课程体系介绍') }}
         </h2>
       </div>
@@ -50,10 +50,10 @@
               <div class="mb-6"></div>
 
               <div>
-                <h3 class="md:text-[28px] lg:text-[32px] xl:text-[40px] font-bold mb-3 leading-tight transition-colors duration-300 text-white">
+                <h3 class="text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-bold mb-3 leading-tight transition-colors duration-300 text-white">
                   {{ displayTitle(item) }}
                 </h3>
-                <ul class="space-y-2 md:text-[16px] lg:text-[18px] xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300">
+                <ul class="space-y-2 text-[16px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-[#7D86A1] group-hover:text-white transition-colors duration-300">
                   <template v-for="n in 5" :key="n">
                     <li v-if="getPoint(item, n)" class="whitespace-pre-line">{{ getPoint(item, n) }}</li>
                   </template>
@@ -69,13 +69,13 @@
         <div
           v-for="item in items"
           :key="item.id"
-          class="training-card w-full md:w-[32%] flex flex-col justify-between min-h-[180px] p-8 bg-black border-l border-[#454C5F] transition-colors duration-300"
+          class="training-card w-full md:w-[31%] 2xl:w-[32%]  flex flex-col justify-between min-h-[180px] p-8 bg-black border-l border-[#454C5F] transition-colors duration-300"
         >
           <div>
-            <h3 class="text-[40px] font-semibold text-white mb-6 leading-tight">
+            <h3 class="text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold text-white mb-6 leading-tight">
               {{ displayTitle(item) }}
             </h3>
-            <ul class="space-y-3 text-[24px] text-[#7D86A1] leading-relaxed">
+            <ul class="space-y-3 text-[16px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-[#7D86A1] leading-relaxed">
               <template v-for="n in 5" :key="n">
                 <li v-if="getPoint(item, n)" class="whitespace-pre-line">{{ getPoint(item, n) }}</li>
               </template>
