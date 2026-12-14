@@ -125,7 +125,7 @@
     >
       <div 
         v-if="isMobileMenuOpen" 
-        class="xl:hidden fixed inset-x-0 top-[72px] bottom-0 h-[calc(100vh-72px)] bg-[#131416] backdrop-blur-lg z-40 px-[15px] md:px-[40px] py-8 flex flex-col justify-between"
+        class="xl:hidden fixed inset-x-0 top-[64px] md:top-[38.4px] lg:top-[51.2px] xl:top-[64px] bottom-0 h-[calc(100vh-64px)] md:h-[calc(100vh-38.4px)] lg:h-[calc(100vh-51.2px)] xl:h-[calc(100vh-64px)] bg-[#131416] backdrop-blur-lg z-40 px-[15px] md:px-[40px] py-8 flex flex-col justify-between"
       >
         <div class="flex-1 overflow-y-auto min-h-0 pr-1 space-y-8 pb-10">
           <div 
