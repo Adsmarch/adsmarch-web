@@ -45,7 +45,8 @@
                 </a>
             </div>
 
-            <div v-if="currentArticle.sections_zh || currentArticle.sections_en" class="blog-rich-content text-[16px] md:text-[20px] lg:text-[24px] leading-[1.6]"
+            <div v-if="currentArticle.sections_zh || currentArticle.sections_en" class="blog-rich-content text-[16px] md:text-[20px] lg:text-[24px] leading-[1.6]" 
+                :style="isPbId ? 'max-width: 800px; margin: 0 auto;' : undefined"
                 v-html="locale === 'en' && currentArticle.sections_en ? currentArticle.sections_en : currentArticle.sections_zh">
             </div>
 
@@ -113,7 +114,7 @@ const localePath = useLocalePath()
 
 const allRecords = ref([])
 const currentArticle = ref(null)
-
+const isPbId = computed(() => /^[a-f0-9]{32}$/i.test(String(route.params.id || '')))
 useSeoMeta({
   title: () => {
     if (!currentArticle.value) return t('seoMeta.title')
