@@ -53,7 +53,7 @@
                 :class="hideMobileImage ? '' : 'mb-[32px]'">
                 {{ formattedDate }}
             </div>
-            <div v-if="!styleCardTwo" class="flex items-center justify-between my-[24px]">
+            <div v-if="!styleCardTwo" class="flex items-center my-[24px]" :class="styleCardTwo ? 'justify-between' : 'justify-start'">
                 <span></span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="w-[24px] h-[24px]">
                     <path d="M29 28.3812H27.2496V5.98803L4.23761 29L3 27.7624L26.012 4.75043H3.6188V3H28.1248L29 3.87521V28.3812Z" fill="#0043FF" />
