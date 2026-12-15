@@ -45,7 +45,7 @@
                 </a>
             </div>
 
-            <div v-if="currentArticle.sections_zh || currentArticle.sections_en" class="blog-rich-content text-[16px] md:text-[20px] lg:text-[24px] leading-[1.6]" 
+            <div v-if="currentArticle.sections_zh || currentArticle.sections_en" class="blog-rich-content text-[16px] md:text-[20px] lg:text-[24px] leading-[1.5]" 
                 :style="isPbId ? 'max-width: 800px; margin: 0 auto;' : undefined"
                 v-html="locale === 'en' && currentArticle.sections_en ? currentArticle.sections_en : currentArticle.sections_zh">
             </div>
@@ -96,7 +96,7 @@
             <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-y-[32px] gap-y-[12px] md:items-start">
                 <NuxtLink v-for="item in visibleList" :key="item.id" :to="{ path: localePath(`/articles/${item.slug || item.id}`), query: { collection: $route.query.collection || 'blogs' } }"
                     class="bg-[#000] text-[#fff] flex flex-col justify-between h-full insight-card group  rounded-[4px] md:rounded-none md:bg-transparent md:relative md:pr-[24px] md:border-[#454C5F] md:pb-[32px]">
-                    <InsightItem v-if="item" :item="item" :hide-mobile-image="true" />
+                    <InsightItem v-if="item" :item="item" :hide-mobile-image="true" :style-card-two="true" />
                 </NuxtLink>
             </div>
         </div>

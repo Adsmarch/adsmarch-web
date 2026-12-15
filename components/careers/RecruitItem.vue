@@ -36,7 +36,7 @@
                     class="group bg-[#F2F4F7] md:bg-white md:border-l md:border-[#D9DDE8] p-4 mb-3 md:px-4 md:py-6 xl:px-6 xl:py-8 flex flex-col justify-between transition cursor-pointer relative"
                 >
                     <div>
-                        <div class="w-full aspect-[16/10] rounded-[4px] overflow-hidden mb-5 xl:mb-10 bg-[#E5E9F0]">
+                        <div class="w-full aspect-[9/3.83] rounded-[4px] overflow-hidden mb-3 xl:mb-8 bg-[#E5E9F0]">
                             <img 
                                 :src="item.image || fallbackImage" 
                                 :alt="item.title" 
@@ -52,7 +52,7 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-start mt-8 md:mt-10 xl:mt-16">
+                    <div class="flex justify-start mt-4 md:mt-8 xl:mt-12">
                         <div class="rounded flex items-center justify-center transition group-hover:translate-x-2 group-hover:-translate-y-1">
                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" class="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8">
                                 <path d="M29 28.3812H27.2496V5.98803L4.23761 29L3 27.7624L26.012 4.75043H3.6188V3H28.1248L29 3.87521V28.3812Z" fill="#0043FF"/>
@@ -62,7 +62,7 @@
                 </NuxtLink>
             </div>
 
-            <div v-if="hasMore" class="flex justify-center mt-[40px] md:mt-[64px]">
+            <div v-if="hasMore" class="flex justify-center mt-[24px] md:mt-[32px]">
                 <button 
                     type="button" 
                     @click="loadMore"

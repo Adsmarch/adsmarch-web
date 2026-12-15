@@ -33,7 +33,7 @@
             v-motion
             :initial="{ opacity: 0, y: 40 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-            class="hidden md:block relative overflow-hidden pt-[32px] md:pt-[38px] lg:pt-[42px] xl:pt-[48px] 2xl:pt-[52px] 3xl:pt-[64px] opacity-0"
+            class="hidden md:block relative overflow-hidden py-[32px] md:py-[38px] lg:py-[42px] xl:py-[48px] 2xl:py-[52px] 3xl:py-[64px] opacity-0"
         >
             <Swiper
                 :modules="[SwiperNavigation, SwiperPagination, SwiperAutoplay]"
@@ -94,7 +94,7 @@
             </button>
         </div>
 
-        <div id="worklife-swiper-pagination" class="hidden md:flex !relative justify-center gap-3 lg:mt-[64px] mt-[56px]"></div>
+        <div id="worklife-swiper-pagination" class="hidden md:flex !relative justify-center gap-3 mt-[32px]"></div>
 
         <div v-if="loading" class="md:hidden w-full relative pt-2">
             <div class="rounded-[4px] overflow-hidden bg-[#F2F4F7]">

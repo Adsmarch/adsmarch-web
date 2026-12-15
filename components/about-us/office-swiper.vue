@@ -13,7 +13,7 @@
         class="office-swiper w-full"
       >
         <SwiperSlide v-for="(img, index) in loopImages" :key="index">
-          <div class="overflow-hidden rounded-[4px] md:rounded-xl aspect-[3/2] bg-[#131416]">
+          <div class="overflow-hidden rounded-[4px] md:rounded-[8px] aspect-[3/2] bg-[#131416]">
             <img
               :src="img.large"
               :srcset="`${img.small} 400w, ${img.large} 1200w`"

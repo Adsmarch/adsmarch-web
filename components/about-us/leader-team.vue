@@ -50,7 +50,7 @@
                         class="w-full !overflow-visible"
                     >
                         <SwiperSlide v-for="(member, index) in members" :key="index" class="h-auto box-border shrink-0">
-                            <div class="team-card bg-[#131416] border border-transparent transition-colors duration-300 h-full flex flex-col justify-between">
+                            <div class="team-card bg-[#131416] border border-transparent transition-colors duration-300 h-full flex flex-col justify-between rounded-[4px] md:rounded-[8px] overflow-hidden">
                                 <div class="aspect-[1/1] overflow-hidden">
                                     <img
                                         :src="member.photo.large"
@@ -132,7 +132,7 @@
                     }" class="w-full" @swiper="onSwiper" @slide-change="onSlideChange">
 
                     <SwiperSlide v-for="(member, index) in members" :key="index">
-                        <div class="team-card bg-[#131416]">
+                        <div class="team-card bg-[#131416] rounded-[4px] md:rounded-[8px] overflow-hidden">
                             <div class="aspect-[1/1] overflow-hidden">
                                 <img
                                     :src="member.photo.large"

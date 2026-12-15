@@ -32,32 +32,39 @@
         class="flex flex-col justify-between h-full px-[16px] py-[24px] transition-all duration-300 md:p-0 md:group-hover:bg-[#131416] md:px-[24px] md:py-[32px] md:group-hover:rounded-[4px] bg-[#131416] rounded-[4px] md:rounded-[2px]">
 
         <div class="flex flex-col justify-between md:hidden w-full">
-            <div class="flex items-center justify-between mb-[16px]">
+            <div v-if="!styleCardTwo && formattedDate" class="text-white text-[12px] leading-none font-[600] text-right"
+                :class="hideMobileImage ? '' : 'mb-[32px]'">
+                {{ formattedDate }}
+            </div>
+            <div v-if="styleCardTwo" class="flex items-center justify-between " :class="styleCardTwo ? 'mb-[12px]' : 'my-[24px]'">
                 <span></span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="w-[24px] h-[24px]">
                     <path d="M29 28.3812H27.2496V5.98803L4.23761 29L3 27.7624L26.012 4.75043H3.6188V3H28.1248L29 3.87521V28.3812Z" fill="#0043FF" />
                 </svg>
             </div>
-
-            <p v-if="displayCategory" class="text-[#7D86A1] text-[16px] font-[600] mb-[8px]">
+            <p v-if="displayCategory" class=" text-[16px] font-[600] mb-[8px]" :class="styleCardTwo ? 'text-[#7D86A1]' : 'text-[#0043FF]'">
                 {{ displayCategory }}
             </p>
 
-            <h3 class="text-white text-[28px] sm:text-[30px] font-[600] leading-[1.2] mb-[8px]">
+            <h3 class="text-white text-[24px] font-[600] leading-[1.2] mb-[8px]">
                 {{ item?.title }}
             </h3>
-
-            <div v-if="formattedDate" class="text-[#7D86A1] text-[12px] font-[400]"
-                :class="hideMobileImage ? '' : 'mb-[16px]'">
+            <div v-if="styleCardTwo && formattedDate" class="text-[#7D86A1] text-[12px] leading-none font-[600] text-left"
+                :class="hideMobileImage ? '' : 'mb-[32px]'">
                 {{ formattedDate }}
             </div>
-
+            <div v-if="!styleCardTwo" class="flex items-center justify-between my-[24px]">
+                <span></span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="w-[24px] h-[24px]">
+                    <path d="M29 28.3812H27.2496V5.98803L4.23761 29L3 27.7624L26.012 4.75043H3.6188V3H28.1248L29 3.87521V28.3812Z" fill="#0043FF" />
+                </svg>
+            </div>
             <img v-if="!hideMobileImage" :src="item?.image || fallbackImage" :alt="item?.title" loading="lazy"
-                class="w-full object-cover object-left rounded-[4px] aspect-[4.9/3.3]" />
+                class="w-full object-cover object-left rounded-[4px] aspect-[9/3.83]" />
         </div>
 
-        <div class="hidden md:flex flex-col justify-between h-full">
-            <div class="flex items-center justify-between md:mb-[96px] md:group-hover:mb-[30px] transition-[margin] duration-300">
+        <div class="hidden md:flex flex-col justify-between h-full">         
+            <div  class="flex items-center justify-between md:mb-[72px] md:group-hover:mb-[30px] transition-[margin] duration-300">
                 <span></span>
                 <span class="text-[#fff] md:text-[#7D86A1] md:text-[20px] text-[12px] group-hover:text-[#fff] leading-none font-[600]">
                     {{ formattedDate }}
@@ -65,11 +72,11 @@
             </div>
 
             <div>
-                <p class="text-[#0043FF] text-[18px] md:text-[20px] lg:text-[24px] mt-[20px] font-[600]">
+                <p class="text-[#0043FF] text-[18px] md:text-[20px] lg:text-[24px] font-[600]">
                     {{ displayCategory }}
                 </p>
                 <div class="relative pb-[24px] md:pb-0">
-                    <h3 class="text-white text-[28px] md:text-[32px] lg:text-[34px] xl:text-[36px] 2xl:text-[38px] 3xl:text-[40px] font-[600] leading-[120%] mt-[8px] md:mt-[12px] line-clamp-2">
+                    <h3 class="text-white text-[20px] md:text-[24px] lg:text-[26px] xl:text-[28px] 2xl:text-[30px] 3xl:text-[32px] font-[600] leading-[120%] mt-[8px] md:mt-[12px] line-clamp-2">
                         {{ item?.title }}
                     </h3>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"
@@ -81,7 +88,7 @@
                 </div>
 
                 <img :src="item?.image || fallbackImage" :alt="item?.title" loading="lazy"
-                    class="w-full object-cover object-left rounded-[4px] mt-[24px] md:mt-[64px] pt-[32px] md:pt-0 aspect-[4.9/3.3] md:group-hover:mt-[130px] transition-[margin] duration-300" />
+                    class="w-full object-cover object-left rounded-[4px] mt-[24px] md:mt-[64px] pt-[32px] md:pt-0 aspect-[9/3.83] md:group-hover:mt-[100px] transition-[margin] duration-300" />
             </div>
         </div>
 
@@ -101,6 +108,10 @@ const props = defineProps({
         default: false
     },
     hideMobileImage: {
+        type: Boolean,
+        default: false
+    },
+    styleCardTwo: {
         type: Boolean,
         default: false
     }
