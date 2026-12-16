@@ -81,7 +81,7 @@
               <span>中文</span>
             </button>
             <button 
-              @click="setLocale('en')" 
+              @click="goGlobalSite" 
               class="w-full flex items-center  px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition group/lang gap-2.5"
             >
               <span>English</span>
@@ -216,7 +216,7 @@
                 <span>中文</span>
               </button>
               <button 
-                @click="setLocale('en'); isMobileLangOpen = false" 
+                @click="goGlobalSite" 
                 class="w-full flex items-center px-4 py-2 text-sm text-white hover:text-[#0043FF] transition gap-2.5"
               >
                 <span>English</span>
@@ -300,6 +300,13 @@ const isItemActive = (item) => {
   const currentLocaleName = computed(() => {
     return locale.value === 'zh' ? '中文' : 'EN'
   })
+
+  const goGlobalSite = () => {
+    if (!import.meta.client) return
+    isMobileLangOpen.value = false
+    isMobileMenuOpen.value = false
+    window.location.href = 'https://www.adsmarchglobal.com/'
+  }
 
   const navList = computed(() => [
     {

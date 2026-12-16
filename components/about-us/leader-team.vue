@@ -1,5 +1,5 @@
 <template>
-    <div class="pb-[28px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] m-auto">
+    <div ref="sectionRef" class="pb-[28px] md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] m-auto">
         <div v-if="loading" class="grid xl:grid-cols-4 md:grid-cols-3 gap-[24px] animate-pulse">
             <div class="col-span-2 md:col-span-1 xl:col-span-2 pr-10 md:pr-4 h-[300px] bg-[#131416] rounded"></div>
             <div v-for="i in 3" :key="i" class="h-[400px] bg-[#131416] rounded"></div>
@@ -48,6 +48,7 @@
                             '1280': { slidesPerView: 4, spaceBetween: 24 }
                         }"
                         class="w-full !overflow-visible"
+                        @swiper="onPcSwiper"
                     >
                         <SwiperSlide v-for="(member, index) in members" :key="index" class="h-auto box-border shrink-0">
                             <div class="team-card bg-[#131416] border border-transparent transition-colors duration-300 h-full flex flex-col justify-between rounded-[4px] md:rounded-[8px] overflow-hidden">
@@ -170,7 +171,7 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick, onMounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation as SwiperNavigation, Pagination as SwiperPagination, Autoplay as SwiperAutoplay } from 'swiper/modules'
@@ -184,6 +185,7 @@ const { locale } = useI18n()
 
 const loading = ref(true)
 const rawMembers = ref([])
+const sectionRef = ref(null)
 
 onMounted(async () => {
     try {
@@ -198,6 +200,8 @@ onMounted(async () => {
     } finally {
         loading.value = false
     }
+
+    initObserver()
 })
 
 const members = computed(() => {
@@ -214,23 +218,65 @@ const members = computed(() => {
 })
 
 const swiperProgress = ref(0)
+const pcSwiper = ref(null)
+const mobileSwiper = ref(null)
+const isInCenter = ref(false)
+let observer = null
+
+const initObserver = () => {
+    if (!import.meta.client || !sectionRef.value) return
+
+    observer = new IntersectionObserver((entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        isInCenter.value = entry.isIntersecting
+        syncAutoplay()
+    }, {
+        threshold: 0,
+        rootMargin: '-40% 0px -40% 0px'
+    })
+
+    observer.observe(sectionRef.value)
+}
+
+const syncAutoplay = () => {
+    [pcSwiper.value, mobileSwiper.value].forEach((swiper) => {
+        if (!swiper?.autoplay) return
+        if (isInCenter.value) {
+            swiper.autoplay.start()
+        } else {
+            swiper.autoplay.stop()
+        }
+    })
+}
+
+function onPcSwiper(swiper) {
+    pcSwiper.value = swiper
+    swiper.autoplay.stop()
+    syncAutoplay()
+}
+
 function onSwiper(swiper) {
+    mobileSwiper.value = swiper
+    swiper.autoplay.stop()
+    syncAutoplay()
     updateProgress(swiper)
     nextTick(() => { updateProgress(swiper) })
 }
+
+onUnmounted(() => {
+    observer?.disconnect()
+    observer = null
+})
 function onSlideChange(swiper) {
     updateProgress(swiper)
 }
 function updateProgress(swiper) {
     const total = members.value.length
     if (!total) { swiperProgress.value = 0; return }
-    const slidesPerView = Number(swiper.params.slidesPerView)
-    if (slidesPerView >= total) { swiperProgress.value = 100; return }
-    const initialProgress = slidesPerView / total
-    const maxMove = total - slidesPerView
-    const currentMove = Math.min(swiper.activeIndex, maxMove)
-    const moveProgress = maxMove > 0 ? currentMove / maxMove : 1
-    const progress = initialProgress + moveProgress * (1 - initialProgress)
+    const slidesPerView = Number(swiper.params.slidesPerView) || 1
+    const realIndex = typeof swiper.realIndex === 'number' ? swiper.realIndex : swiper.activeIndex
+    const progress = (realIndex + slidesPerView) / total
     swiperProgress.value = Math.min(100, Math.max(0, progress * 100))
 }
 </script>
