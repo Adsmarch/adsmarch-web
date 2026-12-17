@@ -71,7 +71,7 @@
               :class="['transition-all duration-300', index % 2 === 1 ? 'md:mt-[80px]' : 'mt-0']"
             >
               <NuxtLinkLocale
-                :to="`/services/${item.id}`"
+                :to="`/services/${item.url}`"
                 :class="[
                   'group gradient-card relative block h-[396px] xl:h-[520px] rounded-md overflow-hidden transition-all duration-500 border border-[#232730]',
                   isActive ? 'active-gradient-card md:!bg-[#101216] md:hover:active-gradient-card' : 'bg-[#101216] hover:active-gradient-card'
@@ -225,6 +225,7 @@ const cardConfigs = computed(() => {
   const isEn = locale.value === 'en'
   return rawList.value.map(item => ({
     id: item.id,
+    url: item.url,
     cover_image: item.cover_image,
     title: isEn ? (item.title_en || item.title) : item.title,
     subtitle: isEn ? (item.subtitle_en || item.subtitle) : item.subtitle,
