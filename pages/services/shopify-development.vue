@@ -1,24 +1,23 @@
 <template>
   <div class="bg-black text-white">
-    <!-- 首屏：原站 banner 背景图（Frame_4_1 / Frame_33）+ 标题 + 简介 + CTA -->
-    <section class="relative overflow-hidden bg-black">
-      <!-- 原图是浅色底 + 浅灰水印，反相后当作暗色背景水印使用 -->
+    <!-- 模块 1：首屏 banner 背景，占满一屏 -->
+    <section class="relative flex items-center overflow-hidden bg-[#1A1A1A] min-h-[calc(100svh-64px)] md:min-h-[calc(100svh-38.4px)] lg:min-h-[calc(100svh-51.2px)] xl:min-h-[calc(100svh-64px)] 2xl:min-h-[calc(100svh-76.8px)] 3xl:min-h-[calc(100svh-96px)]">
+      <!-- 原图是浅色底 + 浅灰水印，反相放大亮度后作为暗色水印显示 -->
       <img
         src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/banner-desktop.jpg?v=1797578890"
         alt=""
         aria-hidden="true"
-        class="hidden md:block pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right invert brightness-[2.2] opacity-90"
+        class="hidden md:block pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right invert brightness-[3.2]"
       />
       <img
         src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/banner-mobile.jpg?v=1797578889"
         alt=""
         aria-hidden="true"
-        class="md:hidden pointer-events-none select-none absolute inset-0 w-full h-full object-cover invert brightness-[2.2] opacity-90"
+        class="md:hidden pointer-events-none select-none absolute inset-0 w-full h-full object-cover invert brightness-[3.2]"
       />
-      <!-- 底部渐隐到纯黑，和下面的区块自然衔接 -->
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[160px] bg-gradient-to-b from-transparent to-black"></div>
 
-      <div class="relative max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[72px] md:pt-[130px] pb-[56px] md:pb-[70px] min-h-[600px] md:min-h-[880px] flex flex-col justify-center">
+      <div class="relative w-full max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] py-[80px] md:py-[130px]">
         <div class="max-w-[630px]">
           <h1 class="text-[32px] md:text-[48px] font-semibold leading-[1.2]">
             Shopify、Shopify Plus 开发
@@ -36,97 +35,166 @@
             </svg>
           </a>
         </div>
-
-        <div class="mt-[50px] md:mt-[80px] md:mb-[50px]">
-          <h2 class="text-[32px] md:text-[48px] font-semibold leading-[1.2]">
-            Shopify Plus 技术开发与全球化电商解决方案
-          </h2>
-          <p class="mt-3 md:mt-4 text-[14px] md:text-[18px] leading-[170%] text-[#7D86A1] md:max-w-[860px]">
-            作为 Shopify 合作伙伴，AdsMarch 基于 Shopify Plus 为品牌提供专业的电商技术开发与系统实施服务，覆盖定制主题开发、前端功能开发、UI/UX 体验优化、多店铺架构及多市场本地化建设。我们结合品牌业务需求与海外市场特点，构建稳定、灵活且具备持续扩展能力的电商技术体系，帮助企业提升全球站点运营效率与用户转化体验。
-          </p>
-        </div>
       </div>
     </section>
 
-    <!-- 两段介绍（原站 01/02 滑块） -->
-    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px]">
-      <div class="space-y-10 md:space-y-14">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 border-t border-[#2A2F3D] pt-8 md:pt-10 items-center">
-          <div class="space-y-4 md:space-y-6">
-            <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider">01/02</span>
-            <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-[130%]">
-              基于 Shopify / Shopify Plus 构建全球化电商技术体系
-            </h3>
-            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
-              面向希望快速进入海外市场并持续扩展全球业务的企业，Shopify 与 Shopify Plus 提供了成熟、稳定且具备高扩展性的电商技术基础设施，支持多语言、多币种、多市场配置及国际化交易能力，帮助品牌高效搭建面向不同国家和地区的线上业务体系。
-            </p>
-            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
-              基于 Shopify / Shopify Plus，AdsMarch 为企业提供从技术架构规划、UI/UX 设计、主题及前端开发、定制功能开发，到第三方系统集成、多市场配置及本地化适配的一体化技术服务。
-            </p>
-          </div>
-          <div class="w-full overflow-hidden rounded-[4px] bg-[#131416]">
-            <img
-              src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_3_2.png?v=1788859848"
-              alt="Shopify 全球化电商技术体系"
-              class="w-full h-full aspect-[3/2] object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 border-t border-[#2A2F3D] pt-8 md:pt-10 items-center">
-          <div class="space-y-4 md:space-y-6">
-            <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider">02/02</span>
-            <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-[130%]">
-              高效交付与更优的整体拥有成本（TCO）
-            </h3>
-            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
-              基于成熟的 SaaS 电商架构，Shopify 与 Shopify Plus 能够显著缩短企业从系统规划、开发实施到正式上线的周期，帮助品牌更高效地启动和扩展电商业务。
-            </p>
-            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
-              相比传统自建电商系统，Shopify 的云端基础设施减少了企业在服务器、系统维护、安全升级及基础运维方面的投入。从实施效率、基础设施、持续运维到系统扩展，帮助企业降低整体拥有成本（TCO）。
-            </p>
-          </div>
-          <div class="w-full overflow-hidden rounded-[4px] bg-[#131416]">
-            <img
-              src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_3_3.png?v=1788859848"
-              alt="Shopify 高效交付与更低 TCO"
-              class="w-full h-full aspect-[3/2] object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 我们的服务 01-08 -->
-    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px] xl:pt-[120px]">
-      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mb-8 md:mb-[64px]">
-        我们的服务
+    <!-- 模块 2：标题 + 文案，居中 -->
+    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] py-[56px] md:py-[80px] lg:py-[96px] text-center">
+      <h2 class="text-[28px] md:text-[40px] lg:text-[48px] font-semibold leading-[1.2] max-w-[1000px] mx-auto">
+        Shopify Plus 技术开发与全球化电商解决方案
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#2A2F3D] border border-[#2A2F3D]">
+      <p class="mt-4 md:mt-6 text-[14px] md:text-[16px] lg:text-[18px] leading-[170%] text-[#7D86A1] max-w-[900px] mx-auto">
+        作为 Shopify 合作伙伴，AdsMarch 基于 Shopify Plus 为品牌提供专业的电商技术开发与系统实施服务，覆盖定制主题开发、前端功能开发、UI/UX 体验优化、多店铺架构及多市场本地化建设。我们结合品牌业务需求与海外市场特点，构建稳定、灵活且具备持续扩展能力的电商技术体系，帮助企业提升全球站点运营效率与用户转化体验。
+      </p>
+    </section>
+
+    <!-- 模块 3：01/02 左右滑动轮播 -->
+    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[24px] md:pt-[48px]">
+      <div
+        class="overflow-hidden"
+        @touchstart="onTouchStart"
+        @touchend="onTouchEnd"
+      >
         <div
+          class="flex transition-transform duration-500 ease-out"
+          :style="{ transform: `translateX(-${introIndex * 100}%)` }"
+        >
+          <article
+            v-for="(slide, index) in intros"
+            :key="slide.title"
+            class="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 items-center"
+          >
+            <div class="space-y-4 md:space-y-6">
+              <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider">
+                {{ String(index + 1).padStart(2, '0') }}/{{ String(intros.length).padStart(2, '0') }}
+              </span>
+              <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-[130%]">
+                {{ slide.title }}
+              </h3>
+              <p
+                v-for="(text, i) in slide.paragraphs"
+                :key="i"
+                class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] leading-[170%] text-[#7D86A1]"
+              >
+                {{ text }}
+              </p>
+            </div>
+            <div class="w-full overflow-hidden rounded-[4px] bg-[#131416]">
+              <img
+                :src="slide.image"
+                :alt="slide.title"
+                class="w-full h-full aspect-[3/2] object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 轮播控制 -->
+      <div class="flex items-center justify-between mt-8 md:mt-10">
+        <div class="flex items-center gap-2 text-[14px] md:text-[16px] font-semibold">
+          <template v-for="(slide, index) in intros" :key="slide.title">
+            <button
+              type="button"
+              @click="introIndex = index"
+              class="transition-colors duration-200"
+              :class="introIndex === index ? 'text-white' : 'text-[#454C5F] hover:text-[#7D86A1]'"
+            >
+              {{ String(index + 1).padStart(2, '0') }}
+            </button>
+            <span v-if="index < intros.length - 1" class="text-[#454C5F]">/</span>
+          </template>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            @click="prevIntro"
+            aria-label="上一张"
+            class="w-[40px] h-[40px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-full border border-[#2A2F3D] text-white hover:border-[#0043FF] hover:text-[#0043FF] transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            @click="nextIntro"
+            aria-label="下一张"
+            class="w-[40px] h-[40px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-full border border-[#2A2F3D] text-white hover:border-[#0043FF] hover:text-[#0043FF] transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 4：我们的服务，自动左右轮播，一次展示 4 个 -->
+    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px] xl:pt-[120px]">
+      <div class="flex items-end justify-between gap-6 mb-8 md:mb-[48px]">
+        <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+          我们的服务
+        </h2>
+        <div class="flex items-center gap-3 shrink-0 pb-2">
+          <button
+            type="button"
+            class="svc-prev w-[40px] h-[40px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-full border border-[#2A2F3D] text-white hover:border-[#0043FF] hover:text-[#0043FF] transition-colors cursor-pointer"
+            aria-label="上一张"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="svc-next w-[40px] h-[40px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-full border border-[#2A2F3D] text-white hover:border-[#0043FF] hover:text-[#0043FF] transition-colors cursor-pointer"
+            aria-label="下一张"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <Swiper
+        :modules="[SwiperNavigation, SwiperAutoplay]"
+        :slides-per-view="1"
+        :space-between="16"
+        :loop="true"
+        :speed="600"
+        :autoplay="{ delay: 3500, disableOnInteraction: false }"
+        :navigation="{ prevEl: '.svc-prev', nextEl: '.svc-next' }"
+        :breakpoints="{
+          768: { slidesPerView: 2, spaceBetween: 24 },
+          1280: { slidesPerView: 4, spaceBetween: 24 }
+        }"
+      >
+        <SwiperSlide
           v-for="(item, index) in services"
           :key="item.title"
-          class="group bg-black p-6 md:p-8 lg:p-10 hover:bg-[#0B0C0F] transition-colors"
+          class="h-auto"
         >
-          <div class="flex items-center justify-between mb-6 md:mb-8">
-            <span class="text-[14px] text-[#7D86A1] font-semibold tracking-wider">{{ String(index + 1).padStart(2, '0') }}</span>
-            <span class="w-2 h-2 rounded-full bg-[#2A2F3D] group-hover:bg-[#0043FF] transition-colors"></span>
+          <div class="group h-full border border-[#2A2F3D] bg-black p-6 md:p-8 hover:border-[#0043FF] transition-colors">
+            <div class="flex items-center justify-between mb-6 md:mb-8">
+              <span class="text-[14px] text-[#7D86A1] font-semibold tracking-wider">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="w-2 h-2 rounded-full bg-[#2A2F3D] group-hover:bg-[#0043FF] transition-colors"></span>
+            </div>
+            <h3 class="text-[20px] md:text-[20px] xl:text-[22px] font-semibold leading-[130%] mb-3 md:mb-4">
+              {{ item.title }}
+            </h3>
+            <p class="text-[15px] md:text-[14px] leading-[170%] text-[#7D86A1] group-hover:text-white/80 transition-colors">
+              {{ item.desc }}
+            </p>
           </div>
-          <h3 class="text-[20px] md:text-[24px] xl:text-[28px] font-semibold leading-[130%] mb-3 md:mb-4">
-            {{ item.title }}
-          </h3>
-          <p class="text-[15px] md:text-[14px] lg:text-[15px] xl:text-[16px] leading-[170%] text-[#7D86A1] group-hover:text-white/80 transition-colors">
-            {{ item.desc }}
-          </p>
-        </div>
-      </div>
+        </SwiperSlide>
+      </Swiper>
     </section>
 
-    <!-- 为什么选择 AdsMarch（原站两组图文） -->
+    <!-- 模块 5：为什么选择 AdsMarch -->
     <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px] xl:pt-[120px]">
       <h2 class="text-[32px] md:text-[38.4px] lg:text-[44px] xl:text-[56px] 2xl:text-[64px] font-semibold leading-[1.2] mb-8 md:mb-12 lg:mb-16">
         为什么选择 AdsMarch 作为 Shopify Plus 实施伙伴？
@@ -193,8 +261,54 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Navigation as SwiperNavigation, Autoplay as SwiperAutoplay } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/navigation'
 import AppContactUs from '~/components/services/AppContactUs.vue'
 
+// 模块 3：01/02 轮播
+const introIndex = ref(0)
+const intros = [
+  {
+    title: '基于 Shopify / Shopify Plus 构建全球化电商技术体系',
+    image: 'https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_3_2.png?v=1788859848',
+    paragraphs: [
+      '面向希望快速进入海外市场并持续扩展全球业务的企业，Shopify 与 Shopify Plus 提供了成熟、稳定且具备高扩展性的电商技术基础设施，支持多语言、多币种、多市场配置及国际化交易能力，帮助品牌高效搭建面向不同国家和地区的线上业务体系。',
+      '基于 Shopify / Shopify Plus，AdsMarch 为企业提供从技术架构规划、UI/UX 设计、主题及前端开发、定制功能开发，到第三方系统集成、多市场配置及本地化适配的一体化技术服务。'
+    ]
+  },
+  {
+    title: '高效交付与更优的整体拥有成本（TCO）',
+    image: 'https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_3_3.png?v=1788859848',
+    paragraphs: [
+      '基于成熟的 SaaS 电商架构，Shopify 与 Shopify Plus 能够显著缩短企业从系统规划、开发实施到正式上线的周期，帮助品牌更高效地启动和扩展电商业务。',
+      '相比传统自建电商系统，Shopify 的云端基础设施减少了企业在服务器、系统维护、安全升级及基础运维方面的投入。从实施效率、基础设施、持续运维到系统扩展，帮助企业降低整体拥有成本（TCO）。'
+    ]
+  }
+]
+
+const prevIntro = () => {
+  introIndex.value = (introIndex.value - 1 + intros.length) % intros.length
+}
+const nextIntro = () => {
+  introIndex.value = (introIndex.value + 1) % intros.length
+}
+
+// 移动端左右滑动
+let touchStartX = 0
+const onTouchStart = (e) => {
+  touchStartX = e.changedTouches[0].clientX
+}
+const onTouchEnd = (e) => {
+  const delta = e.changedTouches[0].clientX - touchStartX
+  if (Math.abs(delta) > 50) {
+    delta > 0 ? prevIntro() : nextIntro()
+  }
+}
+
+// 模块 4：服务卡片
 const services = [
   {
     title: 'Shopify 全球化电商咨询',
