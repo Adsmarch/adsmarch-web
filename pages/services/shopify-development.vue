@@ -7,7 +7,7 @@
         aria-hidden="true"
         class="hidden lg:flex pointer-events-none select-none absolute inset-y-0 right-0 items-center justify-end overflow-hidden [mask-image:linear-gradient(to_left,black_50%,transparent_100%)]"
       >
-        <div class="text-right font-semibold leading-[0.82] tracking-[-0.045em] whitespace-nowrap pr-4 xl:pr-8">
+        <div class="text-right font-semibold leading-[1.1] tracking-[-0.045em] whitespace-nowrap py-[0.06em] pr-4 xl:pr-8">
           <span class="watermark-line block text-[10vw]">Shopify</span>
           <span class="watermark-line block text-[10vw]">Development</span>
         </div>
@@ -17,7 +17,7 @@
         aria-hidden="true"
         class="md:hidden pointer-events-none select-none absolute inset-x-0 bottom-0 overflow-hidden"
       >
-        <div class="text-right font-semibold leading-[0.85] tracking-[-0.04em] whitespace-nowrap pr-[10px] -mb-[4px]">
+        <div class="text-right font-semibold leading-[1.1] tracking-[-0.04em] whitespace-nowrap py-[0.06em] pr-[10px]">
           <span class="watermark-line block text-[15vw]">Shopify</span>
           <span class="watermark-line block text-[15vw]">Development</span>
         </div>
