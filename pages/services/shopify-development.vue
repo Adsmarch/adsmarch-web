@@ -1,0 +1,247 @@
+<template>
+  <div class="bg-black text-white">
+    <!-- 首屏：原站 banner 背景图（Frame_4_1 / Frame_33）+ 标题 + 简介 + CTA -->
+    <section class="relative overflow-hidden bg-black">
+      <!-- 原图是浅色底 + 浅灰水印，反相后当作暗色背景水印使用 -->
+      <img
+        src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/banner-desktop.jpg?v=1797578890"
+        alt=""
+        aria-hidden="true"
+        class="hidden md:block pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right invert brightness-[2.2] opacity-90"
+      />
+      <img
+        src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/banner-mobile.jpg?v=1797578889"
+        alt=""
+        aria-hidden="true"
+        class="md:hidden pointer-events-none select-none absolute inset-0 w-full h-full object-cover invert brightness-[2.2] opacity-90"
+      />
+      <!-- 底部渐隐到纯黑，和下面的区块自然衔接 -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[160px] bg-gradient-to-b from-transparent to-black"></div>
+
+      <div class="relative max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[72px] md:pt-[130px] pb-[56px] md:pb-[70px] min-h-[600px] md:min-h-[880px] flex flex-col justify-center">
+        <div class="max-w-[630px]">
+          <h1 class="text-[32px] md:text-[48px] font-semibold leading-[1.2]">
+            Shopify、Shopify Plus 开发
+          </h1>
+          <p class="mt-4 md:mt-5 text-[16px] md:text-[18px] leading-[160%] text-white/85">
+            为企业提供稳定、安全、可扩展的电商技术解决方案，覆盖前端开发、功能定制、第三方系统集成、多市场架构及性能优化，满足品牌在全球化经营与复杂业务场景下的技术需求。
+          </p>
+          <a
+            href="#contact"
+            class="mt-6 md:mt-8 inline-flex items-center gap-2 h-[44px] md:h-[48px] px-6 md:px-9 rounded-full bg-[#0043FF] text-white text-[14px] md:text-[16px] font-semibold hover:bg-[#0036cc] transition-colors"
+          >
+            联系我们
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="mt-[50px] md:mt-[80px] md:mb-[50px]">
+          <h2 class="text-[32px] md:text-[48px] font-semibold leading-[1.2]">
+            Shopify Plus 技术开发与全球化电商解决方案
+          </h2>
+          <p class="mt-3 md:mt-4 text-[14px] md:text-[18px] leading-[170%] text-[#7D86A1] md:max-w-[860px]">
+            作为 Shopify 合作伙伴，AdsMarch 基于 Shopify Plus 为品牌提供专业的电商技术开发与系统实施服务，覆盖定制主题开发、前端功能开发、UI/UX 体验优化、多店铺架构及多市场本地化建设。我们结合品牌业务需求与海外市场特点，构建稳定、灵活且具备持续扩展能力的电商技术体系，帮助企业提升全球站点运营效率与用户转化体验。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 两段介绍（原站 01/02 滑块） -->
+    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px]">
+      <div class="space-y-10 md:space-y-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 border-t border-[#2A2F3D] pt-8 md:pt-10 items-center">
+          <div class="space-y-4 md:space-y-6">
+            <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider">01/02</span>
+            <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-[130%]">
+              基于 Shopify / Shopify Plus 构建全球化电商技术体系
+            </h3>
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
+              面向希望快速进入海外市场并持续扩展全球业务的企业，Shopify 与 Shopify Plus 提供了成熟、稳定且具备高扩展性的电商技术基础设施，支持多语言、多币种、多市场配置及国际化交易能力，帮助品牌高效搭建面向不同国家和地区的线上业务体系。
+            </p>
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
+              基于 Shopify / Shopify Plus，AdsMarch 为企业提供从技术架构规划、UI/UX 设计、主题及前端开发、定制功能开发，到第三方系统集成、多市场配置及本地化适配的一体化技术服务。
+            </p>
+          </div>
+          <div class="w-full overflow-hidden rounded-[4px] bg-[#131416]">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_3_2.png?v=1788859848"
+              alt="Shopify 全球化电商技术体系"
+              class="w-full h-full aspect-[3/2] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 border-t border-[#2A2F3D] pt-8 md:pt-10 items-center">
+          <div class="space-y-4 md:space-y-6">
+            <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider">02/02</span>
+            <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-[130%]">
+              高效交付与更优的整体拥有成本（TCO）
+            </h3>
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
+              基于成熟的 SaaS 电商架构，Shopify 与 Shopify Plus 能够显著缩短企业从系统规划、开发实施到正式上线的周期，帮助品牌更高效地启动和扩展电商业务。
+            </p>
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] leading-[170%] text-[#7D86A1]">
+              相比传统自建电商系统，Shopify 的云端基础设施减少了企业在服务器、系统维护、安全升级及基础运维方面的投入。从实施效率、基础设施、持续运维到系统扩展，帮助企业降低整体拥有成本（TCO）。
+            </p>
+          </div>
+          <div class="w-full overflow-hidden rounded-[4px] bg-[#131416]">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_3_3.png?v=1788859848"
+              alt="Shopify 高效交付与更低 TCO"
+              class="w-full h-full aspect-[3/2] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 我们的服务 01-08 -->
+    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px] xl:pt-[120px]">
+      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mb-8 md:mb-[64px]">
+        我们的服务
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#2A2F3D] border border-[#2A2F3D]">
+        <div
+          v-for="(item, index) in services"
+          :key="item.title"
+          class="group bg-black p-6 md:p-8 lg:p-10 hover:bg-[#0B0C0F] transition-colors"
+        >
+          <div class="flex items-center justify-between mb-6 md:mb-8">
+            <span class="text-[14px] text-[#7D86A1] font-semibold tracking-wider">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="w-2 h-2 rounded-full bg-[#2A2F3D] group-hover:bg-[#0043FF] transition-colors"></span>
+          </div>
+          <h3 class="text-[20px] md:text-[24px] xl:text-[28px] font-semibold leading-[130%] mb-3 md:mb-4">
+            {{ item.title }}
+          </h3>
+          <p class="text-[15px] md:text-[14px] lg:text-[15px] xl:text-[16px] leading-[170%] text-[#7D86A1] group-hover:text-white/80 transition-colors">
+            {{ item.desc }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 为什么选择 AdsMarch（原站两组图文） -->
+    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] pt-[56px] md:pt-[80px] lg:pt-[96px] xl:pt-[120px]">
+      <h2 class="text-[32px] md:text-[38.4px] lg:text-[44px] xl:text-[56px] 2xl:text-[64px] font-semibold leading-[1.2] mb-8 md:mb-12 lg:mb-16">
+        为什么选择 AdsMarch 作为 Shopify Plus 实施伙伴？
+      </h2>
+
+      <div class="space-y-10 md:space-y-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 items-center">
+          <div class="space-y-5 md:space-y-6">
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] leading-[170%] text-[#7D86A1]">
+              作为 Shopify 合作伙伴，AdsMarch 不仅提供网站搭建服务，更从业务架构、技术实施、系统集成到持续迭代，为企业提供完整的 Shopify Plus 技术解决方案。
+            </p>
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] leading-[170%] text-[#7D86A1]">
+              我们结合企业现有业务流程、技术系统及全球化发展需求，基于 Shopify Plus 构建稳定、灵活且具备持续扩展能力的电商基础设施，帮助品牌支持 DTC、B2B、多市场及复杂业务场景，并降低后续系统维护与扩展成本。
+            </p>
+          </div>
+          <div class="w-full overflow-hidden rounded-[4px] bg-[#131416]">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_5_1.png?v=1788859847"
+              alt="AdsMarch Shopify Plus 实施团队"
+              class="w-full h-full aspect-[16/9] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 items-center">
+          <div class="w-full overflow-hidden rounded-[4px] bg-[#131416] order-2 md:order-1">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/Rectangle_4_1.png?v=1788859847"
+              alt="Shopify Plus 平台能力"
+              class="w-full h-full aspect-[16/9] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="space-y-5 md:space-y-6 order-1 md:order-2">
+            <div>
+              <p class="text-[16px] md:text-[18px] font-semibold mb-4">Shopify Plus 可为企业提供包括：</p>
+              <ul class="space-y-3">
+                <li
+                  v-for="point in advantages"
+                  :key="point"
+                  class="flex items-start gap-3 text-[16px] md:text-[17px] leading-[160%] text-[#7D86A1]"
+                >
+                  <span class="w-[6px] h-[6px] mt-[9px] shrink-0 bg-[#0043FF]"></span>
+                  <span>{{ point }}</span>
+                </li>
+              </ul>
+            </div>
+            <p class="text-[16px] md:text-[14px] lg:text-[16px] xl:text-[18px] leading-[170%] text-[#7D86A1]">
+              AdsMarch 在 Shopify Plus 平台能力之上进一步提供技术架构规划、定制开发、系统集成、数据迁移及长期技术支持，帮助企业将平台能力真正转化为可持续扩展的全球电商体系。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 表单：复用现有 AppContactUs，slug 用 ecommerce，提交到 e_commerce_contact -->
+    <div id="contact" class="pt-[56px] md:pt-[80px] lg:pt-[96px]">
+      <AppContactUs slug="ecommerce" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import AppContactUs from '~/components/services/AppContactUs.vue'
+
+const services = [
+  {
+    title: 'Shopify 全球化电商咨询',
+    desc: '结合企业业务模式、目标市场及现有技术体系，提供 Shopify / Shopify Plus 全球化电商咨询服务，协助梳理多市场业务架构、本地化运营要求及技术实施路径。围绕语言、货币、支付、税务、物流、合规及用户体验等关键环节，制定适配不同国家和地区的电商解决方案，并推动策略落地至具体的网站架构与系统配置中。'
+  },
+  {
+    title: 'Shopify 数字化架构与策略',
+    desc: '围绕品牌业务目标、用户需求及技术场景，从信息架构、用户角色、核心价值主张、业务流程及关键指标等维度进行系统规划。通过用户旅程、页面结构、功能模块及转化路径设计，构建清晰、可扩展的 Shopify 电商架构，为后续 UI/UX 设计、主题开发及系统集成提供完整的实施基础。'
+  },
+  {
+    title: 'Shopify UI/UX 与 Theme 设计',
+    desc: '基于品牌视觉体系与用户体验原则，为 Shopify 商店提供定制化 UI/UX 及 Theme 设计服务。通过响应式设计、交互体验、视觉动效及组件化设计体系，打造兼顾品牌表达、易用性与转化效率的电商体验，并以高保真原型及设计规范交付，确保方案在正式开发前完成充分验证。'
+  },
+  {
+    title: 'Shopify 定制开发与技术实施',
+    desc: '基于 Shopify / Shopify Plus 技术体系，提供前端、主题、功能及后台配置的一体化开发服务。覆盖 Theme 定制、Liquid 开发、前端交互、产品与库存配置、多市场设置、支付与物流配置等，并可结合具体业务需求进行功能扩展，构建稳定、易用且具备持续迭代能力的 Shopify 商店。'
+  },
+  {
+    title: 'Shopify 系统集成与平台迁移',
+    desc: '提供 Shopify 与企业现有技术系统之间的集成与迁移服务，支持 ERP、CRM、OMS、WMS、PIM、支付系统及其他第三方平台的 API 对接与数据同步。针对平台迁移项目，完成商品、客户、订单、内容及相关业务数据的迁移与校验，并通过技术评估、迁移方案、测试及上线切换，降低迁移风险与业务中断时间。'
+  },
+  {
+    title: 'Shopify 技术审计与性能优化',
+    desc: '通过对 Shopify 商店的技术架构、主题代码、页面性能、站点结构、SEO、用户体验及转化路径进行系统审计，识别影响网站稳定性、加载效率及业务表现的关键问题。结合数据分析与技术诊断，提供针对性的优化方案，并持续改善页面速度、代码质量、交互体验及站点配置。'
+  },
+  {
+    title: 'Shopify 增长与数字营销技术',
+    desc: '网站上线后，进一步围绕流量获取、用户转化与生命周期运营提供数字增长支持。服务覆盖 SEO、SEM、EDM、CRM、数据追踪及营销自动化等，通过营销技术工具与 Shopify 数据体系的整合，构建从流量获取、用户沉淀到复购增长的完整链路。'
+  },
+  {
+    title: 'Shopify 持续运维与技术支持',
+    desc: '针对已上线的 Shopify 商店，提供持续性的技术运维、性能监控与迭代支持。服务涵盖主题维护、功能优化、代码更新、异常排查、第三方应用管理、性能监控及新功能开发等，并可进一步支持定制功能、App 扩展及系统升级，保障电商系统长期稳定运行。'
+  }
+]
+
+const advantages = [
+  '高度可扩展的定制能力',
+  '全球化多市场架构',
+  '企业级 B2B 商务能力',
+  '开放的系统集成能力',
+  '面向高增长业务的稳定架构'
+]
+
+useSeoMeta({
+  title: 'Shopify、Shopify Plus 开发 | AdsMarch',
+  description: 'Shopify 合作伙伴 AdsMarch 提供 Shopify / Shopify Plus 定制主题与前端开发、功能定制、第三方系统集成、多市场架构、平台迁移及性能优化服务。',
+  ogTitle: 'Shopify、Shopify Plus 开发 | AdsMarch',
+  ogDescription: 'Shopify 合作伙伴 AdsMarch 提供 Shopify / Shopify Plus 定制主题与前端开发、功能定制、第三方系统集成、多市场架构、平台迁移及性能优化服务。'
+})
+</script>
