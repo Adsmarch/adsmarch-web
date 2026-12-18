@@ -1,21 +1,27 @@
 <template>
   <div class="bg-black text-white">
-    <!-- 模块 1：首屏 banner 背景，占满一屏 -->
-    <section class="relative flex items-center overflow-hidden bg-[#1A1A1A] min-h-[calc(100svh-64px)] md:min-h-[calc(100svh-38.4px)] lg:min-h-[calc(100svh-51.2px)] xl:min-h-[calc(100svh-64px)] 2xl:min-h-[calc(100svh-76.8px)] 3xl:min-h-[calc(100svh-96px)]">
-      <!-- 原图是浅色底 + 浅灰水印，反相放大亮度后作为暗色水印显示 -->
-      <img
-        src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/banner-desktop.jpg?v=1797578890"
-        alt=""
+    <!-- 模块 1：首屏，占满一屏，装饰文字代替背景图 -->
+    <section class="relative flex items-center overflow-hidden bg-black min-h-[calc(100svh-64px)] md:min-h-[calc(100svh-38.4px)] lg:min-h-[calc(100svh-51.2px)] xl:min-h-[calc(100svh-64px)] 2xl:min-h-[calc(100svh-76.8px)] 3xl:min-h-[calc(100svh-96px)]">
+      <!-- 装饰文字：桌面端右侧，左侧渐隐，不会压到文案 -->
+      <div
         aria-hidden="true"
-        class="hidden md:block pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right invert brightness-[3.2]"
-      />
-      <img
-        src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/banner-mobile.jpg?v=1797578889"
-        alt=""
+        class="hidden lg:flex pointer-events-none select-none absolute inset-y-0 right-0 items-center justify-end overflow-hidden [mask-image:linear-gradient(to_left,black_50%,transparent_100%)]"
+      >
+        <div class="text-right font-semibold leading-[0.82] tracking-[-0.045em] whitespace-nowrap pr-4 xl:pr-8">
+          <span class="block bg-gradient-to-b from-white/[0.16] to-white/[0.04] bg-clip-text text-transparent text-[10vw]">Shopify</span>
+          <span class="block bg-gradient-to-b from-white/[0.12] to-white/[0.02] bg-clip-text text-transparent text-[10vw]">Development</span>
+        </div>
+      </div>
+      <!-- 移动端：底部低透明度水印，位于按钮下方，不压正文 -->
+      <div
         aria-hidden="true"
-        class="md:hidden pointer-events-none select-none absolute inset-0 w-full h-full object-cover invert brightness-[3.2]"
-      />
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[160px] bg-gradient-to-b from-transparent to-black"></div>
+        class="md:hidden pointer-events-none select-none absolute inset-x-0 bottom-0 overflow-hidden"
+      >
+        <div class="text-right font-semibold leading-[0.85] tracking-[-0.04em] whitespace-nowrap pr-[10px] -mb-[4px]">
+          <span class="block bg-gradient-to-b from-white/[0.12] to-white/[0.03] bg-clip-text text-transparent text-[15vw]">Shopify</span>
+          <span class="block bg-gradient-to-b from-white/[0.09] to-white/[0.01] bg-clip-text text-transparent text-[15vw]">Development</span>
+        </div>
+      </div>
 
       <div class="relative w-full max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] py-[80px] md:py-[130px]">
         <div class="max-w-[630px]">
@@ -54,6 +60,8 @@
         class="overflow-hidden"
         @touchstart="onTouchStart"
         @touchend="onTouchEnd"
+        @mouseenter="stopIntroAuto"
+        @mouseleave="startIntroAuto"
       >
         <div
           class="flex transition-transform duration-500 ease-out"
@@ -261,7 +269,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation as SwiperNavigation, Autoplay as SwiperAutoplay } from 'swiper/modules'
 import 'swiper/css'
@@ -307,6 +315,21 @@ const onTouchEnd = (e) => {
     delta > 0 ? prevIntro() : nextIntro()
   }
 }
+
+// 01/02 自动轮播，鼠标悬停时暂停
+let introTimer = null
+const startIntroAuto = () => {
+  stopIntroAuto()
+  introTimer = setInterval(nextIntro, 5000)
+}
+const stopIntroAuto = () => {
+  if (introTimer) {
+    clearInterval(introTimer)
+    introTimer = null
+  }
+}
+onMounted(startIntroAuto)
+onBeforeUnmount(stopIntroAuto)
 
 // 模块 4：服务卡片
 const services = [
