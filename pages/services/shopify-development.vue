@@ -8,8 +8,8 @@
         class="hidden lg:flex pointer-events-none select-none absolute inset-y-0 right-0 items-center justify-end overflow-hidden [mask-image:linear-gradient(to_left,black_50%,transparent_100%)]"
       >
         <div class="text-right font-semibold leading-[0.82] tracking-[-0.045em] whitespace-nowrap pr-4 xl:pr-8">
-          <span class="block bg-gradient-to-b from-white/[0.16] to-white/[0.04] bg-clip-text text-transparent text-[10vw]">Shopify</span>
-          <span class="block bg-gradient-to-b from-white/[0.12] to-white/[0.02] bg-clip-text text-transparent text-[10vw]">Development</span>
+          <span class="watermark-line block text-[10vw]">Shopify</span>
+          <span class="watermark-line block text-[10vw]">Development</span>
         </div>
       </div>
       <!-- 移动端：底部低透明度水印，位于按钮下方，不压正文 -->
@@ -18,8 +18,8 @@
         class="md:hidden pointer-events-none select-none absolute inset-x-0 bottom-0 overflow-hidden"
       >
         <div class="text-right font-semibold leading-[0.85] tracking-[-0.04em] whitespace-nowrap pr-[10px] -mb-[4px]">
-          <span class="block bg-gradient-to-b from-white/[0.12] to-white/[0.03] bg-clip-text text-transparent text-[15vw]">Shopify</span>
-          <span class="block bg-gradient-to-b from-white/[0.09] to-white/[0.01] bg-clip-text text-transparent text-[15vw]">Development</span>
+          <span class="watermark-line block text-[15vw]">Shopify</span>
+          <span class="watermark-line block text-[15vw]">Development</span>
         </div>
       </div>
 
@@ -382,3 +382,45 @@ useSeoMeta({
   ogDescription: 'Shopify 合作伙伴 AdsMarch 提供 Shopify / Shopify Plus 定制主题与前端开发、功能定制、第三方系统集成、多市场架构、平台迁移及性能优化服务。'
 })
 </script>
+
+<style scoped>
+/* 首屏装饰文字：常亮底 + 流光扫过 */
+.watermark-line {
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.26) 32%,
+    rgba(180, 205, 255, 0.55) 45%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(180, 205, 255, 0.55) 55%,
+    rgba(255, 255, 255, 0.26) 68%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 48px rgba(0, 67, 255, 0.28));
+  animation: watermark-shine 7s ease-in-out infinite;
+}
+
+@keyframes watermark-shine {
+  0% {
+    background-position: 130% 0;
+  }
+  55% {
+    background-position: -40% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watermark-line {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+</style>
