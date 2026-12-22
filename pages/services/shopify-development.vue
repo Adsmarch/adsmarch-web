@@ -44,14 +44,38 @@
       </div>
     </section>
 
-    <!-- 模块 2：标题 + 文案，居中 -->
-    <section class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] py-[56px] md:py-[80px] lg:py-[96px] text-center">
-      <h2 class="text-[28px] md:text-[40px] lg:text-[48px] font-semibold leading-[1.2] max-w-[1000px] mx-auto">
-        Shopify Plus 技术开发与全球化电商解决方案
-      </h2>
-      <p class="mt-4 md:mt-6 text-[14px] md:text-[16px] lg:text-[18px] leading-[170%] text-[#7D86A1] max-w-[900px] mx-auto">
-        作为 Shopify 合作伙伴，AdsMarch 基于 Shopify Plus 为品牌提供专业的电商技术开发与系统实施服务，覆盖定制主题开发、前端功能开发、UI/UX 体验优化、多店铺架构及多市场本地化建设。我们结合品牌业务需求与海外市场特点，构建稳定、灵活且具备持续扩展能力的电商技术体系，帮助企业提升全球站点运营效率与用户转化体验。
-      </p>
+    <!-- 模块 2：标题 + 文案 + 展示图，占满一屏 -->
+    <section class="relative flex flex-col justify-center overflow-hidden bg-black text-center min-h-[calc(100svh-64px)] md:min-h-[calc(100svh-38.4px)] lg:min-h-[calc(100svh-51.2px)] xl:min-h-[calc(100svh-64px)] 2xl:min-h-[calc(100svh-76.8px)] 3xl:min-h-[calc(100svh-96px)] py-[56px] md:py-[48px] lg:py-[64px]">
+      <div class="w-full max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
+        <h2 class="text-[28px] md:text-[40px] lg:text-[48px] font-semibold leading-[1.2] max-w-[1000px] mx-auto">
+          Shopify Plus 技术开发与全球化电商解决方案
+        </h2>
+        <p class="mt-4 md:mt-6 text-[14px] md:text-[16px] lg:text-[18px] leading-[170%] text-[#7D86A1] max-w-[900px] mx-auto">
+          作为 Shopify 合作伙伴，AdsMarch 基于 Shopify Plus 为品牌提供专业的电商技术开发与系统实施服务，覆盖定制主题开发、前端功能开发、UI/UX 体验优化、多店铺架构及多市场本地化建设。我们结合品牌业务需求与海外市场特点，构建稳定、灵活且具备持续扩展能力的电商技术体系，帮助企业提升全球站点运营效率与用户转化体验。
+        </p>
+
+        <!-- 展示图：PC 距文字 64px，手机 32px -->
+        <div class="relative mt-[32px] md:mt-[64px]">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute left-1/2 top-1/2 h-[55%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0043FF]/15 blur-[120px]"
+          ></div>
+          <img
+            src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/20261222-143840.png?v=1797921523"
+            alt="Shopify Plus 技术开发与全球化电商解决方案"
+            class="relative hidden md:block mx-auto max-w-full w-auto h-auto max-h-[48svh] object-contain rounded-[8px] shadow-[0_30px_120px_-40px_rgba(0,67,255,0.45)]"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="https://cdn.shopify.com/s/files/1/0827/4552/4457/files/20261222-144436.png?v=1797921773"
+            alt="Shopify Plus 技术开发与全球化电商解决方案"
+            class="relative md:hidden mx-auto max-w-full w-auto h-auto max-h-[44svh] object-contain rounded-[6px]"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
     </section>
 
     <!-- 模块 3：01/02 左右滑动轮播 -->
@@ -73,7 +97,7 @@
             class="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-16 items-center"
           >
             <div class="space-y-4 md:space-y-6">
-              <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider">
+              <span class="block text-[14px] md:text-[16px] text-[#7D86A1] font-semibold tracking-wider hidden">
                 {{ String(index + 1).padStart(2, '0') }}/{{ String(intros.length).padStart(2, '0') }}
               </span>
               <h3 class="text-[24px] md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-[130%]">
