@@ -42,14 +42,41 @@
                 v-if="item.children && item.children.length > 0"
                 class="absolute top-full left-0 -ml-3 2xl:-ml-5 3xl:-ml-4 md:w-24 lg:w-32 xl:w-40 2xl:w-52 3xl:w-60 bg-[#131416] backdrop-blur-md py-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-xl"
               >
-              <NuxtLinkLocale 
-                v-for="(sub, subIdx) in item.children" 
+              <!-- 二级菜单项：有 children 时右侧弹出三级菜单 -->
+              <div
+                v-for="(sub, subIdx) in item.children"
                 :key="subIdx"
-                :to="sub.path"
-                class="flex items-center px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition group/sub gap-2.5"
+                class="relative group/sub"
               >
-                <span>{{ sub.title }}</span>
-              </NuxtLinkLocale>
+                <NuxtLinkLocale 
+                  :to="sub.path"
+                  class="flex items-center justify-between px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition gap-2.5"
+                >
+                  <span>{{ sub.title }}</span>
+                  <svg
+                    v-if="sub.children && sub.children.length"
+                    width="8" height="8" viewBox="0 0 8 8" fill="none"
+                    class="shrink-0 opacity-60 group-hover/sub:opacity-100"
+                  >
+                    <path d="M3 1l3 3-3 3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </NuxtLinkLocale>
+
+                <!-- 三级菜单 -->
+                <div
+                  v-if="sub.children && sub.children.length > 0"
+                  class="absolute top-0 left-full w-max min-w-[160px] bg-[#131416] backdrop-blur-md py-3 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-200 shadow-xl"
+                >
+                  <NuxtLinkLocale 
+                    v-for="(third, thirdIdx) in sub.children"
+                    :key="thirdIdx"
+                    :to="third.path"
+                    class="block px-4 py-1.5 2xl:px-5 2xl:py-2 3xl:px-6 3xl:py-2.5 text-[16px] md:text-[7px] lg:text-[9.67px] xl:text-[11.3px] 2xl:text-[14px] 3xl:text-[18px] text-white hover:text-[#0043FF] transition whitespace-nowrap"
+                  >
+                    {{ third.title }}
+                  </NuxtLinkLocale>
+                </div>
+              </div>
             </div>
           </div>
         </nav>
@@ -171,17 +198,34 @@
 
             <div 
               v-if="item.children && openSubMenuIndices.includes(index)" 
-              class="ml-4 space-y-6"
+              class="ml-4 space-y-4"
             >
-              <NuxtLinkLocale 
-                v-for="(sub, subIdx) in item.children" 
+              <!-- 二级菜单项，含三级时缩进显示 -->
+              <div
+                v-for="(sub, subIdx) in item.children"
                 :key="subIdx"
-                :to="sub.path"
-                @click="isMobileMenuOpen = false"
-                class="flex items-center gap-2 text-base text-white hover:text-[#0043FF] transition-colors"
+                class="space-y-3"
               >
-                <span>{{ sub.title }}</span>
-              </NuxtLinkLocale>
+                <NuxtLinkLocale 
+                  :to="sub.path"
+                  @click="isMobileMenuOpen = false"
+                  class="flex items-center gap-2 text-base text-white hover:text-[#0043FF] transition-colors"
+                >
+                  <span>{{ sub.title }}</span>
+                </NuxtLinkLocale>
+
+                <div v-if="sub.children && sub.children.length" class="ml-4 space-y-3">
+                  <NuxtLinkLocale 
+                    v-for="(third, thirdIdx) in sub.children"
+                    :key="thirdIdx"
+                    :to="third.path"
+                    @click="isMobileMenuOpen = false"
+                    class="block text-sm text-[#7D86A1] hover:text-[#0043FF] transition-colors"
+                  >
+                    {{ third.title }}
+                  </NuxtLinkLocale>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -235,6 +279,7 @@
 const { t, locale, setLocale } = useI18n()
 const route = useRoute()
 
+// 顶级菜单高亮：支持三级路径匹配
 const isItemActive = (item) => {
   const match = (path) => {
     if (path === '/insights') {
@@ -243,7 +288,9 @@ const isItemActive = (item) => {
     return route.path === path || route.path.startsWith(path + '/')
   }
   if (item.children && item.children.length > 0) {
-    return item.children.some(sub => match(sub.path))
+    return item.children.some(sub =>
+      match(sub.path) || (sub.children || []).some(third => match(third.path))
+    )
   }
   return match(item.path)
 }
@@ -313,7 +360,13 @@ const isItemActive = (item) => {
       title: t('nav.services'),
       children: [
         { title: t('nav.sub.app'), path: '/services/app' },
-        { title: t('nav.sub.ecommerce'), path: '/services/ecommerce' },
+        {
+          title: t('nav.sub.ecommerce'),
+          path: '/services/ecommerce',
+          children: [
+            { title: 'Shopify Plus', path: '/dtc/shopify-development' }
+          ]
+        },
         { title: t('nav.sub.design'), path: '/services/design' },
         { title: t('nav.sub.kol'), path: '/services/kol' },
         { title: t('nav.sub.training'), path: '/services/training' },
