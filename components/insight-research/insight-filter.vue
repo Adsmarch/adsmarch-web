@@ -327,7 +327,7 @@ const visibleList = computed(() => {
         is_featured: r.is_featured || false,
         views: r.views || 0,
         image: r.cover_image
-            ? `https://api.adsmarch.bot.cd/api/files/${r.collectionId}/${r.id}/${r.cover_image}`
+            ? `https://admins.adsmarch.cn/api/files/${r.collectionId}/${r.id}/${r.cover_image}`
             : ''
     }))
 })
