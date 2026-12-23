@@ -159,7 +159,7 @@ const visibleList = computed(() => {
         slug: r.slug,
         title: isEn && r.title_en ? r.title_en : r.title,
         image: r.cover_image 
-            ? `https://api.adsmarch.bot.cd/api/files/${r.collectionId}/${r.id}/${r.cover_image}`
+            ? `https://admins.adsmarch.cn/api/files/${r.collectionId}/${r.id}/${r.cover_image}`
             : ''
     }))
 })
