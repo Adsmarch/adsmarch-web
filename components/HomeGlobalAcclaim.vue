@@ -181,7 +181,7 @@ import 'swiper/css/pagination'
 const { locale } = useI18n()
 const isEn = computed(() => locale.value?.startsWith('en'))
 
-const pb = new PocketBase('https://api.adsmarch.bot.cd')
+const pb = new PocketBase('https://admins.adsmarch.cn')
 
 const rawAcclaimList = ref([])
 const loading = ref(true)
