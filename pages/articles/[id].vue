@@ -250,7 +250,7 @@ onMounted(async () => {
                 sections_zh: sanitizeRichContent(rawCurrent.sections_zh || ''),
                 sections_en: sanitizeRichContent(rawCurrent.sections_en || ''),
                 reportFileUrl: rawCurrent.report_file
-                    ? `https://api.adsmarch.bot.cd/api/files/${rawCurrent.collectionId || collectionName}/${rawCurrent.id}/${rawCurrent.report_file}`
+                    ? `https://admins.adsmarch.cn/api/files/${rawCurrent.collectionId || collectionName}/${rawCurrent.id}/${rawCurrent.report_file}`
                     : ''
                 }
 
