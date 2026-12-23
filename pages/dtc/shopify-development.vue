@@ -33,7 +33,7 @@
           </p>
           <a
             href="#contact"
-            class="mt-6 md:mt-8 inline-flex items-center gap-2 h-[44px] md:h-[48px] px-6 md:px-9 rounded-full bg-[#0043FF] text-white text-[14px] md:text-[16px] font-semibold hover:bg-[#0036cc] transition-colors"
+            class="mt-6 md:mt-8 inline-flex items-center gap-2 h-[44px] md:h-[48px] px-6 md:px-9 rounded bg-[#0043FF] text-white text-[14px] md:text-[16px] font-semibold hover:bg-[#0036cc] transition-colors"
           >
             联系我们
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
