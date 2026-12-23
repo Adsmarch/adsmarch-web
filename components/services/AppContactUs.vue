@@ -106,7 +106,7 @@ import { ref, computed, reactive, watch } from 'vue'
 import PocketBase from 'pocketbase'
 
 const { t } = useI18n()
-const pb = new PocketBase('https://api.adsmarch.bot.cd')
+const pb = new PocketBase('https://admins.adsmarch.cn')
 
 const props = defineProps({
     slug: {
