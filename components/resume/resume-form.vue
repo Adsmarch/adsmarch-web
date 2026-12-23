@@ -309,7 +309,7 @@ import ContactSection from '~/components/careers/ContactSection.vue';
 
 const { t, locale } = useI18n()
 const route = useRoute()
-const pb = new PocketBase('https://api.adsmarch.bot.cd')
+const pb = new PocketBase('https://admins.adsmarch.cn')
 
 const jobList = ref([])
 const submitting = ref(false)
