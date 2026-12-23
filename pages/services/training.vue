@@ -46,7 +46,7 @@ import AppContactUs from '@/components/services/AppContactUs.vue'
 import TrainingCourse from '@/components/services/TrainingCourse.vue'
 
 const route = useRoute()
-const pb = new PocketBase('https://api.adsmarch.bot.cd')
+const pb = new PocketBase('https://admins.adsmarch.cn')
 
 const bannerLoading = ref(true)
 const itemsLoading = ref(true)
