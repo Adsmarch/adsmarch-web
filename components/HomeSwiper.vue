@@ -87,7 +87,7 @@
                 >
                   <img 
                     v-if="item.cover_image"
-                    :src="`https://api.adsmarch.bot.cd/api/files/services/${item.id}/${item.cover_image}`" 
+                    :src="`https://admins.adsmarch.cn/api/files/services/${item.id}/${item.cover_image}`" 
                     :alt="item.title" 
                     loading="lazy"
                     decoding="async"
