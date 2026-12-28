@@ -1,20 +1,20 @@
 <template>
-    <div class="pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-[28px] md:pb-[0px]">
+    <div class="pt-[3.5rem] md:pt-[3rem] lg:pt-[4rem] xl:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem] pb-[1.75rem] md:pb-[0px]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-start md:gap-[24px] gap-[12px] mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px]"
+            class="flex items-start md:gap-[1.5rem] gap-[0.75rem] mb-[2rem] md:mb-[2.375rem] lg:mb-[2.625rem] xl:mb-[3rem] 2xl:mb-[3.25rem] 3xl:mb-[4rem]"
         >
-            <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+            <h1 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
                 {{ $t('awards.honors.title') }}
-            </h2>
+            </h1>
         </div>
         <div v-if="isLoading" class="w-full">
-            <div class="hidden md:flex flex-col md:flex-row md:items-start gap-[24px] lg:gap-[80px]">
-                <div class="w-[42%] lg:w-[45%] shrink-0 h-[450px] bg-[#1f2229] rounded-[8px] animate-pulse"></div>
-                <div class="flex-1 grid md:grid-cols-1 xl:grid-cols-2 md:gap-[24px]">
-                    <div v-for="i in 4" :key="i" class="h-[250px] bg-[#1f2229] border-t border-[#26282C] p-[24px] flex flex-col justify-between animate-pulse rounded-[4px]">
+            <div class="hidden md:flex flex-col md:flex-row md:items-start gap-[1.5rem] lg:gap-[5rem]">
+                <div class="w-[42%] lg:w-[45%] shrink-0 h-[28.125rem] bg-[#1f2229] rounded-[0.5rem] animate-pulse"></div>
+                <div class="flex-1 grid md:grid-cols-1 xl:grid-cols-2 md:gap-[1.5rem]">
+                    <div v-for="i in 4" :key="i" class="h-[15.625rem] bg-[#1f2229] border-t border-[#26282C] p-[1.5rem] flex flex-col justify-between animate-pulse rounded-[0.25rem]">
                         <div class="w-8 h-4 bg-[#2a2e39] rounded"></div>
                         <div class="space-y-3">
                             <div class="w-16 h-6 bg-[#2a2e39] rounded"></div>
@@ -24,8 +24,8 @@
                 </div>
             </div>
             <div class="md:hidden">
-                <div class="w-full h-[220px] bg-[#1f2229] rounded-[8px] mb-[32px] animate-pulse"></div>
-                <div class="h-[200px] bg-[#1f2229] rounded-[8px] animate-pulse p-[20px] flex flex-col justify-between">
+                <div class="w-full h-[13.75rem] bg-[#1f2229] rounded-[0.5rem] mb-[2rem] animate-pulse"></div>
+                <div class="h-[12.5rem] bg-[#1f2229] rounded-[0.5rem] animate-pulse p-[1.25rem] flex flex-col justify-between">
                     <div class="w-8 h-4 bg-[#2a2e39] rounded"></div>
                     <div class="space-y-3">
                         <div class="w-16 h-6 bg-[#2a2e39] rounded"></div>
@@ -40,9 +40,9 @@
                 v-motion
                 :initial="{ opacity: 0, y: 40 }"
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, delay: 150, ease: 'easeOut' } }"
-                class="hidden md:flex flex-col md:flex-row md:items-start gap-[24px] lg:gap-[80px] relative"
+                class="hidden md:flex flex-col md:flex-row md:items-start gap-[1.5rem] lg:gap-[5rem] relative"
             >
-               <div class="w-[42%] lg:w-[45%] shrink-0 sticky top-[120px] rounded-[4px] md:rounded-[8px] overflow-hidden bg-[#131416]">
+               <div class="w-[42%] lg:w-[45%] shrink-0 sticky top-[7.5rem] rounded-[0.25rem] md:rounded-[0.5rem] overflow-hidden bg-[#131416]">
                     <div class="relative w-full">
                         <img 
                             v-for="(item, index) in awards" 
@@ -58,21 +58,21 @@
                     </div>
                 </div>
 
-                <div class="flex-1 grid md:grid-cols-1 xl:grid-cols-2 md:gap-[24px] border-[#26282C]">
+                <div class="flex-1 grid md:grid-cols-1 xl:grid-cols-2 md:gap-[1.5rem] border-[#26282C]">
                     <div v-for="(item, index) in awards" :key="item.id"
                         @mouseenter="hoverIndex = index"
-                        class="year-card group md:h-[250px] border-t border-[#454C5F] px-[20px] py-[24px] flex flex-col justify-between transition-colors duration-300 hover:items-start hover:justify-center hover:bg-[#0043FF] hover:border-[#0043FF]">
+                        class="year-card group md:h-[15.625rem] border-t border-[#454C5F] px-[1.25rem] py-[1.5rem] flex flex-col justify-between transition-colors duration-300 hover:items-start hover:justify-center hover:bg-[#0043FF] hover:border-[#0043FF]">
                         <div class="flex items-start justify-between group-hover:hidden">
                             <span></span>
 
-                            <span class="md:text-[16px] leading-none text-[#454C5F] group-hover:text-white/70 transition-colors duration-300">
+                            <span class="md:text-[1rem] leading-none text-[#454C5F] group-hover:text-white/70 transition-colors duration-300">
                                 {{ String(index + 1).padStart(2, '0') }}
                             </span>
                         </div>
                        
-                        <div class="flex flex-col md:group-hover:gap-[20px] gap-[8px]">
+                        <div class="flex flex-col md:group-hover:gap-[1.25rem] gap-[0.5rem]">
                             <LaurelYear :year="item.year" pc />
-                            <p class="md:group-hover:text-[24px] text-[16px] md:text-[20px] leading-[1.6] text-white/85 group-hover:text-white transition-colors duration-300">
+                            <p class="md:group-hover:text-[1.5rem] text-[1rem] md:text-[1.25rem] leading-[1.6] text-white/85 group-hover:text-white transition-colors duration-300">
                                 {{ item.name }}
                             </p>
                         </div>
@@ -86,7 +86,7 @@
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, delay: 150, ease: 'easeOut' } }"
                 class="md:hidden"
             >
-                <div class="rounded-[8px] overflow-hidden mb-[32px] bg-[#131416]">
+                <div class="rounded-[0.5rem] overflow-hidden mb-[2rem] bg-[#131416]">
                     <div class="relative w-full">
                         <img 
                             v-for="(item, index) in awards" 
@@ -105,7 +105,7 @@
                 <Swiper 
                     :modules="[SwiperPagination, SwiperAutoplay]" 
                     :slides-per-view="1.2" 
-                    :space-between="12" 
+                    :space-between="$rs(12)" 
                     :loop="true" 
                     :speed="600"
                     :observer="true"
@@ -119,19 +119,19 @@
                     class="w-full"
                 >
                     <SwiperSlide v-for="(item, index) in awards" :key="item.id">
-                        <div class="border-t py-[20px] px-[16px] h-[200px] flex flex-col gap-[10px] transition-colors duration-300"
+                        <div class="border-t py-[1.25rem] px-[1rem] h-[12.5rem] flex flex-col gap-[0.625rem] transition-colors duration-300"
                             :class="index === activeIndex ? 'bg-[#0043FF] border-[#0043FF] items-start justify-center' : 'border-[#454C5F] justify-between'">
                             <div :class="index === activeIndex ? 'hidden' : 'flex items-start justify-between'">
                                 <span></span>
 
-                                <span class="text-[12px] leading-none text-[#7D86A1]">
+                                <span class="text-[0.75rem] leading-none text-[#7D86A1]">
                                     {{ String(index + 1).padStart(2, '0') }}
                                 </span>
                             </div>
                             <div>
                                 <LaurelYear :year="item.year" :active="index === activeIndex" />
-                                <p class="text-[16px] leading-[1.6] mt-[8px]"
-                                    :class="index === activeIndex ? 'text-white text-[20px]': 'text-white/85'">
+                                <p class="text-[1rem] leading-[1.6] mt-[0.5rem]"
+                                    :class="index === activeIndex ? 'text-white text-[1.25rem]': 'text-white/85'">
                                     {{ item.name }}
                                 </p>
                             </div>
@@ -139,7 +139,7 @@
                     </SwiperSlide>
                 </Swiper>
 
-                <div class="honors-m-pagination flex items-center justify-center gap-[8px] mt-[32px]"></div>
+                <div class="honors-m-pagination flex items-center justify-center gap-[0.5rem] mt-[2rem]"></div>
             </div>
         </template>
     </div>
@@ -210,8 +210,8 @@ const awards = computed(() => {
 
 <style scoped>
 :deep(.honors-m-pagination .swiper-pagination-bullet) {
-    width: 6px;
-    height: 6px;
+    width: 0.375rem;
+    height: 0.375rem;
     background-color: #454C5F;
     border-radius: 2px;
     opacity: 1;

@@ -1,20 +1,20 @@
 <template>
-    <div class="pt-[28px] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px]">
+    <div class="pt-[1.75rem] md:pt-[3rem] lg:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-center justify-between mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px]"
+            class="flex items-center justify-between mb-[2rem] md:mb-[2.375rem] lg:mb-[2.625rem] xl:mb-[3rem] 2xl:mb-[3.25rem] 3xl:mb-[4rem]"
         >
-            <div class="flex items-start md:gap-[24px] gap-[12px]">
-                <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+            <div class="flex items-start md:gap-[1.5rem] gap-[0.75rem]">
+                <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
                     {{ $t('awards.industry.title') }}
                 </h2>
             </div>
 
-            <div class="flex items-center gap-[8px] md:gap-[12px]">
+            <div class="flex items-center gap-[0.5rem] md:gap-[0.75rem]">
                 <button type="button" :aria-label="$t('awards.industry.prev')" @click="slidePrev"
-                    class="w-[40px] h-[40px] md:w-[64px] md:h-[64px] rounded-[4px] bg-[#26282C] flex items-center justify-center text-[#7D86A1] hover:bg-[#33363B] transition-colors duration-300 group">
+                    class="w-[2.5rem] h-[2.5rem] md:w-[4rem] md:h-[4rem] rounded-[0.25rem] bg-[#26282C] flex items-center justify-center text-[#7D86A1] hover:bg-[#33363B] transition-colors duration-300 group">
                     <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
                         <rect width="64" height="64" rx="4" class="fill-[#131416] group-hover:fill-[#103C93] transition-colors duration-200"/>
                         <path
@@ -23,7 +23,7 @@
                     </svg>
                 </button>
                 <button type="button" :aria-label="$t('awards.industry.next')" @click="slideNext"
-                    class="w-[40px] h-[40px] md:w-[64px] md:h-[64px] rounded-[4px] bg-[#0043FF] flex items-center justify-center text-white hover:bg-[#103C93] transition-colors duration-300 group">
+                    class="w-[2.5rem] h-[2.5rem] md:w-[4rem] md:h-[4rem] rounded-[0.25rem] bg-[#0043FF] flex items-center justify-center text-white hover:bg-[#103C93] transition-colors duration-300 group">
                     <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
                         <rect width="64" height="64" rx="4" class="fill-[#0043FF] group-hover:fill-[#103C93] transition-colors duration-200"/>
                         <path
@@ -35,10 +35,10 @@
         </div>
 
         <div v-if="isLoading" class="w-full">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
-                <div v-for="i in 2" :key="i" class="rounded-[4px] bg-[#1A1B1E] p-[20px] md:p-[32px] animate-pulse">
-                    <div class="w-full aspect-[16/9] bg-[#26282C] rounded-[4px] mb-[20px]"></div>
-                    <div class="w-8 h-4 bg-[#26282C] rounded mb-[24px]"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-[1rem]">
+                <div v-for="i in 2" :key="i" class="rounded-[0.25rem] bg-[#1A1B1E] p-[1.25rem] md:p-[2rem] animate-pulse">
+                    <div class="w-full aspect-[16/9] bg-[#26282C] rounded-[0.25rem] mb-[1.25rem]"></div>
+                    <div class="w-8 h-4 bg-[#26282C] rounded mb-[1.5rem]"></div>
                     <div class="w-3/4 h-8 bg-[#26282C] rounded"></div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
         >
             <Swiper 
                 :modules="[SwiperPagination, SwiperAutoplay]" 
-                :space-between="12" 
+                :space-between="$rs(12)" 
                 :loop="true" 
                 :speed="600"
                 :autoplay="{
@@ -64,18 +64,18 @@
                     el: '.industry-pagination',
                     clickable: true
                 }"
-                :breakpoints="{ 0: { slidesPerView: 1, spaceBetween: 24 }, 768: { slidesPerView: 2.1, spaceBetween: 16 } }"
+                :breakpoints="{ 0: { slidesPerView: 1, spaceBetween: $rs(24) }, 768: { slidesPerView: 2.1, spaceBetween: $rs(16) } }"
                 @swiper="onSwiper" 
                 class="w-full"
             >
                 <SwiperSlide v-for="(item, index) in recognitions" :key="item.id || index">
-                    <div class="h-full rounded-[4px] overflow-hidden bg-[#1A1B1E] flex flex-col">
+                    <div class="h-full rounded-[0.25rem] overflow-hidden bg-[#1A1B1E] flex flex-col">
                         <img :src="item.image" :alt="item.desc" class="w-full aspect-[16/9] object-cover" loading="lazy" />
-                        <div class="px-[16px] py-[20px] md:px-[24px] md:py-[30px] xl:px-[32px] xl:py-[40px] flex flex-col">
-                            <span class="text-[#0043FF] text-[24px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-[600] leading-[1.2] mt-[24px] md:mb-[12px] mb-[8px]">
+                        <div class="px-[1rem] py-[1.25rem] md:px-[1.5rem] md:py-[1.875rem] xl:px-[2rem] xl:py-[2.5rem] flex flex-col">
+                            <span class="text-[#0043FF] text-[1.5rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] font-[600] leading-[1.2] mt-[1.5rem] md:mb-[0.75rem] mb-[0.5rem]">
                                 {{ item.year }}
                             </span>
-                            <p class="text-white text-[18px] md:text-[24px] xl:text-[32px] font-[600] leading-[1.2]">
+                            <p class="text-white text-[1.125rem] md:text-[1.5rem] xl:text-[2rem] font-[600] leading-[1.2]">
                                 {{ item.desc }}
                             </p>
                         </div>
@@ -84,7 +84,7 @@
             </Swiper>
         </div>
 
-        <div class="industry-pagination flex items-center justify-center gap-[8px] md:gap-[12px] mt-[32px] md:mt-[64px]"></div>
+        <div class="industry-pagination flex items-center justify-center gap-[0.5rem] md:gap-[0.75rem] mt-[2rem] md:mt-[4rem]"></div>
     </div>
 </template>
 
@@ -157,10 +157,10 @@ const recognitions = computed(() => {
 
 <style scoped>
 :deep(.industry-pagination .swiper-pagination-bullet) {
-    width: 12px;
-    height: 12px;
+    width: 0.75rem;
+    height: 0.75rem;
     background-color: #454C5F;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     opacity: 1;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -173,8 +173,8 @@ const recognitions = computed(() => {
 
 @media screen and (max-width: 768px) {
     :deep(.industry-pagination .swiper-pagination-bullet) {
-        width: 6px;
-        height: 6px;
+        width: 0.375rem;
+        height: 0.375rem;
         border-radius: 2px;
         background: #454C5F;
         opacity: 1;

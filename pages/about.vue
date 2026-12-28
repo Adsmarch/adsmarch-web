@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-black text-white w-full">
+    <div class="bg-black text-white w-full about-page">
         <div class="max-w-site mx-auto">
             <AboutTopSwiper :data="aboutData" :loading="loading" />
             <DevelopmentSwiper :data="aboutData" :loading="loading" />
@@ -32,19 +32,28 @@ useSeoMeta({
   twitterDescription: () => t('seoMeta.description'),
 })
 
-onMounted(async () => {
+// 用 useAsyncData 让服务端渲染时带上内容，便于搜索引擎与 AI 爬虫抓取
+const { data: aboutPayload } = await useAsyncData('about-page', async () => {
     try {
         const records = await $pb.collection('about_us').getList(1, 1, {
             requestKey: null 
         })
-        if (records.items.length > 0) {
-            aboutData.value = records.items[0]
-        }
+        return records.items[0] || null
     } catch (e) {
         console.error('获取 about_us 失败:', e)
-    } finally {
-        loading.value = false
+        return null
     }
 })
+
+// payload 映射到页面状态，保证 SSR 与首屏水合一致
+watch(aboutPayload, (value) => {
+    aboutData.value = value || {}
+    loading.value = false
+}, { immediate: true })
 </script>
-<style scoped></style>
+<style scoped>
+/* 轮播图用 .full-bleed 破框到 100vw，会比可用宽度多出滚动条那几像素，这里裁掉避免横向滚动 */
+.about-page {
+  overflow-x: clip;
+}
+</style>

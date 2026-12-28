@@ -2,7 +2,7 @@
     <!-- 年份（左右月桂 + 数字） -->
     <div :class="rowClass">
         <span class="svg-year flex items-center justify-center font-[600] leading-none" :class="textClass">
-            <svg class="md:group-hover:w-[32px] md:group-hover:h-[60px] md:w-[20px] md:h-[40px]"
+            <svg class="md:group-hover:w-[2rem] md:group-hover:h-[3.75rem] md:w-[1.25rem] md:h-[2.5rem]"
                 xmlns="http://www.w3.org/2000/svg" width="16" height="32" viewBox="0 0 20 40" fill="none">
                 <path
                     d="M14.2656 37.1376C14.3347 37.0479 14.3971 37.0292 14.5034 37.0818C14.619 37.139 14.7397 37.2221 14.8506 37.2902C15.841 37.8995 16.9289 38.3214 18.0391 38.6542C18.4779 38.7611 18.9236 38.844 19.3643 38.9434C19.5708 38.9899 19.7876 38.9712 19.9722 39.0823C19.9796 39.1944 19.9889 39.3064 20 39.4179L20 39.6195C19.8975 39.6975 19.8133 39.6722 19.6938 39.6484C18.0002 39.2942 16.3818 38.6443 14.9131 37.7281C14.7529 37.6287 14.5887 37.5295 14.4326 37.4238C14.3204 37.3479 14.2368 37.2794 14.2656 37.1376Z"
@@ -48,7 +48,7 @@
                     fill="#0043FF" />
             </svg>
             {{ year }}
-            <svg class="md:group-hover:w-[32px] md:group-hover:h-[60px] md:w-[20px] md:h-[40px]"
+            <svg class="md:group-hover:w-[2rem] md:group-hover:h-[3.75rem] md:w-[1.25rem] md:h-[2.5rem]"
                 xmlns="http://www.w3.org/2000/svg" width="16" height="32" viewBox="0 0 20 40" fill="none">
                 <g clip-path="url(#clip0_504_14959)">
                     <path
@@ -118,12 +118,12 @@ const props = defineProps({
 const rowClass = computed(() => {
     if (props.pc) return 'flex items-center transition-all duration-300 group-hover:justify-start'
     // 手机端：始终左对齐（与 PC hover 一致）
-    return 'flex items-center gap-[8px]'
+    return 'flex items-center gap-[0.5rem]'
 })
 
 const textClass = computed(() => {
-    if (props.pc) return 'md:group-hover:text-[64px] text-[#0043FF] group-hover:text-white text-[32px] md:text-[40px] transition-all duration-300'
-    return 'text-[32px] ' + (props.active ? 'text-white text-[40px]' : 'text-[#0043FF]')
+    if (props.pc) return 'md:group-hover:text-[4rem] text-[#0043FF] group-hover:text-white text-[2rem] md:text-[2.5rem] transition-all duration-300'
+    return 'text-[2rem] ' + (props.active ? 'text-white text-[2.5rem]' : 'text-[#0043FF]')
 })
 </script>
 

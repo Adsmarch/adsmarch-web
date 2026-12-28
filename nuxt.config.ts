@@ -4,6 +4,13 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/i18n', '@nuxtjs/tailwindcss', '@vueuse/motion/nuxt'],
   css: ['~/assets/css/main.css'],
+  // 站点主域名：canonical / hreflang / sitemap / JSON-LD 统一引用
+  // 预览或换域名部署时可用环境变量 NUXT_PUBLIC_SITE_URL 覆盖
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://adsmarch.com'
+    }
+  },
   i18n: {
     locales: [
       { code: 'zh', iso: 'zh-CN', file: 'zh.json', name: '简体中文' },

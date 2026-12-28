@@ -1,12 +1,12 @@
 <template>
-  <section class="relative w-full bg-black text-white py-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] overflow-hidden">
+  <section class="relative w-full bg-black text-white py-[3.5rem] md:pt-[3rem] lg:pt-[4rem] xl:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem] overflow-hidden">
     <div
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }" 
-    class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-12 md:mb-[120px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] max-w-site mx-auto">
+    class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-12 md:mb-[7.5rem] px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem] max-w-site mx-auto">
       
-      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+      <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
         {{ $t('homeSocialMedia.title') }}
       </h2>
 
@@ -15,14 +15,14 @@
           <i18n-t 
             keypath="homeSocialMedia.subtitle" 
             tag="div" 
-            class="text-[28px] md:text-[25.6px] lg:text-[34.13px] xl:text-[42.67px] 2xl:text-[51.2px] 3xl:text-[64px] font-semibold leading-[1.2] mb-3"
+            class="text-[1.75rem] md:text-[1.6rem] lg:text-[2.1331rem] xl:text-[2.6669rem] 2xl:text-[3.2rem] 3xl:text-[4rem] font-semibold leading-[1.2] mb-3"
           >
             <template #count>
               <span class="text-[#0043FF] font-semibold">200+</span>
             </template>
           </i18n-t>
 
-          <p class="text-[#0043FF] text-[18px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold">
+          <p class="text-[#0043FF] text-[1.125rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] font-semibold">
             {{ $t('homeSocialMedia.tag') }}
           </p>
         </div>
@@ -44,7 +44,7 @@
                 :alt="`media-icon-${index + 1}`" 
                 loading="lazy"
                 decoding="async"
-                class="w-[200px] h-[80px] md:w-[128px] md:h-[64px] lg:w-[170.67px] lg:h-[85.33px] xl:w-[213.33px] xl:h-[106.67px] 2xl:w-[256px] 2xl:h-[128px] 3xl:w-auto 3xl:h-auto object-contain transition-all duration-300"
+                class="w-[12.5rem] h-[5rem] md:w-[8rem] md:h-[4rem] lg:w-[10.6669rem] lg:h-[5.3331rem] xl:w-[13.3331rem] xl:h-[6.6669rem] 2xl:w-[16rem] 2xl:h-[8rem] 3xl:w-auto 3xl:h-auto object-contain transition-all duration-300"
               />
             </div>
           </template>
@@ -64,7 +64,7 @@
                 :alt="`media-icon-${index + 7}`" 
                 loading="lazy"
                 decoding="async"
-                class="w-[200px] h-[80px] md:w-[128px] md:h-[64px] lg:w-[170.67px] lg:h-[85.33px] xl:w-[213.33px] xl:h-[106.67px] 2xl:w-[256px] 2xl:h-[128px] 3xl:w-auto 3xl:h-auto object-contain transition-all duration-300"
+                class="w-[12.5rem] h-[5rem] md:w-[8rem] md:h-[4rem] lg:w-[10.6669rem] lg:h-[5.3331rem] xl:w-[13.3331rem] xl:h-[6.6669rem] 2xl:w-[16rem] 2xl:h-[8rem] 3xl:w-auto 3xl:h-auto object-contain transition-all duration-300"
               />
             </div>
           </template>

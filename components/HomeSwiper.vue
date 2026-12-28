@@ -1,13 +1,13 @@
 <template>
   <section 
-    class="relative w-full bg-black text-white px-[15px] md:pl-[40px] xl:pl-[120px] overflow-hidden select-none"
+    class="relative w-full bg-black text-white px-[0.9375rem] md:pl-[2.5rem] xl:pl-[7.5rem] overflow-hidden select-none"
   >
     <div
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }" 
-    class="flex items-start justify-end gap-6 my-8 md:my-[48px] lg:my-[64px] xl:my-[80px] 2xl:my-[96px] 3xl:my-[120px] max-w-site mx-auto">
-      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] tracking-tight text-left w-[240px] sm:w-[480px] md:w-[680px] xl:w-[1064px]">
+    class="flex items-start justify-end gap-6 my-8 md:my-[3rem] lg:my-[4rem] xl:my-[5rem] 2xl:my-[6rem] 3xl:my-[7.5rem] max-w-site mx-auto">
+      <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2] tracking-tight text-left w-[15rem] sm:w-[30rem] md:w-[42.5rem] xl:w-[66.5rem]">
         {{ $t('homeValue.title') }}
       </h2>
     </div>
@@ -16,17 +16,17 @@
       <Swiper
         :modules="[SwiperNavigation, SwiperAutoplay]"
         :slides-per-view="1.2"
-        :space-between="16"
+        :space-between="$rs(16)"
         :autoplay="{
           delay: 5000,
           disableOnInteraction: false
         }"
         :loop="true"
         :breakpoints="{
-          '769': { slidesPerView: 3, spaceBetween: 20 },
-          '1280': { slidesPerView: 3.5, spaceBetween: 24 },
-          '1536': { slidesPerView: 3.8, spaceBetween: 24 },
-          '1920': { slidesPerView: 4.2, spaceBetween: 24 },
+          '769': { slidesPerView: 3, spaceBetween: $rs(20) },
+          '960': { slidesPerView: 3.5, spaceBetween: $rs(24) },
+          '1152': { slidesPerView: 4, spaceBetween: $rs(24) },
+          '1440': { slidesPerView: 4, spaceBetween: $rs(24) },
         }"
         @swiper="onSwiper"
         class="w-full !overflow-visible max-w-site mx-auto"
@@ -38,8 +38,8 @@
             :key="`skeleton-${n}`"
             class="h-auto"
           >
-            <div :class="['transition-all duration-300', n % 2 === 0 ? 'md:mt-[80px]' : 'mt-0']">
-              <div class="h-[396px] xl:h-[520px] rounded-md bg-[#101216] border border-[#232730] p-6 flex flex-col justify-end animate-pulse">
+            <div :class="['transition-all duration-300', n % 2 === 0 ? 'md:mt-[5rem]' : 'mt-0']">
+              <div class="h-[24.75rem] xl:h-[32.5rem] rounded-md bg-[#101216] border border-[#232730] p-6 flex flex-col justify-end animate-pulse">
                 <div class="w-10 h-10 bg-white/10 rounded mb-6"></div>
                 <div class="w-3/4 h-8 bg-white/10 rounded mb-3"></div>
                 <div class="w-1/2 h-6 bg-white/10 rounded mb-4"></div>
@@ -68,12 +68,12 @@
                   ease: 'easeOut' 
                 } 
               }"
-              :class="['transition-all duration-300', index % 2 === 1 ? 'md:mt-[80px]' : 'mt-0']"
+              :class="['transition-all duration-300', index % 2 === 1 ? 'md:mt-[5rem]' : 'mt-0']"
             >
               <NuxtLinkLocale
                 :to="`/services/${item.url}`"
                 :class="[
-                  'group gradient-card relative block h-[396px] xl:h-[520px] rounded-md overflow-hidden transition-all duration-500 border border-[#232730]',
+                  'group gradient-card relative block h-[24.75rem] xl:h-[32.5rem] rounded-md overflow-hidden transition-all duration-500 border border-[#232730]',
                   isActive ? 'active-gradient-card md:!bg-[#101216] md:hover:active-gradient-card' : 'bg-[#101216] hover:active-gradient-card'
                 ]"
               >
@@ -98,11 +98,11 @@
 
                 <div class="relative z-10 h-full px-4 py-5 xl:px-6 xl:py-8 flex flex-col justify-end">                 
                   <div class="relative flex flex-col justify-end">
-                    <h3 class="text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold text-white mb-2 leading-[1.2]">
+                    <h3 class="text-[1.75rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] font-semibold text-white mb-2 leading-[1.2]">
                       {{ item.title }}
                     </h3>
 
-                    <p class="text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] text-white font-semibold leading-[1.2] mb-4">
+                    <p class="text-[1.125rem] md:text-[0.6rem] lg:text-[0.8rem] xl:text-[1rem] 2xl:text-[1.2rem] 3xl:text-[1.5rem] text-white font-semibold leading-[1.2] mb-4">
                       {{ item.subtitle }}
                     </p>
 
@@ -116,7 +116,7 @@
                     >
                       <div class="overflow-hidden">
                         <div 
-                          class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] text-[#7D86A1] leading-[1.5] rich-text-desc"
+                          class="text-[1rem] md:text-[0.5rem] lg:text-[0.6669rem] xl:text-[0.8313rem] 2xl:text-[1rem] 3xl:text-[1.25rem] text-[#7D86A1] leading-[1.5] rich-text-desc"
                           v-html="item.shortdesc"
                         ></div>
                       </div>

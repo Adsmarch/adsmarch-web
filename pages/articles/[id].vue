@@ -1,7 +1,7 @@
 <template>
-    <div class="w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]  py-[56px] md:py-[120px] text-[#131416] max-w-site mx-auto">
-        <button @click="goBack" class="inline-block text-[#7D86A1] text-[16px] md:text-[18px] lg:text-[20px] font-[600] leading-[1] text-left">
-            <div class="flex gap-[8px] items-center">
+    <div class="w-full px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]  py-[3.5rem] md:py-[7.5rem] text-[#131416] max-w-site mx-auto">
+        <button @click="goBack" class="inline-block text-[#7D86A1] text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] font-[600] leading-[1] text-left">
+            <div class="flex gap-[0.5rem] items-center">
                 <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0.00792897 6.0069L3.45614 12L6 12L2.54781 6L6 -2.62268e-07L3.45614 -1.51073e-07L0.00792897 5.9931L0 5.9931L0.00395105 6L0 6.0069L0.00792897 6.0069Z" fill="#7D86A1"/>
                 </svg>
@@ -10,11 +10,11 @@
         </button>
 
         <div v-if="currentArticle">
-            <h1 v-if="currentArticle.title" class="text-[40px] md:text-[48px] lg:text-[52px] xl:text-[58px] 2xl:text-[64px] 3xl:text-[72px] font-semibold mb-[24px] md:mb-[32px] leading-[1.2] mt-[48px] md:mt-[64px]">
+            <h1 v-if="currentArticle.title" class="text-[2.5rem] md:text-[3rem] lg:text-[3.25rem] xl:text-[3.625rem] 2xl:text-[4rem] 3xl:text-[4.5rem] font-semibold mb-[1.5rem] md:mb-[2rem] leading-[1.2] mt-[3rem] md:mt-[4rem]">
                 {{ currentArticle.title }}
             </h1>
 
-            <div v-if="currentArticle.category || currentArticle.author || currentArticle.date" class="flex items-center flex-wrap gap-[8px] md:gap-[16px] text-[#131416] mb-[48px] md:mb-[64px] text-[18px] md:text-[20px] lg:text-[24px] border-b-[1px] border-[#D9DDE8] pb-[48px] md:pb-[64px] font-semibold">
+            <div v-if="currentArticle.category || currentArticle.author || currentArticle.date" class="flex items-center flex-wrap gap-[0.5rem] md:gap-[1rem] text-[#131416] mb-[3rem] md:mb-[4rem] text-[1.125rem] md:text-[1.25rem] lg:text-[1.5rem] border-b-[1px] border-[#D9DDE8] pb-[3rem] md:pb-[4rem] font-semibold">
                 <!-- <span v-if="currentArticle.category">{{ $t(`insightFilter.categories.${currentArticle.category}`) }}</span> -->
                 <template v-if="currentArticle.author">
                     <!-- <span v-if="currentArticle.category">|</span> -->
@@ -26,18 +26,18 @@
                 </template>
             </div>
 
-            <div v-if="currentArticle.shortdesc" class="mb-[56px] md:mb-[72px]">
-                <h2 class="text-[32px] sm:text-[38px] md:text-[48px] xl:text-[56px] font-semibold mb-[32px] leading-[1.2]">
+            <div v-if="currentArticle.shortdesc" class="mb-[3.5rem] md:mb-[4.5rem]">
+                <h2 class="text-[2rem] sm:text-[2.375rem] md:text-[3rem] xl:text-[3.5rem] font-semibold mb-[2rem] leading-[1.2]">
                     {{ locale === 'en' ? 'Overview' : '概述' }}
                 </h2>
-                <div class="blog-overview text-[16px] md:text-[20px] lg:text-[24px] leading-[1.6]"
+                <div class="blog-overview text-[1rem] md:text-[1.25rem] lg:text-[1.5rem] leading-[1.6]"
                     v-html="locale === 'en' && currentArticle.shortdesc_en ? currentArticle.shortdesc_en : currentArticle.shortdesc">
                 </div>
             </div>
 
-            <div v-if="currentArticle.reportFileUrl" class="mt-[48px] md:mt-[64px] min-w-[160px] md:min-w-[240px]">
+            <div v-if="currentArticle.reportFileUrl" class="mt-[3rem] md:mt-[4rem] min-w-[10rem] md:min-w-[15rem]">
                 <a :href="currentArticle.reportFileUrl" target="_blank" download
-                    class="inline-flex items-center gap-[8px] px-[32px] py-[12px] md:px-[48px] md:py-[16px] bg-[#0043FF] text-white text-[16px] md:text-[18px] lg:text-[20px] font-semibold rounded-[2px] md:rounded-[4px] hover:bg-[#103C93] transition-all h-[40px] md:h-[64px]">
+                    class="inline-flex items-center gap-[0.5rem] px-[2rem] py-[0.75rem] md:px-[3rem] md:py-[1rem] bg-[#0043FF] text-white text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] font-semibold rounded-[2px] md:rounded-[0.25rem] hover:bg-[#103C93] transition-all h-[2.5rem] md:h-[4rem]">
                     <span>{{ locale === 'en' ? 'Read Full Report' : '阅读完整报告' }}</span>
                     <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"/>
@@ -45,14 +45,14 @@
                 </a>
             </div>
 
-            <div v-if="currentArticle.sections_zh || currentArticle.sections_en" class="blog-rich-content text-[16px] md:text-[20px] lg:text-[24px] leading-[1.5]" 
+            <div v-if="currentArticle.sections_zh || currentArticle.sections_en" class="blog-rich-content text-[1rem] md:text-[1.25rem] lg:text-[1.5rem] leading-[1.5]" 
                 :style="isPbId ? 'max-width: 800px; margin: 0 auto;' : undefined"
                 v-html="locale === 'en' && currentArticle.sections_en ? currentArticle.sections_en : currentArticle.sections_zh">
             </div>
 
-            <div v-if="currentArticle.reportFileUrl" class="mt-[48px] md:mt-[64px] min-w-[160px] md:min-w-[240px]">
+            <div v-if="currentArticle.reportFileUrl" class="mt-[3rem] md:mt-[4rem] min-w-[10rem] md:min-w-[15rem]">
                 <a :href="currentArticle.reportFileUrl" target="_blank" download
-                    class="inline-flex items-center gap-[8px] px-[32px] py-[12px] md:px-[48px] md:py-[16px] bg-[#0043FF] text-white text-[16px] md:text-[18px] lg:text-[20px] font-semibold rounded-[2px] md:rounded-[4px] hover:bg-[#103C93] transition-all h-[40px] md:h-[64px]">
+                    class="inline-flex items-center gap-[0.5rem] px-[2rem] py-[0.75rem] md:px-[3rem] md:py-[1rem] bg-[#0043FF] text-white text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] font-semibold rounded-[2px] md:rounded-[0.25rem] hover:bg-[#103C93] transition-all h-[2.5rem] md:h-[4rem]">
                     <span>{{ locale === 'en' ? 'Read Full Report' : '阅读完整报告' }}</span>
                     <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"/>
@@ -61,41 +61,41 @@
             </div>
         </div>
 
-        <div v-else class="py-[48px] md:py-[64px] animate-pulse">
-            <div class="h-[48px] md:h-[72px] bg-[#E5E9F0] rounded-[6px] w-[85%] mb-[24px]"></div>
-            <div class="h-[48px] md:h-[72px] bg-[#E5E9F0] rounded-[6px] w-[45%] mb-[48px]"></div>
+        <div v-else class="py-[3rem] md:py-[4rem] animate-pulse">
+            <div class="h-[3rem] md:h-[4.5rem] bg-[#E5E9F0] rounded-[0.375rem] w-[85%] mb-[1.5rem]"></div>
+            <div class="h-[3rem] md:h-[4.5rem] bg-[#E5E9F0] rounded-[0.375rem] w-[45%] mb-[3rem]"></div>
 
-            <div class="flex items-center gap-[16px] pb-[48px] border-b border-[#D9DDE8] mb-[64px]">
-                <div class="h-[24px] bg-[#E5E9F0] rounded-[4px] w-[120px]"></div>
-                <div class="h-[24px] bg-[#E5E9F0] rounded-[4px] w-[100px]"></div>
-                <div class="h-[24px] bg-[#E5E9F0] rounded-[4px] w-[90px]"></div>
+            <div class="flex items-center gap-[1rem] pb-[3rem] border-b border-[#D9DDE8] mb-[4rem]">
+                <div class="h-[1.5rem] bg-[#E5E9F0] rounded-[0.25rem] w-[7.5rem]"></div>
+                <div class="h-[1.5rem] bg-[#E5E9F0] rounded-[0.25rem] w-[6.25rem]"></div>
+                <div class="h-[1.5rem] bg-[#E5E9F0] rounded-[0.25rem] w-[5.625rem]"></div>
             </div>
 
-            <div class="space-y-[16px] mb-[64px]">
-                <div class="h-[36px] bg-[#E5E9F0] rounded-[4px] w-[30%] mb-[24px]"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-full"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[95%]"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[80%]"></div>
+            <div class="space-y-[1rem] mb-[4rem]">
+                <div class="h-[2.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[30%] mb-[1.5rem]"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-full"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[95%]"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[80%]"></div>
             </div>
 
-            <div class="space-y-[16px]">
-                <div class="h-[44px] bg-[#E5E9F0] rounded-[6px] w-[70%] mt-[48px] mb-[24px]"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-full"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[90%]"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[85%]"></div>
-                <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[95%]"></div>
+            <div class="space-y-[1rem]">
+                <div class="h-[2.75rem] bg-[#E5E9F0] rounded-[0.375rem] w-[70%] mt-[3rem] mb-[1.5rem]"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-full"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[90%]"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[85%]"></div>
+                <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[95%]"></div>
             </div>
         </div>
     </div>
 
-    <div v-if="visibleList.length > 0" class="bg-[#000] text-[#fff] py-[56px] w-full">
-        <div class="max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
-            <div class="flex md:gap-[24px] gap-[12px] mb-[32px] md:mb-[64px]">
-                <p class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">{{ $t('insightId.title') }}</p>
+    <div v-if="visibleList.length > 0" class="bg-[#000] text-[#fff] py-[3.5rem] w-full">
+        <div class="max-w-site mx-auto px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]">
+            <div class="flex md:gap-[1.5rem] gap-[0.75rem] mb-[2rem] md:mb-[4rem]">
+                <p class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">{{ $t('insightId.title') }}</p>
             </div>
-            <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-y-[32px] gap-y-[12px] md:items-start">
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 md:gap-y-[2rem] gap-y-[0.75rem] md:items-start">
                 <NuxtLink v-for="item in visibleList" :key="item.id" :to="{ path: localePath(`/articles/${item.slug || item.id}`), query: { collection: $route.query.collection || 'blogs' } }"
-                    class="bg-[#000] text-[#fff] flex flex-col justify-between h-full insight-card group  rounded-[4px] md:rounded-none md:bg-transparent md:relative md:pr-[24px] md:border-[#454C5F] md:pb-[32px]">
+                    class="bg-[#000] text-[#fff] flex flex-col justify-between h-full insight-card group  rounded-[0.25rem] md:rounded-none md:bg-transparent md:relative md:pr-[1.5rem] md:border-[#454C5F] md:pb-[2rem]">
                     <InsightItem v-if="item" :item="item" :hide-mobile-image="true" :style-card-two="true" />
                 </NuxtLink>
             </div>
@@ -143,6 +143,40 @@ useSeoMeta({
   twitterDescription: () => t('seoMeta.description')
 })
 
+// 文章结构化数据
+const runtimeConfig = useRuntimeConfig()
+const siteUrl = String(runtimeConfig.public.siteUrl || 'https://adsmarch.com').replace(/\/+$/, '')
+const articleJsonLd = computed(() => {
+  const article = currentArticle.value
+  if (!article?.title) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    ...(article.shortdesc ? { description: article.shortdesc } : {}),
+    ...(article.image ? { image: [article.image] } : {}),
+    ...(article.datePublished
+      ? { datePublished: article.datePublished, dateModified: article.datePublished }
+      : {}),
+    ...(article.author ? { author: { '@type': 'Person', name: article.author } } : {}),
+    inLanguage: locale.value === 'en' ? 'en-US' : 'zh-CN',
+    mainEntityOfPage: `${siteUrl}${route.path.replace(/\/+$/, '')}`,
+    publisher: {
+      '@type': 'Organization',
+      name: '麦炽科技',
+      alternateName: 'AdsMarch',
+      url: `${siteUrl}/`,
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.svg` }
+    }
+  }
+})
+
+useHead(() => ({
+  script: articleJsonLd.value
+    ? [{ type: 'application/ld+json', innerHTML: JSON.stringify(articleJsonLd.value) }]
+    : []
+}))
+
 const sanitizeRichContent = (html = '') => {
   if (!html) return ''
 
@@ -173,15 +207,15 @@ const initRichTextAccordions = async () => {
             heading.classList.add('is-collapsed')
         }
 
-        heading.className = `flex items-center justify-between cursor-pointer pt-[32px] mt-[48px] mb-[24px] font-semibold text-[32px] sm:text-[38px] md:text-[48px] xl:text-[56px] leading-[1.2] ${!isFirst ? 'is-collapsed' : ''}`
+        heading.className = `flex items-center justify-between cursor-pointer pt-[2rem] mt-[3rem] mb-[1.5rem] font-semibold text-[2rem] sm:text-[2.375rem] md:text-[3rem] xl:text-[3.5rem] leading-[1.2] ${!isFirst ? 'is-collapsed' : ''}`
 
         const iconWrapper = document.createElement('div')
-        iconWrapper.className = "flex items-center justify-center shrink-0 ml-[16px]"
+        iconWrapper.className = "flex items-center justify-center shrink-0 ml-[1rem]"
         iconWrapper.innerHTML = `
-            <svg class="icon-minus w-[24px] h-[24px] md:w-[32px] md:h-[32px] ${!isFirst ? 'hidden' : ''}" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="icon-minus w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] ${!isFirst ? 'hidden' : ''}" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M49 26.25V29.75H7V26.25H49Z" fill="currentColor"/>
             </svg>
-            <svg class="icon-plus w-[24px] h-[24px] md:w-[32px] md:h-[32px] ${isFirst ? 'hidden' : ''}" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="icon-plus w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] ${isFirst ? 'hidden' : ''}" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M29.75 7V26.696H49V30.196H29.75V49H26.25V30.196H7V26.696H26.25V7H29.75Z" fill="currentColor"/>
             </svg>
         `
@@ -215,7 +249,10 @@ watch([currentArticle, locale], async () => {
     await initRichTextAccordions()
 })
 
-onMounted(async () => {
+// 服务端渲染时带出文章正文与结构化数据，保证爬虫与 AI 引擎能读到内容
+const { data: articlePayload } = await useAsyncData(
+    () => `article-${route.params.id}`,
+    async () => {
     try {
         const targetIdOrSlug = route.params.id
         const collectionName = route.query.collection || 'blogs'
@@ -226,50 +263,10 @@ onMounted(async () => {
             requestKey: null
         })
 
-        allRecords.value = records.items
-
         const rawCurrent = records.items.find(r => r.id === targetIdOrSlug || r.slug === targetIdOrSlug)
-        if (rawCurrent) {
-            const isEn = locale.value === 'en'
-            const rawDate = rawCurrent.publish_date || rawCurrent.created
-            const d = rawDate ? new Date(rawDate) : null
-            const formattedDate = (d && !isNaN(d.getTime())) 
-                ? `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}` 
-                : ''
 
-            currentArticle.value = {
-                id: rawCurrent.id,
-                slug: rawCurrent.slug || '',
-                date: formattedDate,
-                category: rawCurrent.category || '',
-                title: isEn && rawCurrent.title_en ? rawCurrent.title_en : (rawCurrent.title || ''),
-                shortdesc: rawCurrent.shortdesc || '',
-                shortdesc_en: rawCurrent.shortdesc_en || '',
-                author: rawCurrent.author || '',
-                author_en: rawCurrent.author_en || '',
-                sections_zh: sanitizeRichContent(rawCurrent.sections_zh || ''),
-                sections_en: sanitizeRichContent(rawCurrent.sections_en || ''),
-                reportFileUrl: rawCurrent.report_file
-                    ? `https://admins.adsmarch.cn/api/files/${rawCurrent.collectionId || collectionName}/${rawCurrent.id}/${rawCurrent.report_file}`
-                    : ''
-                }
-
-            if (typeof window !== 'undefined') {
-                const isEn = locale.value === 'en'
-                const dynamicTitle = isEn 
-                ? (currentArticle.value.title_en || currentArticle.value.title) 
-                : currentArticle.value.title
-
-                if (dynamicTitle) {
-                    document.title = `${dynamicTitle} | ${t('seoMeta.title')}`
-                }
-                
-                let metaDesc = document.querySelector('meta[name="description"]')
-                if (metaDesc) {
-                    metaDesc.setAttribute('content', t('seoMeta.description'))
-                }
-            }
-
+        // 浏览量只在浏览器端累加，避免服务端渲染重复计数
+        if (import.meta.client && rawCurrent) {
             try {
                 await $pb.collection(collectionName).update(rawCurrent.id, {
                     "views+": 1
@@ -277,10 +274,56 @@ onMounted(async () => {
             } catch (err) {
             }
         }
+
+        return { items: records.items, collectionName }
     } catch (e) {
         console.error('获取文章详情失败:', e)
+        return null
     }
-})
+    },
+    { watch: [() => route.params.id] }
+)
+
+// payload 映射成当前文章：SSR 与首屏水合一致，切换语言时重新映射
+watch([articlePayload, locale], () => {
+    const payload = articlePayload.value
+    if (!payload) return
+
+    allRecords.value = payload.items
+
+    const targetIdOrSlug = route.params.id
+    const rawCurrent = payload.items.find(r => r.id === targetIdOrSlug || r.slug === targetIdOrSlug)
+    if (!rawCurrent) return
+
+    const isEn = locale.value === 'en'
+    const rawDate = rawCurrent.publish_date || rawCurrent.created
+    const d = rawDate ? new Date(rawDate) : null
+    const formattedDate = (d && !isNaN(d.getTime()))
+        ? `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`
+        : ''
+
+    currentArticle.value = {
+        id: rawCurrent.id,
+        slug: rawCurrent.slug || '',
+        date: formattedDate,
+        category: rawCurrent.category || '',
+        title: isEn && rawCurrent.title_en ? rawCurrent.title_en : (rawCurrent.title || ''),
+        shortdesc: rawCurrent.shortdesc || '',
+        shortdesc_en: rawCurrent.shortdesc_en || '',
+        author: rawCurrent.author || '',
+        author_en: rawCurrent.author_en || '',
+        sections_zh: sanitizeRichContent(rawCurrent.sections_zh || ''),
+        sections_en: sanitizeRichContent(rawCurrent.sections_en || ''),
+        // 结构化数据用字段
+        datePublished: (d && !isNaN(d.getTime())) ? d.toISOString() : '',
+        image: rawCurrent.cover_image
+            ? `https://admins.adsmarch.cn/api/files/${rawCurrent.collectionId || payload.collectionName}/${rawCurrent.id}/${rawCurrent.cover_image}`
+            : '',
+        reportFileUrl: rawCurrent.report_file
+            ? `https://admins.adsmarch.cn/api/files/${rawCurrent.collectionId || payload.collectionName}/${rawCurrent.id}/${rawCurrent.report_file}`
+            : ''
+    }
+}, { immediate: true })
 
 const visibleList = computed(() => {
     if (!currentArticle.value) return []
@@ -328,10 +371,10 @@ function goBack() {
 .blog-rich-content :deep(ul) {
     list-style: none;
     padding-left: 0;
-    margin: 16px 0;
+    margin: 1rem 0;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 1.5rem;
 }
 .blog-rich-content :deep(div) {
   max-width: none !important;
@@ -341,7 +384,7 @@ function goBack() {
 .blog-overview :deep(li),
 .blog-rich-content :deep(li) {
     position: relative;
-    padding-left: 24px;
+    padding-left: 1.5rem;
 }
 
 .blog-overview :deep(li::before),
@@ -350,20 +393,20 @@ function goBack() {
     position: absolute;
     left: 0;
     top: 0.65em;
-    width: 8px;
-    height: 8px;
+    width: 0.5rem;
+    height: 0.5rem;
     background-color: #0043FF;
     border-radius: 2px;
 }
 
 .blog-rich-content :deep(p) {
-    margin-bottom: 32px;
+    margin-bottom: 2rem;
 }
 
 .blog-rich-content :deep(img) {
     width: 100%;
-    border-radius: 8px;
-    margin: 32px 0;
+    border-radius: 0.5rem;
+    margin: 2rem 0;
     border: 1px solid #D9DDE8;
 }
 </style>

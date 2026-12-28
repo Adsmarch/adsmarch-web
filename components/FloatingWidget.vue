@@ -17,11 +17,11 @@
           <path d="M20.6208 14.975V13.4742H18.7458V14.975H20.6208Z" fill="white"/>
         </svg>
 
-        <span class="text-[10px] md:text-[12px] text-center leading-tight md:mt-1">{{ $t('floatWidget.consult') }}</span>
+        <span class="text-[0.625rem] md:text-[0.75rem] text-center leading-tight md:mt-1">{{ $t('floatWidget.consult') }}</span>
       </button>
 
       <div 
-        class="absolute right-full top-0 mr-3  p-1 bg-white rounded-xl shadow-2xl transition-all duration-200 flex-shrink-0 min-w-[80px] min-h-[80px] flex items-center justify-center pointer-events-none group-hover:pointer-events-auto"
+        class="absolute right-full top-0 mr-3  p-1 bg-white rounded-xl shadow-2xl transition-all duration-200 flex-shrink-0 min-w-[5rem] min-h-[5rem] flex items-center justify-center pointer-events-none group-hover:pointer-events-auto"
         :class="[
           activeKey === 'consult' 
             ? 'opacity-100 visible pointer-events-auto' 
@@ -53,11 +53,11 @@
           <path d="M21.1104 4C24.9489 4 27.9998 7.36513 28 11.4364C27.9999 13.3803 27.0062 14.9725 25.8671 16.2871L24.8346 15.1762C25.8175 14.0244 26.5164 12.8226 26.5165 11.4364C26.5163 8.14062 24.062 5.53296 21.1104 5.53296C20.1321 5.53302 19.215 5.81692 18.4223 6.31441L17.6525 5.00419C18.6679 4.36693 19.8497 4.00006 21.1104 4Z" fill="white"/>
         </svg>
 
-        <span class="text-[10px] md:text-[12px] text-center leading-tight md:mt-1">{{ $t('floatWidget.follow') }}</span>
+        <span class="text-[0.625rem] md:text-[0.75rem] text-center leading-tight md:mt-1">{{ $t('floatWidget.follow') }}</span>
       </button>
 
       <div 
-        class="absolute right-full top-0 mr-3 p-1 bg-white rounded-xl shadow-2xl transition-all duration-200 flex-shrink-0 min-w-[80px] min-h-[80px] flex items-center justify-center pointer-events-none group-hover:pointer-events-auto"
+        class="absolute right-full top-0 mr-3 p-1 bg-white rounded-xl shadow-2xl transition-all duration-200 flex-shrink-0 min-w-[5rem] min-h-[5rem] flex items-center justify-center pointer-events-none group-hover:pointer-events-auto"
         :class="[
           activeKey === 'follow' 
             ? 'opacity-100 visible pointer-events-auto' 
@@ -81,7 +81,7 @@
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none"  class="w-6 h-6 md:w-8 xl:h-8">
           <path d="M26.5361 4V5.37832H17.4714L28 16.8197L27.494 17.9606H20.6937V27.3108L20.0231 28H11.9769L11.3063 27.3108V17.9606H4.50604L4 16.8197L14.5286 5.37832H5.46387V4H26.5361ZM5.97833 16.5823H11.9769L12.6476 17.2714V26.6217H19.3524V17.2714L20.0231 16.5823H26.0217L16 5.73875L5.97833 16.5823Z" fill="white"/>
         </svg>
-        <span class="text-[10px] md:text-[12px] text-center leading-tight md:mt-1">{{ $t('floatWidget.top') }}</span>
+        <span class="text-[0.625rem] md:text-[0.75rem] text-center leading-tight md:mt-1">{{ $t('floatWidget.top') }}</span>
       </button>
     </div>
   </div>

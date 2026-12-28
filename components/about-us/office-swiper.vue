@@ -1,19 +1,19 @@
 <template>
-  <div v-if="loopImages.length" class="w-full">
+  <div v-if="loopImages.length" class="w-full full-bleed">
     <div class="relative">
       <Swiper
         :modules="[SwiperAutoplay]"
         :slides-per-view="1.4"
         :centered-slides="true"
-        :space-between="16"
+        :space-between="$rs(16)"
         :loop="true"
         :speed="600"
         :autoplay="{ delay: 5000, disableOnInteraction: false }"
-        :breakpoints="{ 768: { slidesPerView: 2, spaceBetween: 24 } }"
+        :breakpoints="{ 768: { slidesPerView: 2, spaceBetween: $rs(24) } }"
         class="office-swiper w-full"
       >
         <SwiperSlide v-for="(img, index) in loopImages" :key="index">
-          <div class="overflow-hidden rounded-[4px] md:rounded-[8px] aspect-[3/2] bg-[#131416]">
+          <div class="overflow-hidden rounded-[0.25rem] md:rounded-[0.5rem] aspect-[3/2] bg-[#131416]">
             <img
               :src="img.large"
               :srcset="`${img.small} 400w, ${img.large} 1200w`"

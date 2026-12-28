@@ -1,34 +1,34 @@
 <template>
-    <div class="flex flex-col md:flex-row  md:gap-[80px] py-[56px] md:py-[48px] lg:py-[64px] xl:py-[80px] 2xl:py-[96px] 3xl:py-[120px]">
-        <div class="md:w-[40%] flex flex-col md:justify-between mb-[56px] md:mb-[0px]">
+    <div class="flex flex-col md:flex-row  md:gap-[5rem] py-[3.5rem] md:py-[3rem] lg:py-[4rem] xl:py-[5rem] 2xl:py-[6rem] 3xl:py-[7.5rem]">
+        <div class="md:w-[40%] flex flex-col md:justify-between mb-[3.5rem] md:mb-[0px]">
             <div 
             v-motion
             :initial="{ opacity: 0, y: 50 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
             class="opacity-0"
             >
-                <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                <h1 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2] mt-[0.5rem] md:mt-[0.75rem]">
                     {{ $t('contact.title') }}
                 </h1>
-                <p class="text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                <p class="text-[1.75rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] font-semibold leading-[1.2] mt-[0.5rem] md:mt-[0.75rem]">
                     {{ $t('contact.subtitle') }}
                 </p>
 
                 <div
-                    class="mt-[32px] md:mt-[80px] space-y-[8px] md:space-y-[12px] text-[#7D86A1] text-[18px] md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px]">
+                    class="mt-[2rem] md:mt-[5rem] space-y-[0.5rem] md:space-y-[0.75rem] text-[#7D86A1] text-[1.125rem] md:text-[0.6rem] lg:text-[0.8rem] xl:text-[1rem] 2xl:text-[1.2rem] 3xl:text-[1.5rem]">
                     <p>business@adsmarch.com</p>
                     <p>010-6295 6881</p>
                     <p>{{ $t('footer.locations') }}</p>
                 </div>
             </div>
-            <div class="z-10 mt-[32px] md:mt-[0px]">
+            <div class="z-10 mt-[2rem] md:mt-[0px]">
                 <div
                  v-motion
                 :initial="{ opacity: 0, scale: 0.8 }"
                 :enter="{ opacity: 1, scale: 1, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-                    class=" rounded-full  flex items-center justify-center relative w-[78px] h-[78px] min-[1120px]:w-[162px] min-[1120px]:h-[162px] opacity-0">
+                    class=" rounded-full  flex items-center justify-center relative w-[4.875rem] h-[4.875rem] min70:w-[10.125rem] min70:h-[10.125rem] opacity-0">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none"
-                        class="w-[32px] min-[1120px]:w-[68px]">
+                        class="w-[2rem] min70:w-[4.25rem]">
                         <path fill-rule="evenodd" clip-rule="evenodd"
                             d="M48.6947 21.78L67.504 8.27968V49.3586L59.0784 55.4455L59.0744 55.4404L59.0676 55.4455L59.0674 55.432L44.6406 37.4046L33.8718 47.8376L23.0305 37.4065L8.50313 55.4236V55.4455L8.49193 55.4374L8.48562 55.4455L0 49.3586L0.0105046 49.3431V8.27968L18.9207 21.7609L33.84 0L48.6947 21.78ZM53.4983 28.8234L59.0165 36.9141L58.9796 23.5134L53.4983 28.8234ZM8.55425 36.8812L14.0911 28.8052L8.59114 23.5134L8.55425 36.8812ZM29.5411 29.332L33.8718 32.4195L38.1775 29.3287L33.8769 23.955L29.5411 29.332Z"
                             fill="#0043FF" />
@@ -44,45 +44,45 @@
             </div>
         </div>
 
-        <div  class="md:flex-1 bg-[#131416] md:rounded-[8px] md:p-[40px] py-[24px] px-[20px]">
+        <div  class="md:flex-1 bg-[#131416] md:rounded-[0.5rem] md:p-[2.5rem] py-[1.5rem] px-[1.25rem]">
             <form @submit.prevent="onSubmit">
-                <div class="grid grid-cols-1 xl:grid-cols-2 md:gap-x-[24px] md:gap-y-[24px]">
+                <div class="grid grid-cols-1 xl:grid-cols-2 md:gap-x-[1.5rem] md:gap-y-[1.5rem]">
                     <div v-for="field in fields" :key="field.key">
-                        <label class="block text-[18px]  md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px] md:mb-[12px] mb-[8px]">
+                        <label class="block text-[1.125rem]  md:text-[0.6rem] lg:text-[0.8rem] xl:text-[1rem] 2xl:text-[1.2rem] 3xl:text-[1.5rem] md:mb-[0.75rem] mb-[0.5rem]">
                             {{ field.label }}<span v-if="field.required"> *</span>
                         </label>
                         <input v-model="form[field.key]" :type="field.type || 'text'" :placeholder="field.placeholder"
                             :required="field.required" @blur="touched[field.key] = true"
                             :class="showError(field.key) ? 'border-[#FF6B6B]' : 'border-[#2A2D33]'"
-                            class="w-full h-[44px] mb-[20px] md:mb-[0px] md:h-[48px] bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] px-[12px] text-white text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200" />
-                        <p v-if="showError(field.key)" class="text-[14px] text-[#FF6B6B] mt-[12px] mb-[20px] md:mb-[0px]">
+                            class="w-full h-[2.75rem] mb-[1.25rem] md:mb-[0px] md:h-[3rem] bg-[#131416] md:bg-[#1A1B1E] border rounded-[0.25rem] px-[0.75rem] text-white text-[1rem] md:text-[0.5rem] lg:text-[0.6669rem] xl:text-[0.8313rem] 2xl:text-[1rem] 3xl:text-[1.25rem] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200" />
+                        <p v-if="showError(field.key)" class="text-[0.875rem] text-[#FF6B6B] mt-[0.75rem] mb-[1.25rem] md:mb-[0px]">
                             {{ errors[field.key] }}
                         </p>
                     </div>
                 </div>
 
-                <p class="text-[18px]  md:text-[9.6px] lg:text-[12.8px] xl:text-[16px] 2xl:text-[19.2px] 3xl:text-[24px]  md:mb-[12px] mb-[8px] mt-[24px]">{{ $t('contact.businessTitle') }}</p>
-                <div class="flex md:flex-row flex-col flex-wrap md:gap-[12px] gap-[8px] md:gap-y-[12px] md:gap-x-[24px]">
+                <p class="text-[1.125rem]  md:text-[0.6rem] lg:text-[0.8rem] xl:text-[1rem] 2xl:text-[1.2rem] 3xl:text-[1.5rem]  md:mb-[0.75rem] mb-[0.5rem] mt-[1.5rem]">{{ $t('contact.businessTitle') }}</p>
+                <div class="flex md:flex-row flex-col flex-wrap md:gap-[0.75rem] gap-[0.5rem] md:gap-y-[0.75rem] md:gap-x-[1.5rem]">
                     <label v-for="area in businessAreas" :key="area.id"
-                        class="flex items-center gap-[8px] cursor-pointer select-none">
+                        class="flex items-center gap-[0.5rem] cursor-pointer select-none">
                         <input type="checkbox" :value="area.id" v-model="form.areas"
-                            class="area-checkbox w-[16px] h-[16px] md:w-[20px] md:h-[20px] shrink-0" />
-                        <span class="text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px]"
+                            class="area-checkbox w-[1rem] h-[1rem] md:w-[1.25rem] md:h-[1.25rem] shrink-0" />
+                        <span class="text-[1rem] md:text-[0.5rem] lg:text-[0.6669rem] xl:text-[0.8313rem] 2xl:text-[1rem] 3xl:text-[1.25rem]"
                             :class="form.areas.includes(area.id) ? 'text-white' : 'text-[#454C5F]'">
                             {{ $t(`contact.businessAreas.${area.id}`) }}
                         </span>
                     </label>
                 </div>
 
-                <p class="text-[18px] md:text-[24px] mt-[28px] md:mt-[24px] mb-[20px]">{{ $t('contact.consultTitle') }} <span>*</span></p>
+                <p class="text-[1.125rem] md:text-[1.5rem] mt-[1.75rem] md:mt-[1.5rem] mb-[1.25rem]">{{ $t('contact.consultTitle') }} <span>*</span></p>
                 <textarea v-model="form.message" required rows="4" :placeholder="$t('contact.messagePlaceholder')"
                     @blur="touched.message = true"
                     :class="showError('message') ? 'border-[#FF6B6B]' : 'border-[#2A2D33]'"
-                    class="w-full bg-[#131416] md:bg-[#1A1B1E] border rounded-[4px] p-[12px] text-white text-[16px] md:text-[8px] lg:text-[10.67px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200 resize-y"></textarea>
-                <p v-if="showError('message')" class="text-[14px] text-[#FF6B6B] mt-[4px]">{{ errors.message }}</p>
+                    class="w-full bg-[#131416] md:bg-[#1A1B1E] border rounded-[0.25rem] p-[0.75rem] text-white text-[1rem] md:text-[0.5rem] lg:text-[0.6669rem] xl:text-[0.8313rem] 2xl:text-[1rem] 3xl:text-[1.25rem] placeholder-[#454C5F] focus:border-[#0043FF] outline-none transition-colors duration-200 resize-y"></textarea>
+                <p v-if="showError('message')" class="text-[0.875rem] text-[#FF6B6B] mt-[0.25rem]">{{ errors.message }}</p>
 
                 <button type="submit" :disabled="!isFormValid || submitting"
-                    class="w-full md:w-[175px] h-[48px] mt-[28px] md:mt-[20px] bg-[#0043FF] text-white text-[14px] font-[600] rounded-[4px] hover:bg-[#103C93] active:scale-[0.98] transition duration-200 disabled:cursor-not-allowed">
+                    class="w-full md:w-[10.9375rem] h-[3rem] mt-[1.75rem] md:mt-[1.25rem] bg-[#0043FF] text-white text-[0.875rem] font-[600] rounded-[0.25rem] hover:bg-[#103C93] active:scale-[0.98] transition duration-200 disabled:cursor-not-allowed">
                     {{ $t('contact.submit') }}
                 </button>
             </form>
@@ -245,10 +245,10 @@ async function onSubmit() {
 .area-checkbox:checked::after {
     content: '';
     position: absolute;
-    left: 4.5px;
+    left: 0.2813rem;
     top: 1.5px;
-    width: 4px;
-    height: 8px;
+    width: 0.25rem;
+    height: 0.5rem;
     border: solid #fff;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
@@ -257,10 +257,10 @@ async function onSubmit() {
     .area-checkbox:checked::after {
         content: '';
         position: absolute;
-        left: 7.5px;
+        left: 0.4688rem;
         top: 0.5px;
-        width: 6px;
-        height: 15px;
+        width: 0.375rem;
+        height: 0.9375rem;
         border: solid #fff;
         border-width: 0 2px 2px 0;
         transform: rotate(45deg);

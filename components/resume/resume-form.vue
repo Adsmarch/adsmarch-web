@@ -1,23 +1,23 @@
 <template>
-    <div class="py-[56px] md:py-[120px]">
-        <div class="flex flex-col md:flex-row md:gap-[80px]">
-            <div class="md:w-[40%] flex flex-col md:justify-between mb-[56px] md:mb-[0px]">
+    <div class="py-[3.5rem] md:py-[7.5rem]">
+        <div class="flex flex-col md:flex-row md:gap-[5rem]">
+            <div class="md:w-[40%] flex flex-col md:justify-between mb-[3.5rem] md:mb-[0px]">
                 <div 
                     v-motion
                     :initial="{ opacity: 0, y: 50 }"
                     :visible-once="{ opacity: 1, y: 0, transition: { duration: 200, ease: 'easeOut' } }" 
                     class="opacity-0"
                 >
-                    <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] mt-[8px] md:mt-[12px]">
+                    <h1 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2] mt-[0.5rem] md:mt-[0.75rem]">
                         {{ $t('resume.title') }}
                     </h1>
                 </div>
-                <div class="z-10 mt-[32px] md:mt-[0px]">
+                <div class="z-10 mt-[2rem] md:mt-[0px]">
                     <div
                         v-motion
                         :initial="{ opacity: 0, scale: 0.8 }"
                         :enter="{ opacity: 1, scale: 1, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-                        class="rounded-full flex items-center justify-center relative w-[80px] h-[80px] lg:w-[106px] lg:h-[106px] xl:w-[133px] xl:h-[133px] 2xl:w-[160px] 2xl:h-[160px] 3xl:w-[200px] 3xl:h-[200px] opacity-0"
+                        class="rounded-full flex items-center justify-center relative w-[5rem] h-[5rem] lg:w-[6.625rem] lg:h-[6.625rem] xl:w-[8.3125rem] xl:h-[8.3125rem] 2xl:w-[10rem] 2xl:h-[10rem] 3xl:w-[12.5rem] 3xl:h-[12.5rem] opacity-0"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none" class="w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 3xl:w-16 3xl:h-16">
                             <path fill-rule="evenodd" clip-rule="evenodd"
@@ -35,17 +35,17 @@
                 </div>
             </div>
 
-            <div class="md:flex-1 bg-[#F2F4F7] rounded-[4px] md:rounded-[8px] md:p-[40px] py-[24px] px-[20px]">
+            <div class="md:flex-1 bg-[#F2F4F7] rounded-[0.25rem] md:rounded-[0.5rem] md:p-[2.5rem] py-[1.5rem] px-[1.25rem]">
                 <form @submit.prevent="onSubmit">
-                    <div class="grid grid-cols-1 xl:grid-cols-2 md:gap-x-[24px] md:gap-y-[24px]">
-                        <div class="mb-[20px] md:mb-[0]">
-                            <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                    <div class="grid grid-cols-1 xl:grid-cols-2 md:gap-x-[1.5rem] md:gap-y-[1.5rem]">
+                        <div class="mb-[1.25rem] md:mb-[0]">
+                            <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                                 {{ $t('resume.position', '应聘岗位') }} *
                             </label>
                             <div class="relative custom-select-container">
                                 <div 
                                     @click.stop="togglePosition"
-                                    class="w-full h-[40px] md:h-[64px] border rounded-[4px] px-[12px] text-[#131416] bg-[#F2F4F7] text-[16px] md:text-[20px] flex items-center justify-between cursor-pointer transition-colors"
+                                    class="w-full h-[2.5rem] md:h-[4rem] border rounded-[0.25rem] px-[0.75rem] text-[#131416] bg-[#F2F4F7] text-[1rem] md:text-[1.25rem] flex items-center justify-between cursor-pointer transition-colors"
                                     :class="showError('position') ? 'border-[#FF6B6B]' : (isPositionOpen ? 'border-[#0043FF] bg-white' : 'border-[#D9DDE8]')"
                                 >
                                     <span :class="!form.position ? 'text-[#B0B7C3]' : 'text-[#131416]'">
@@ -60,24 +60,24 @@
 
                                 <div 
                                     v-if="isPositionOpen" 
-                                    class="custom-select-menu absolute top-[100%] left-0 w-full mt-[4px] bg-white z-50 max-h-[260px] overflow-y-auto py-[4px]"
+                                    class="custom-select-menu absolute top-[100%] left-0 w-full mt-[0.25rem] bg-white z-50 max-h-[16.25rem] overflow-y-auto py-[0.25rem]"
                                 >
                                     <div 
                                         v-for="job in jobList" 
                                         :key="job.id"
                                         @click.stop="selectPosition(getJobTitle(job))"
-                                        class="px-[16px] py-[12px] text-[16px] md:text-[20px] text-[#131416] hover:bg-[#0043FF] hover:text-white cursor-pointer transition-colors"
+                                        class="px-[1rem] py-[0.75rem] text-[1rem] md:text-[1.25rem] text-[#131416] hover:bg-[#0043FF] hover:text-white cursor-pointer transition-colors"
                                         :class="{ 'bg-[#0043FF] text-white': form.position === getJobTitle(job) }"
                                     >
                                         {{ getJobTitle(job) }}
                                     </div>
                                 </div>
                             </div>
-                            <p v-if="showError('position')" class="text-[12px] text-[#FF6B6B] mt-[8px]">{{ errors.position }}</p>
+                            <p v-if="showError('position')" class="text-[0.75rem] text-[#FF6B6B] mt-[0.5rem]">{{ errors.position }}</p>
                         </div>
 
-                        <div class="mb-[20px] md:mb-[0]">
-                            <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                        <div class="mb-[1.25rem] md:mb-[0]">
+                            <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                                 {{ $t('resume.name', '姓名') }} *
                             </label>
                             <input 
@@ -87,13 +87,13 @@
                                 required 
                                 @blur="touched.name = true"
                                 :class="showError('name') ? 'border-[#FF6B6B]' : 'border-[#D9DDE8]'"
-                                class="w-full h-[40px] md:h-[64px] border rounded-[4px] px-[12px] text-[#131416] bg-[#F2F4F7] text-[16px] md:text-[20px] placeholder-[#D9DDE8]  md:placeholder:text-[20px] focus:border-[#0043FF] outline-none transition-colors" 
+                                class="w-full h-[2.5rem] md:h-[4rem] border rounded-[0.25rem] px-[0.75rem] text-[#131416] bg-[#F2F4F7] text-[1rem] md:text-[1.25rem] placeholder-[#D9DDE8]  md:placeholder:text-[1.25rem] focus:border-[#0043FF] outline-none transition-colors" 
                             />
-                            <p v-if="showError('name')" class="text-[12px] text-[#FF6B6B] mt-[8px]">{{ errors.name }}</p>
+                            <p v-if="showError('name')" class="text-[0.75rem] text-[#FF6B6B] mt-[0.5rem]">{{ errors.name }}</p>
                         </div>
 
-                        <div class="mb-[20px] md:mb-[0]">
-                            <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                        <div class="mb-[1.25rem] md:mb-[0]">
+                            <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                                 {{ $t('resume.phone', '手机号码') }} *
                             </label>
                             <input 
@@ -103,13 +103,13 @@
                                 required 
                                 @blur="touched.phone = true"
                                 :class="showError('phone') ? 'border-[#FF6B6B]' : 'border-[#D9DDE8]'"
-                                class="w-full h-[40px] md:h-[64px] border rounded-[4px] px-[12px] text-[#131416] bg-[#F2F4F7] text-[16px] md:text-[20px] placeholder-[#D9DDE8] md:placeholder:text-[20px] focus:border-[#0043FF] outline-none transition-colors" 
+                                class="w-full h-[2.5rem] md:h-[4rem] border rounded-[0.25rem] px-[0.75rem] text-[#131416] bg-[#F2F4F7] text-[1rem] md:text-[1.25rem] placeholder-[#D9DDE8] md:placeholder:text-[1.25rem] focus:border-[#0043FF] outline-none transition-colors" 
                             />
-                            <p v-if="showError('phone')" class="text-[12px] text-[#FF6B6B] mt-[8px]">{{ errors.phone }}</p>
+                            <p v-if="showError('phone')" class="text-[0.75rem] text-[#FF6B6B] mt-[0.5rem]">{{ errors.phone }}</p>
                         </div>
 
-                        <div class="mb-[20px] md:mb-[0]">
-                            <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                        <div class="mb-[1.25rem] md:mb-[0]">
+                            <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                                 {{ $t('resume.email', '邮箱') }} *
                             </label>
                             <input 
@@ -119,31 +119,31 @@
                                 required 
                                 @blur="touched.email = true"
                                 :class="showError('email') ? 'border-[#FF6B6B]' : 'border-[#D9DDE8]'"
-                                class="w-full h-[40px] md:h-[64px] border rounded-[4px] px-[12px] text-[#131416] bg-[#F2F4F7] text-[16px] md:text-[20px] placeholder-[#D9DDE8] md:placeholder:text-[20px] focus:border-[#0043FF] outline-none transition-colors" 
+                                class="w-full h-[2.5rem] md:h-[4rem] border rounded-[0.25rem] px-[0.75rem] text-[#131416] bg-[#F2F4F7] text-[1rem] md:text-[1.25rem] placeholder-[#D9DDE8] md:placeholder:text-[1.25rem] focus:border-[#0043FF] outline-none transition-colors" 
                             />
-                            <p v-if="showError('email')" class="text-[12px] text-[#FF6B6B] mt-[8px]">{{ errors.email }}</p>
+                            <p v-if="showError('email')" class="text-[0.75rem] text-[#FF6B6B] mt-[0.5rem]">{{ errors.email }}</p>
                         </div>
 
-                        <div class="mb-[20px] md:mb-[0]">
-                            <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                        <div class="mb-[1.25rem] md:mb-[0]">
+                            <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                                 {{ $t('resume.wechat', '微信ID（选填）') }}
                             </label>
                             <input 
                                 v-model="form.wechat" 
                                 type="text" 
                                 :placeholder="$t('resume.operate')" 
-                                class="w-full h-[40px] md:h-[64px] border rounded-[4px] px-[12px] text-[#131416] bg-[#F2F4F7] text-[16px] md:text-[20px] placeholder-[#D9DDE8] md:placeholder:text-[20px] focus:border-[#0043FF] outline-none transition-colors" 
+                                class="w-full h-[2.5rem] md:h-[4rem] border rounded-[0.25rem] px-[0.75rem] text-[#131416] bg-[#F2F4F7] text-[1rem] md:text-[1.25rem] placeholder-[#D9DDE8] md:placeholder:text-[1.25rem] focus:border-[#0043FF] outline-none transition-colors" 
                             />
                         </div>
 
-                        <div class="mb-[20px] md:mb-[0]">
-                            <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                        <div class="mb-[1.25rem] md:mb-[0]">
+                            <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                                 {{ $t('resume.city', '意向城市') }} *
                             </label>
                             <div class="relative custom-select-container">
                                 <div 
                                     @click.stop="toggleCity"
-                                    class="w-full h-[40px] md:h-[64px] border rounded-[4px] px-[12px] text-[#131416] bg-[#F2F4F7] text-[16px] md:text-[20px] flex items-center justify-between cursor-pointer transition-colors"
+                                    class="w-full h-[2.5rem] md:h-[4rem] border rounded-[0.25rem] px-[0.75rem] text-[#131416] bg-[#F2F4F7] text-[1rem] md:text-[1.25rem] flex items-center justify-between cursor-pointer transition-colors"
                                     :class="showError('city') ? 'border-[#FF6B6B]' : (isCityOpen ? 'border-[#0043FF] bg-white' : 'border-[#D9DDE8]')"
                                 >
                                     <span :class="!form.city ? 'text-[#B0B7C3]' : 'text-[#131416]'">
@@ -158,34 +158,34 @@
 
                                 <div 
                                     v-if="isCityOpen" 
-                                    class="custom-select-menu absolute top-[100%] left-0 w-full mt-[4px] bg-white z-50 max-h-[260px] overflow-y-auto py-[4px]"
+                                    class="custom-select-menu absolute top-[100%] left-0 w-full mt-[0.25rem] bg-white z-50 max-h-[16.25rem] overflow-y-auto py-[0.25rem]"
                                 >
                                     <div 
                                         v-for="c in availableCities" 
                                         :key="c"
                                         @click.stop="selectCity(c)"
-                                        class="px-[16px] py-[12px] text-[16px] md:text-[20px] text-[#131416] hover:bg-[#0043FF] hover:text-white cursor-pointer transition-colors"
+                                        class="px-[1rem] py-[0.75rem] text-[1rem] md:text-[1.25rem] text-[#131416] hover:bg-[#0043FF] hover:text-white cursor-pointer transition-colors"
                                         :class="{ 'bg-[#0043FF] text-white': form.city === c }"
                                     >
                                         {{ c }}
                                     </div>
                                 </div>
                             </div>
-                            <p v-if="showError('city')" class="text-[12px] text-[#FF6B6B] mt-[8px]">{{ errors.city }}</p>
+                            <p v-if="showError('city')" class="text-[0.75rem] text-[#FF6B6B] mt-[0.5rem]">{{ errors.city }}</p>
                         </div>
 
                     </div>
 
-                    <div class="md:mt-[24px] mt-[0]  mb-[20px] md:mb-[0]">
-                        <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                    <div class="md:mt-[1.5rem] mt-[0]  mb-[1.25rem] md:mb-[0]">
+                        <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                             {{ $t('resume.resumePortfolio', '请上传您的个人简历/作品集 *') }}
-                            <span class="text-[#0043FF] text-[12px] block md:inline-block ml-[4px]">( {{ $t('resume.TipsMaxUpload') }} )</span>
+                            <span class="text-[#0043FF] text-[0.75rem] block md:inline-block ml-[0.25rem]">( {{ $t('resume.TipsMaxUpload') }} )</span>
                         </label>
                         
                         <div 
                             @dragover.prevent 
                             @drop.prevent="handleFileDrop"
-                            class="border border-[#D9DDE8] rounded-[4px] py-[16px] px-[12px] bg-[#F2F4F7] relative flex flex-col"
+                            class="border border-[#D9DDE8] rounded-[0.25rem] py-[1rem] px-[0.75rem] bg-[#F2F4F7] relative flex flex-col"
                         >
                             <input 
                                 type="file" 
@@ -197,26 +197,26 @@
                                 class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20 disabled:cursor-not-allowed" 
                             />
 
-                            <div class="w-full border border-dashed border-[#D9DDE8] rounded-[4px] bg-[#F2F4F7] min-h-[90px] flex items-center justify-center p-[10px] mb-[12px] relative focus:border-[#0043FF]">
-                                <div v-if="form.files.length === 0" class="text-[#D9DDE8] text-[16px] pointer-events-none text-center">
+                            <div class="w-full border border-dashed border-[#D9DDE8] rounded-[0.25rem] bg-[#F2F4F7] min-h-[5.625rem] flex items-center justify-center p-[0.625rem] mb-[0.75rem] relative focus:border-[#0043FF]">
+                                <div v-if="form.files.length === 0" class="text-[#D9DDE8] text-[1rem] pointer-events-none text-center">
                                     {{ $t('resume.dragOrPasteTips', '粘贴或拖拽此处上传') }}
                                 </div>
 
-                                <div v-else class="flex flex-wrap gap-[16px] justify-center z-30">
+                                <div v-else class="flex flex-wrap gap-[1rem] justify-center z-30">
                                     <div 
                                         v-for="(file, index) in form.files" 
                                         :key="index"
-                                        class="relative w-[120px] h-[90px] border border-dashed border-[#D9DDE8] rounded-[4px] bg-[#F2F4F7] flex flex-col items-center justify-center p-[8px] shadow-sm"
+                                        class="relative w-[7.5rem] h-[5.625rem] border border-dashed border-[#D9DDE8] rounded-[0.25rem] bg-[#F2F4F7] flex flex-col items-center justify-center p-[0.5rem] shadow-sm"
                                     >
                                         <button 
                                             type="button" 
                                             @click.stop="removeFile(index)" 
-                                            class="absolute top-[4px] right-[6px] text-[#A0A7B5] hover:text-[#FF3B30] text-[14px] leading-none z-40"
+                                            class="absolute top-[0.25rem] right-[0.375rem] text-[#A0A7B5] hover:text-[#FF3B30] text-[0.875rem] leading-none z-40"
                                         >
                                             ✕
                                         </button>
 
-                                        <div class="mb-[4px]">
+                                        <div class="mb-[0.25rem]">
                                             <svg v-if="getFileExtension(file.name) === 'PDF'" width="28" height="32" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M20 0H4C1.79 0 0 1.79 0 4V32C0 34.21 1.79 36 4 36H28C30.21 36 32 34.21 32 32V12L20 0Z" fill="#E02E2E"/>
                                                 <path d="M20 0V12H32L20 0Z" fill="#B01C1C"/>
@@ -229,40 +229,40 @@
                                             </svg>
                                         </div>
 
-                                        <p class="text-[11px] text-[#454C5F] truncate w-full text-center px-[2px]" :title="file.name">
+                                        <p class="text-[0.6875rem] text-[#454C5F] truncate w-full text-center px-[2px]" :title="file.name">
                                             {{ file.name }}
                                         </p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-center gap-[6px] text-[#131416] md:text-[#454C5F] text-[14px] md:text-[16px] font-medium pointer-events-none py-[3]">
-                                <svg viewBox="0 0 20 20" fill="none" class="w-[14px] h-[14px] md:w-[20px] md:h-[24px]">
+                            <div class="flex items-center justify-center gap-[0.375rem] text-[#131416] md:text-[#454C5F] text-[0.875rem] md:text-[1rem] font-medium pointer-events-none py-[3]">
+                                <svg viewBox="0 0 20 20" fill="none" class="w-[0.875rem] h-[0.875rem] md:w-[1.25rem] md:h-[1.5rem]">
                                     <path d="M10.625 2.5V9.5343H17.5V10.7843H10.625V17.5H9.375V10.7843H2.5V9.5343H9.375V2.5H10.625Z" fill="#454C5F"/>
                                 </svg>
                                 <span>{{ form.files.length >= 3 ? $t('resume.MaxUploadCountError', '最多只能上传3个文件') : $t('resume.addLocalFile', '添加本地文件') }}</span>
                             </div>
                         </div>
                         
-                        <p v-if="showError('files')" class="text-[12px] text-[#FF6B6B] mt-[8px]">{{ errors.files }}</p>
+                        <p v-if="showError('files')" class="text-[0.75rem] text-[#FF6B6B] mt-[0.5rem]">{{ errors.files }}</p>
                     </div>
 
-                    <div class="md:mt-[24px] mt-[0] mb-[20px] md:mb-[0]">
-                        <label class="block text-[18px] md:text-[24px] mb-[8px] text-[#131416]">
+                    <div class="md:mt-[1.5rem] mt-[0] mb-[1.25rem] md:mb-[0]">
+                        <label class="block text-[1.125rem] md:text-[1.5rem] mb-[0.5rem] text-[#131416]">
                             {{ $t('resume.otherInfo', '其他补充说明') }}
                         </label>
                         <textarea 
                             v-model="form.message" 
                             rows="4" 
                             :placeholder="$t('resume.otherInfoPlaceholder', '请输入其他补充说明')"
-                            class="w-full md:h-[128px] border rounded-[4px] p-[16px] text-[#131416] text-[16px] md:text-[20px] placeholder-[#D9DDE8] md:placeholder:text-[20px] outline-none resize-none bg-[#F2F4F7] focus:border-[#0043FF]"
+                            class="w-full md:h-[8rem] border rounded-[0.25rem] p-[1rem] text-[#131416] text-[1rem] md:text-[1.25rem] placeholder-[#D9DDE8] md:placeholder:text-[1.25rem] outline-none resize-none bg-[#F2F4F7] focus:border-[#0043FF]"
                         ></textarea>
                     </div>
 
                     <button 
                         type="submit" 
                         :disabled="submitting"
-                        class="w-full h-[40px] md:w-[280px] md:h-[64px] md:mt-[24px] mt-[20px] bg-[#0043FF] text-white text-[16px] md:text-[20px] font-semibold rounded-[4px] hover:bg-[#103C93] flex items-center justify-center gap-[8px]"
+                        class="w-full h-[2.5rem] md:w-[17.5rem] md:h-[4rem] md:mt-[1.5rem] mt-[1.25rem] bg-[#0043FF] text-white text-[1rem] md:text-[1.25rem] font-semibold rounded-[0.25rem] hover:bg-[#103C93] flex items-center justify-center gap-[0.5rem]"
                     >
                         <span v-if="submitting">{{ $t('resume.submitting') }}</span>
                         <span v-else>{{ $t('resume.confirm') }}</span>
@@ -271,25 +271,25 @@
             </div>
 
             <Transition name="fade">
-                <div v-if="isSuccessModalOpen" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-[20px]">
-                    <div class="bg-white rounded-[8px] p-[32px] md:p-[40px] max-w-[420px] w-full text-center shadow-xl transform transition-all">
-                        <div class="w-[56px] h-[56px] bg-[#EEF2FF] rounded-full flex items-center justify-center mx-auto mb-[20px]">
-                            <svg class="w-[28px] h-[28px] text-[#0043FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div v-if="isSuccessModalOpen" class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-[1.25rem]">
+                    <div class="bg-white rounded-[0.5rem] p-[2rem] md:p-[2.5rem] max-w-[26.25rem] w-full text-center shadow-xl transform transition-all">
+                        <div class="w-[3.5rem] h-[3.5rem] bg-[#EEF2FF] rounded-full flex items-center justify-center mx-auto mb-[1.25rem]">
+                            <svg class="w-[1.75rem] h-[1.75rem] text-[#0043FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                             </svg>
                         </div>
 
-                        <h3 class="text-[20px] md:text-[22px] font-bold text-[#131416] mb-[12px]">
+                        <h3 class="text-[1.25rem] md:text-[1.375rem] font-bold text-[#131416] mb-[0.75rem]">
                             {{ t('resume.success') }}
                         </h3>
                         
-                        <p class="text-[14px] md:text-[15px] text-[#6B7280] leading-[1.6] mb-[28px]">
+                        <p class="text-[0.875rem] md:text-[0.9375rem] text-[#6B7280] leading-[1.6] mb-[1.75rem]">
                             {{ t('resume.contactUs') }}
                         </p>
 
                         <button 
                             @click="closeSuccessModal" 
-                            class="w-full h-[46px] bg-[#0043FF] hover:bg-[#103C93] text-white rounded-[4px] font-semibold text-[15px] transition-colors"
+                            class="w-full h-[2.875rem] bg-[#0043FF] hover:bg-[#103C93] text-white rounded-[0.25rem] font-semibold text-[0.9375rem] transition-colors"
                         >
                             {{ t('resume.confirm2') }}
                         </button>

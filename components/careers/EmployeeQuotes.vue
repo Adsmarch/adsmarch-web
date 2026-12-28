@@ -1,14 +1,14 @@
 <template>
-    <div class="pt-[56px] md:pt-[0] pb-[0px] text-[#131416]">
-        <div v-if="loading" class="pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-8 animate-pulse">
+    <div class="pt-[3.5rem] md:pt-[0] pb-[0px] text-[#131416]">
+        <div v-if="loading" class="pt-[3.5rem] md:pt-[3rem] lg:pt-[4rem] xl:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem] pb-8 animate-pulse">
             <div class="flex flex-col items-center justify-center mb-12">
                 <div class="h-16 bg-[#D9DDE8] rounded w-1/3"></div>
             </div>
             <div class="hidden md:flex justify-center">
-                <div class="w-[780px] xl:w-[1140px] h-[360px] bg-[#D9DDE8] rounded-[12px] mx-auto"></div>
+                <div class="w-[48.75rem] xl:w-[71.25rem] h-[22.5rem] bg-[#D9DDE8] rounded-[0.75rem] mx-auto"></div>
             </div>
             <div class="md:hidden w-full px-4">
-                <div class="w-full h-[300px] bg-[#D9DDE8] rounded-[4px]"></div>
+                <div class="w-full h-[18.75rem] bg-[#D9DDE8] rounded-[0.25rem]"></div>
             </div>
         </div>
 
@@ -17,10 +17,10 @@
                 v-motion
                 :initial="{ opacity: 0, y: 30 }"
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-                class="flex flex-col items-center text-center pt-[0] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px]"
+                class="flex flex-col items-center text-center pt-[0] md:pt-[3rem] lg:pt-[4rem] xl:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem]"
             >
                 <div class="flex items-start justify-center gap-3 mb-8 md:mb-0">
-                    <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+                    <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
                         {{ $t('careers.employeeQuotes.title') }}
                     </h2>
                 </div>
@@ -30,13 +30,13 @@
                 v-motion
                 :initial="{ opacity: 0, y: 40 }"
                 :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, delay: 200, ease: 'easeOut' } }"
-                class="hidden md:block relative pt-[32px] md:pt-[38px] lg:pt-[42px] xl:pt-[48px] 2xl:pt-[52px] 3xl:pt-[64px]"
+                class="hidden md:block relative pt-[2rem] md:pt-[2.375rem] lg:pt-[2.625rem] xl:pt-[3rem] 2xl:pt-[3.25rem] 3xl:pt-[4rem]"
             >
                 <Swiper
                     :modules="[SwiperNavigation, SwiperPagination, SwiperAutoplay]"
                     :slides-per-view="'auto'"
                     :centered-slides="true"
-                    :space-between="32"
+                    :space-between="$rs(32)"
                     :loop="true"
                     :speed="600"
                     :autoplay="{
@@ -47,23 +47,23 @@
                     :observe-parents="true"
                     :watch-slides-progress="true"
                     :pagination="{ clickable: true }"
-                    class="quote-swiper w-full !overflow-visible pb-[48px]"
+                    class="quote-swiper w-full !overflow-visible pb-[3rem]"
                 >
-                    <SwiperSlide v-for="(item, index) in loopQuotes" :key="index" class="!w-[680px] lg:!w-[780px] xl:!w-[1140px]">
+                    <SwiperSlide v-for="(item, index) in loopQuotes" :key="index" class="!w-[42.5rem] lg:!w-[48.75rem] xl:!w-[71.25rem]">
                         <div class="quote-box-wrap">
-                            <div class="quote-content relative bg-white rounded-[12px] p-8 md:p-[52px] lg:p-[72px] flex flex-col justify-between z-10 shadow-sm">
-                                <div class="absolute top-[52px] left-[72px] text-[#E5E9F2] select-none pointer-events-none z-10">
+                            <div class="quote-content relative bg-white rounded-[0.75rem] p-8 md:p-[3.25rem] lg:p-[4.5rem] flex flex-col justify-between z-10 shadow-sm">
+                                <div class="absolute top-[3.25rem] left-[4.5rem] text-[#E5E9F2] select-none pointer-events-none z-10">
                                     <svg width="84" height="56" viewBox="0 0 84 56" fill="currentColor">
                                         <path d="M42.3433 56C43.564 45.3333 46.0055 35.2 49.6676 25.6C53.4823 16 58.2888 7.46667 64.0872 0H84C80.3379 7.31429 77.3624 16.2286 75.0736 26.7429C72.9373 37.1048 71.8692 46.8571 71.8692 56H42.3433ZM0 56C1.22071 45.6381 3.66213 35.6571 7.32425 26.0571C10.9864 16.3048 15.7166 7.61905 21.515 0H41.6567C37.9945 7.16191 35.0191 16 32.7302 26.5143C30.594 37.0286 29.5259 46.8571 29.5259 56H0Z" fill="#D9DDE8"/>
                                     </svg>
                                 </div>
-                                <p class="relative z-10 text-[24px] md:text-[28px] lg:text-[32px] xl:text-[40px] 3xl:text-[48px] font-semibold leading-[1.5] text-[#454C5F] mb-[32px]">
+                                <p class="relative z-10 text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] xl:text-[2.5rem] 3xl:text-[3rem] font-semibold leading-[1.5] text-[#454C5F] mb-[2rem]">
                                     {{ item.content }}
                                 </p>
                                 <div class="relative z-10 flex items-center justify-end">
                                     <div class="text-right">
-                                        <div class="text-[20px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] font-semibold text-[#0043FF]">—— {{ item.name }}</div>
-                                        <div class="text-[16px] md:text-[24px] xl:text-[32px] text-[#7D86A1] font-semibold">{{ item.role }}</div>
+                                        <div class="text-[1.25rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] font-semibold text-[#0043FF]">—— {{ item.name }}</div>
+                                        <div class="text-[1rem] md:text-[1.5rem] xl:text-[2rem] text-[#7D86A1] font-semibold">{{ item.role }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -81,7 +81,7 @@
                 <Swiper
                     :modules="[SwiperNavigation, SwiperPagination, SwiperAutoplay]"
                     :slides-per-view="1"
-                    :space-between="16"
+                    :space-between="$rs(16)"
                     :loop="true"
                     :speed="600"
                     :autoplay="{
@@ -93,20 +93,20 @@
                     class="quote-swiper-mobile w-full !overflow-visible"
                 >
                     <SwiperSlide v-for="(item, index) in quotes" :key="index">
-                        <div class="quote-box-wrap relative rounded-[4px] bg-white quote-box-wrap-mobile">
-                            <div class="quote-content relative bg-white rounded-[4px] p-6 flex flex-col justify-between h-full z-10 quote-content-mobile shadow-sm">
-                                <div class="absolute top-[24px] left-[24px] text-[#E5E9F2] select-none pointer-events-none">
+                        <div class="quote-box-wrap relative rounded-[0.25rem] bg-white quote-box-wrap-mobile">
+                            <div class="quote-content relative bg-white rounded-[0.25rem] p-6 flex flex-col justify-between h-full z-10 quote-content-mobile shadow-sm">
+                                <div class="absolute top-[1.5rem] left-[1.5rem] text-[#E5E9F2] select-none pointer-events-none">
                                     <svg width="54" height="54" viewBox="0 0 84 56" fill="currentColor">
                                         <path d="M42.3433 56C43.564 45.3333 46.0055 35.2 49.6676 25.6C53.4823 16 58.2888 7.46667 64.0872 0H84C80.3379 7.31429 77.3624 16.2286 75.0736 26.7429C72.9373 37.1048 71.8692 46.8571 71.8692 56H42.3433ZM0 56C1.22071 45.6381 3.66213 35.6571 7.32425 26.0571C10.9864 16.3048 15.7166 7.61905 21.515 0H41.6567C37.9945 7.16191 35.0191 16 32.7302 26.5143C30.594 37.0286 29.5259 46.8571 29.5259 56H0Z" fill="#D9DDE8"/>
                                     </svg>
                                 </div>
-                                <p class="relative z-10 text-[24px] font-semibold leading-[1.5] mt-[24px] text-[#454C5F] min-h-[200px]">
+                                <p class="relative z-10 text-[1.5rem] font-semibold leading-[1.5] mt-[1.5rem] text-[#454C5F] min-h-[12.5rem]">
                                     {{ item.content }}
                                 </p>
                                 <div class="relative z-10 flex items-center justify-end">
                                     <div class="text-right">
-                                        <div class="text-[20px] font-semibold text-[#0043FF] mb-1">—— {{ item.name }}</div>
-                                        <div class="text-[16px] text-[#7D86A1] font-[400]">{{ item.role }}</div>
+                                        <div class="text-[1.25rem] font-semibold text-[#0043FF] mb-1">—— {{ item.name }}</div>
+                                        <div class="text-[1rem] text-[#7D86A1] font-[400]">{{ item.role }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -177,17 +177,17 @@ const loopQuotes = computed(() => quotes.value.length ? [...quotes.value, ...quo
 .quote-box-wrap {
     position: relative;
     width: 100%;
-    border-radius: 8px;
+    border-radius: 0.5rem;
     background: #fff;
     overflow: hidden;
     transition: box-shadow 0.3s ease;
-    box-shadow: 0px 4px 12px 0px rgba(0, 75, 177, 0.16);
+    box-shadow: 0px 0.25rem 0.75rem 0px rgba(0, 75, 177, 0.16);
 }
 
 .quote-content {
     position: relative;
     margin: 2px;
-    border-radius: 6px;
+    border-radius: 0.375rem;
 }
 
 :deep(.swiper-slide-active) .quote-box-wrap::before {
@@ -195,8 +195,8 @@ const loopQuotes = computed(() => quotes.value.length ? [...quotes.value, ...quo
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 1300px;
-    height: 1300px;
+    width: 81.25rem;
+    height: 81.25rem;
     transform: translate(-50%, -50%);
     z-index: 1;
     pointer-events: none;
@@ -221,15 +221,15 @@ const loopQuotes = computed(() => quotes.value.length ? [...quotes.value, ...quo
 }
 
 :deep(.swiper-pagination) {
-    bottom: -64px !important;
+    bottom: -4rem !important;
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 :deep(.swiper-pagination-bullet) {
-    width: 12px;
-    height: 12px;
+    width: 0.75rem;
+    height: 0.75rem;
     background: #D9DDE8;
     opacity: 1;
     border-radius: 2px;
@@ -241,12 +241,12 @@ const loopQuotes = computed(() => quotes.value.length ? [...quotes.value, ...quo
 }
 @media screen and (max-width: 768px) {
     :deep(.swiper-pagination) {
-        bottom: -32px !important;
-        gap: 8px;
+        bottom: -2rem !important;
+        gap: 0.5rem;
     }
     :deep(.swiper-pagination-bullet) {
-        width: 6px;
-        height: 6px;
+        width: 0.375rem;
+        height: 0.375rem;
     }
 }
 </style>

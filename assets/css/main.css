@@ -1,4 +1,18 @@
 /* assets/css/main.css */
+/* 桌面端整体等比缩放：只有根字号变，所有 rem 尺寸、图片、间距同步变化
+   1024 起生效（含 13 寸笔记本常见窗口宽度），768~1023 平板与手机保持原尺寸 */
+@media (min-width: 1024px) {
+  html {
+    font-size: 12px; /* 12 / 16 = 0.75，即整体 75% */
+  }
+}
+
+/* 轮播图贴屏幕左右边：从版心容器里破框出去，宽度等于视口宽 */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
 @font-face {
   font-family: 'OPPOSans';
   src: url('~/assets/font/OPPOSans.woff2') format('woff2'),

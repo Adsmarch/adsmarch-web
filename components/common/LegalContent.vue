@@ -1,8 +1,8 @@
 <template>
-  <div class="w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] py-[56px] md:py-[120px] text-[#131416] bg-white max-w-site mx-auto">
+  <div class="w-full px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem] py-[3.5rem] md:py-[7.5rem] text-[#131416] bg-white max-w-site mx-auto">
     <button type="button" @click="goBack"
-      class="inline-block text-[#7D86A1] text-[16px] md:text-[18px] lg:text-[20px] font-[600] leading-[1] text-left">
-      <div class="flex gap-[8px] items-center">
+      class="inline-block text-[#7D86A1] text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] font-[600] leading-[1] text-left">
+      <div class="flex gap-[0.5rem] items-center">
         <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0.00792897 6.0069L3.45614 12L6 12L2.54781 6L6 -2.62268e-07L3.45614 -1.51073e-07L0.00792897 5.9931L0 5.9931L0.00395105 6L0 6.0069L0.00792897 6.0069Z" fill="#7D86A1" />
         </svg>
@@ -10,28 +10,28 @@
       </div>
     </button>
 
-    <div v-if="loading" class="py-[48px] md:py-[64px] animate-pulse">
-      <div class="h-[48px] md:h-[72px] bg-[#E5E9F0] rounded-[6px] w-[60%] mb-[48px] md:mb-[64px]"></div>
-      <div class="space-y-[16px]">
-        <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-full"></div>
-        <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[95%]"></div>
-        <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[85%]"></div>
-        <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[92%] mt-[32px]"></div>
-        <div class="h-[20px] bg-[#E5E9F0] rounded-[4px] w-[78%]"></div>
+    <div v-if="loading" class="py-[3rem] md:py-[4rem] animate-pulse">
+      <div class="h-[3rem] md:h-[4.5rem] bg-[#E5E9F0] rounded-[0.375rem] w-[60%] mb-[3rem] md:mb-[4rem]"></div>
+      <div class="space-y-[1rem]">
+        <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-full"></div>
+        <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[95%]"></div>
+        <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[85%]"></div>
+        <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[92%] mt-[2rem]"></div>
+        <div class="h-[1.25rem] bg-[#E5E9F0] rounded-[0.25rem] w-[78%]"></div>
       </div>
     </div>
 
     <template v-else-if="content">
       <h1 v-if="title"
-        class="text-[40px] sm:text-[48px] md:text-[60px] xl:text-[72px] font-semibold leading-[1.2] mt-[48px] md:mt-[64px] mb-[48px] md:mb-[64px]">
+        class="text-[2.5rem] sm:text-[3rem] md:text-[3.75rem] xl:text-[4.5rem] font-semibold leading-[1.2] mt-[3rem] md:mt-[4rem] mb-[3rem] md:mb-[4rem]">
         {{ title }}
       </h1>
 
-      <div class="rich-text text-[16px] md:text-[20px] lg:text-[24px] leading-[1.6] text-[#131416]"
+      <div class="rich-text text-[1rem] md:text-[1.25rem] lg:text-[1.5rem] leading-[1.6] text-[#131416]"
         v-html="content" />
     </template>
 
-    <div v-else class="py-[96px] md:py-[120px] text-center text-[#7D86A1] text-[16px] md:text-[20px]">
+    <div v-else class="py-[6rem] md:py-[7.5rem] text-center text-[#7D86A1] text-[1rem] md:text-[1.25rem]">
       {{ emptyText }}
     </div>
   </div>
@@ -76,15 +76,15 @@ function goBack() {
 .rich-text :deep(ul) {
   list-style: none;
   padding-left: 0;
-  margin: 16px 0;
+  margin: 1rem 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .rich-text :deep(li) {
   position: relative;
-  padding-left: 24px;
+  padding-left: 1.5rem;
 }
 
 .rich-text :deep(li::before) {
@@ -92,14 +92,14 @@ function goBack() {
   position: absolute;
   left: 0;
   top: 0.65em;
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   background-color: #0043FF;
   border-radius: 2px;
 }
 
 .rich-text :deep(p) {
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
 
 .rich-text :deep(div) {
@@ -114,24 +114,24 @@ function goBack() {
   color: #131416;
   font-weight: 600;
   line-height: 1.3;
-  margin-top: 40px;
-  margin-bottom: 16px;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
 }
 
 .rich-text :deep(h1) {
-  font-size: 32px;
+  font-size: 2rem;
 }
 
 .rich-text :deep(h2) {
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 
 .rich-text :deep(h3) {
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 .rich-text :deep(h4) {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .rich-text :deep(strong) {
@@ -146,30 +146,30 @@ function goBack() {
 
 .rich-text :deep(img) {
   width: 100%;
-  border-radius: 8px;
-  margin: 32px 0;
+  border-radius: 0.5rem;
+  margin: 2rem 0;
   border: 1px solid #D9DDE8;
 }
 
 @media (max-width: 767px) {
   .rich-text :deep(h1) {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .rich-text :deep(h2) {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 
   .rich-text :deep(h3) {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 
   .rich-text :deep(h4) {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .rich-text :deep(p) {
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
   }
 }
 </style>

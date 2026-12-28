@@ -11,7 +11,7 @@
 - [海外 KOL 营销](https://adsmarch.com/services/kol): YouTube / TikTok 达人种草与联盟营销，案例 iFLYTEK
 - [市场传播](https://adsmarch.com/services/marketing): 出海行业活动与内容生态
 - [出海培训](https://adsmarch.com/services/training): 海外优化师与 Meta 实战集训营
-- [Shopify 开发](https://adsmarch.com/services/shopify-development): Shopify / Shopify Plus 主题、集成与迁移
+- [Shopify 开发](https://adsmarch.com/dtc/shopify-development): Shopify / Shopify Plus 主题、集成与迁移
 - [SEO & GEO](https://adsmarch.com/services/seo): 关键词库、站内优化、AI 搜索可见性
 
 ## 公司
@@ -22,3 +22,4 @@
 
 ## 可选
 - [English version](https://www.adsmarchglobal.com)
+- [Sitemap](https://adsmarch.com/sitemap.xml)

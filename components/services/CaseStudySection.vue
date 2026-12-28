@@ -1,18 +1,18 @@
 <template>
-  <section class="relative w-full bg-black text-white py-[56px] md:py-[48px] lg:py-[64px] xl:py-[80px] 2xl:py-[96px] 3xl:py-[120px] overflow-hidden select-none max-w-site mx-auto px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]">
-    <div v-if="loading" class="w-[300px] md:w-[450px] h-[48px] md:h-[80px] bg-[#2A2F3D] rounded animate-pulse mb-8 md:mb-[64px]"></div>
+  <section class="relative w-full bg-black text-white py-[3.5rem] md:py-[3rem] lg:py-[4rem] xl:py-[5rem] 2xl:py-[6rem] 3xl:py-[7.5rem] overflow-hidden select-none max-w-site mx-auto px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]">
+    <div v-if="loading" class="w-[18.75rem] md:w-[28.125rem] h-[3rem] md:h-[5rem] bg-[#2A2F3D] rounded animate-pulse mb-8 md:mb-[4rem]"></div>
     <div v-else 
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 300, ease: 'easeOut' } }"
-     class="flex items-start gap-3 xl:gap-6 shrink-0 mb-8 md:mb-[64px] justify-center opacity-0">
-      <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+     class="flex items-start gap-3 xl:gap-6 shrink-0 mb-8 md:mb-[4rem] justify-center opacity-0">
+      <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
         {{ $t('classicCases.title') }}
       </h2>
     </div>
 
     <div v-if="loading" class="w-full max-w-5xl mx-auto px-4 animate-pulse">
-      <div class="bg-[#131416]/50 rounded h-[450px] flex flex-col justify-between p-8 border border-[#454C5F]">
+      <div class="bg-[#131416]/50 rounded h-[28.125rem] flex flex-col justify-between p-8 border border-[#454C5F]">
         <div class="w-full aspect-[16/9] bg-[#2A2F3D] rounded"></div>
         <div class="space-y-4">
           <div class="w-1/2 h-8 bg-[#2A2F3D] rounded"></div>
@@ -32,17 +32,17 @@
         :modules="[SwiperAutoplay]"
         :loop="true"
         :slides-per-view="1.2"
-        :space-between="16"
+        :space-between="$rs(16)"
         :centered-slides="true"
         :speed="600"
         :autoplay="{ delay: 5000, disableOnInteraction: false }"
-        :breakpoints="{ '640': { spaceBetween: 20 }, '768': { slidesPerView: 1.5 }, '1024': { spaceBetween: 16, slidesPerView: 2.2 } }"
+        :breakpoints="{ '640': { spaceBetween: $rs(20) }, '768': { slidesPerView: 1.5 }, '900': { spaceBetween: $rs(16), slidesPerView: 2.2 } }"
         @swiper="onSwiper"
         @slide-change="onSlideChange"
         class="case-swiper w-full !overflow-visible"
       >
         <SwiperSlide v-for="item in loopCases" :key="item._key" class="h-auto">
-          <div class="bg-[#131416] rounded-[4px] overflow-hidden flex flex-col h-full border border-[#131416] group">
+          <div class="bg-[#131416] rounded-[0.25rem] overflow-hidden flex flex-col h-full border border-[#131416] group">
             
             <div 
               class="relative w-full aspect-[16/9] overflow-hidden bg-black/40 group/img"
@@ -69,17 +69,17 @@
                 <img v-if="item.titleLogo" :src="item.titleLogo" :alt="displayTitle(item)" 
                   loading="lazy"
                   decoding="async"
-                  class="h-[86px] w-auto object-contain m-auto" />
+                  class="h-[5.375rem] w-auto object-contain m-auto" />
                 <template v-else>
                   <h3
-                    class="block md:hidden text-[28px] font-semibold leading-[1.2] text-white"
+                    class="block md:hidden text-[1.75rem] font-semibold leading-[1.2] text-white"
                   >
                     {{ formatMobileTitle(item) }}
                   </h3>
 
                   <h3
-                    class="hidden md:block md:text-[28px] lg:text-[32px] xl:text-[42px] 2xl:text-[48px] 3xl:text-[56px]  font-semibold leading-[1.2] text-white"
-                    :class="{ 'md:max-w-[320px]': displaySubtitle(item) || displayDescription(item) }"
+                    class="hidden md:block md:text-[1.75rem] lg:text-[2rem] xl:text-[2.625rem] 2xl:text-[3rem] 3xl:text-[3.5rem]  font-semibold leading-[1.2] text-white"
+                    :class="{ 'md:max-w-[20rem]': displaySubtitle(item) || displayDescription(item) }"
                     v-html="formatPcTitle(item)"
                   />
                 </template>
@@ -87,17 +87,17 @@
 
               <div 
                 v-if="displaySubtitle(item) || displayDescription(item)" 
-                class="w-[100%] md:w-[60%] flex flex-col justify-start moving-content min-h-[78px]"
+                class="w-[100%] md:w-[60%] flex flex-col justify-start moving-content min-h-[4.875rem]"
               >
                 <h4 
                   v-if="displaySubtitle(item)" 
-                  class="text-[18px] sm:text-[18px] md:text-[16px] lg:text-[18px] xl:text-[20px] 2xl:text-[24px] 3xl:text-[28px] font-semibold text-white leading-snug"
+                  class="text-[1.125rem] sm:text-[1.125rem] md:text-[1rem] lg:text-[1.125rem] xl:text-[1.25rem] 2xl:text-[1.5rem] 3xl:text-[1.75rem] font-semibold text-white leading-snug"
                   v-html="formatSubtitle(item)"
                 />
                 
                 <p 
                   v-if="displayDescription(item)" 
-                  class="case-desc text-[14px] sm:text-[18px] text-[#7D86A1] leading-[1.5]"
+                  class="case-desc text-[0.875rem] sm:text-[1.125rem] text-[#7D86A1] leading-[1.5]"
                 >
                   {{ displayDescription(item) }}
                 </p>
@@ -109,7 +109,7 @@
         </SwiperSlide>
       </Swiper>
 
-      <div class="classic-pagination flex items-center justify-center gap-[8px] md:gap-[12px] mt-[32px] md:mt-[64px]">
+      <div class="classic-pagination flex items-center justify-center gap-[0.5rem] md:gap-[0.75rem] mt-[2rem] md:mt-[4rem]">
         <button
           v-for="(c, i) in cases"
           :key="c.id ?? i"
@@ -227,8 +227,8 @@ const closeVideoModal = () => {
 .fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 .case-dot {
-  width: 12px;
-  height: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
   padding: 0;
   border: none;
   border-radius: 2px;
@@ -242,11 +242,11 @@ const closeVideoModal = () => {
 }
 
 .text-area-container {
-  min-height: 295px;
+  min-height: 18.4375rem;
 }
 
 .moving-content {
-  transform: translateY(16px);
+  transform: translateY(1rem);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -263,7 +263,7 @@ const closeVideoModal = () => {
   }
   .group:hover .case-desc {
     opacity: 1;
-    max-height: 200px;
+    max-height: 12.5rem;
     margin-top: 0.75rem;
   }
 }
@@ -274,14 +274,14 @@ const closeVideoModal = () => {
   }
   :deep(.swiper-slide-active) .case-desc {
     opacity: 1;
-    max-height: 200px;
+    max-height: 12.5rem;
     margin-top: 0.75rem;
   }
 }
 @media (max-width: 768px) { 
-  .case-dot { width: 6px; height: 6px; border-radius: 1px; }
+  .case-dot { width: 0.375rem; height: 0.375rem; border-radius: 1px; }
   .text-area-container {
-    min-height: 240px;
+    min-height: 15rem;
   }
 }
 </style>

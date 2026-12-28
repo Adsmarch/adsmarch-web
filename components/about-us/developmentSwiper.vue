@@ -1,6 +1,6 @@
 <template>
-  <div class="px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px]  2xl:px-[96px] 3xl:px-[120px] m-auto">
-    <div v-if="loading" class="pt-[56px] animate-pulse space-y-4">
+  <div class="px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem]  2xl:px-[6rem] 3xl:px-[7.5rem] m-auto">
+    <div v-if="loading" class="pt-[3.5rem] animate-pulse space-y-4">
       <div class="h-16 bg-[#2A2F3D] rounded w-1/2"></div>
       <div class="h-24 bg-[#131416] rounded w-full"></div>
     </div>
@@ -9,11 +9,11 @@
       v-motion
       :initial="{ opacity: 0, y: 40 }"
       :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }"
-      v-else class="relative flex min-[1120px]:flex-row flex-col justify-between pt-[56px] md:pt-[48px] lg:pt-[64px] xl:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] overflow-hidden min-h-[420px] min-[1120px]:min-h-[380px]">
-      <div class="flex flex-col w-full min-[1120px]:w-[45%]">
+      v-else class="relative flex min70:flex-row flex-col justify-between pt-[3.5rem] md:pt-[3rem] lg:pt-[4rem] xl:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem] overflow-hidden min-h-[26.25rem] min70:min-h-[23.75rem]">
+      <div class="flex flex-col w-full min70:w-[45%]">
         <div class="z-10">
             <div 
-              class=" rounded-full  flex items-center justify-center relative w-[80px] h-[80px] lg:w-[106px] lg:h-[106px] xl:w-[133px] xl:h-[133px] 2xl:w-[160px] 2xl:h-[160px] 3xl:w-[200px] 3xl:h-[200px]">
+              class=" rounded-full  flex items-center justify-center relative w-[5rem] h-[5rem] lg:w-[6.625rem] lg:h-[6.625rem] xl:w-[8.3125rem] xl:h-[8.3125rem] 2xl:w-[10rem] 2xl:h-[10rem] 3xl:w-[12.5rem] 3xl:h-[12.5rem]">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 56" fill="none"
                   class="w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 3xl:w-16 3xl:h-16">
                   <path fill-rule="evenodd" clip-rule="evenodd"
@@ -29,44 +29,44 @@
               </svg>
             </div>
         </div>
-        <div class="hidden min-[1120px]:block min-[1120px]:mt-[41px]" v-if="displayBannerUrl">
+        <div class="hidden min70:block min70:mt-[2.5625rem]" v-if="displayBannerUrl">
             <img :src="displayBannerUrl" :alt="$t('about.development.mapAlt')" class="w-full" loading="lazy" />
         </div>
     </div>
 
-      <div class="flex flex-col w-full min-[1120px]:w-[45%]">
-        <div class="relative z-10 flex flex-col min-[1120px]:flex-row md:justify-start justify-end gap-4">
-          <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] min-[1120px]:text-left text-right mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[54px] 3xl:mb-[64px]">
+      <div class="flex flex-col w-full min70:w-[45%]">
+        <div class="relative z-10 flex flex-col min70:flex-row md:justify-start justify-end gap-4">
+          <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2] min70:text-left text-right mb-[2rem] md:mb-[2.375rem] lg:mb-[2.625rem] xl:mb-[3rem] 2xl:mb-[3.375rem] 3xl:mb-[4rem]">
             {{ displayTitle2 }}
           </h2>
         </div>
-        <div class="font-[400] text-[16px] md:text-[12px] lg:text-[14px] xl:text-[16px] 2xl:text-[18px] 3xl:text-[20px] leading-[1.5]">
+        <div class="font-[400] text-[1rem] md:text-[0.75rem] lg:text-[0.875rem] xl:text-[1rem] 2xl:text-[1.125rem] 3xl:text-[1.25rem] leading-[1.5]">
           <p style="white-space: pre-line;" v-html="displayDesc2">
           </p>
         </div>
-        <div class="min-[1120px]:hidden mt-6" v-if="displayBannerUrl">
+        <div class="min70:hidden mt-6" v-if="displayBannerUrl">
             <img :src="displayBannerUrl"  :alt="$t('about.development.mapAlt')" class="w-full" loading="lazy" />
         </div>
     </div>
     </div>
 
-    <div class="mb-[28px] md:mb-[48px] lg:mb-[64px] xl:mb-[80px] 2xl:mb-[96px] 3xl:mb-[120px]">
+    <div class="mb-[1.75rem] md:mb-[3rem] lg:mb-[4rem] xl:mb-[5rem] 2xl:mb-[6rem] 3xl:mb-[7.5rem]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-center justify-between mb-[32px] md:mb-[64px] md:mt-[120px] mt-[56px]"
+            class="flex items-center justify-between mb-[2rem] md:mb-[4rem] md:mt-[7.5rem] mt-[3.5rem]"
         >
         <div class="flex items-start gap-3 xl:gap-6">
-          <h3 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+          <h3 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
             {{ $t('about.development.devTitle', '发展历程') }}
           </h3>
         </div>
-        <div class="flex items-center gap-[20px]">
+        <div class="flex items-center gap-[1.25rem]">
             <button id="dev-swiper-prev"
-                class="w-[40px] h-[40px] md:w-[64px] md:h-[64px]  rounded bg-[#131416] text-white flex items-center justify-center hover:bg-[#103C93] transition group"
+                class="w-[2.5rem] h-[2.5rem] md:w-[4rem] md:h-[4rem]  rounded bg-[#131416] text-white flex items-center justify-center hover:bg-[#103C93] transition group"
                 :aria-label="$t('about.development.prev')">
-                <svg xmlns="http://www.w3.org/2000/svg" class=" w-[40px] h-[40px] md:w-[64px] md:h-[64px]"
+                <svg xmlns="http://www.w3.org/2000/svg" class=" w-[2.5rem] h-[2.5rem] md:w-[4rem] md:h-[4rem]"
                     viewBox="0 0 40 40" fill="none">
                     <path
                         d="M12.6675 19.2264H30L29.9779 20.7513H12.647L16.8952 25H14.9945L10 20.0109L15.0166 15H16.8731L12.6675 19.2264Z"
@@ -75,9 +75,9 @@
             </button>
 
             <button id="dev-swiper-next"
-                class="w-[40px] h-[40px] md:w-[64px] md:h-[64px] rounded bg-[#0043FF] text-white flex items-center justify-center hover:bg-[#103C93] transition"
+                class="w-[2.5rem] h-[2.5rem] md:w-[4rem] md:h-[4rem] rounded bg-[#0043FF] text-white flex items-center justify-center hover:bg-[#103C93] transition"
                 :aria-label="$t('about.development.next')">
-                <svg xmlns="http://www.w3.org/2000/svg" class=" w-[40px] h-[40px] md:w-[64px] md:h-[64px]"
+                <svg xmlns="http://www.w3.org/2000/svg" class=" w-[2.5rem] h-[2.5rem] md:w-[4rem] md:h-[4rem]"
                     viewBox="0 0 64 64" fill="none">
                     <path
                         d="M44.7321 30.7622H17L17.0354 33.2021H44.7649L37.9676 40H41.0088L49 32.0174L40.9735 24H38.003L44.7321 30.7622Z"
@@ -90,7 +90,7 @@
       <div class="h-px bg-gray-800 mb-6"></div>
 
       <div v-if="historyLoading" class="grid grid-cols-1 md:grid-cols-3 gap-4 animate-pulse">
-        <div v-for="i in 3" :key="i" class="h-[320px] bg-[#131416] rounded"></div>
+        <div v-for="i in 3" :key="i" class="h-[20rem] bg-[#131416] rounded"></div>
       </div>
 
       <div v-else class="relative">
@@ -98,7 +98,7 @@
               ref="devSwiper" 
               :modules="[SwiperNavigation, SwiperAutoplay, SwiperPagination]" 
               :slides-per-view="1.25" 
-              :space-between="16"
+              :space-between="$rs(16)"
               :loop="false" 
               :speed="600" 
               :watch-slides-progress="true" 
@@ -115,10 +115,10 @@
                   nextEl: '#dev-swiper-next'
               }" 
               :breakpoints="{
-                  '640': { slidesPerView: 2.1, spaceBetween: 16 },
-                  '999': { slidesPerView: 3, spaceBetween: 20 },
-                  '1250': { slidesPerView: 3.6, spaceBetween: 20 },
-                  '1450': { slidesPerView: 4.2, spaceBetween: 20 }
+                  '640': { slidesPerView: 2.1, spaceBetween: $rs(16) },
+                  '749': { slidesPerView: 3, spaceBetween: $rs(20) },
+                  '938': { slidesPerView: 3.6, spaceBetween: $rs(20) },
+                  '1088': { slidesPerView: 4.2, spaceBetween: $rs(20) }
               }" 
               class="w-full" 
               @swiper="onSwiper" 
@@ -137,27 +137,27 @@
                               ease: 'easeOut' 
                           } 
                       }"
-                      class="swiper-progress timeline-card border-l-[#454C5F] border-l-[1px] py-[24px] pl-[8px] pr-[20px] md:py-[40px] md:pl-[12px] md:pr-[32px] md:p-6 h-[320px] md:h-[320px] lg:h-[360px] xl:h-[380px] 2xl:h-[420px] 3xl:h-[460px] justify-between flex flex-col transition-all"
+                      class="swiper-progress timeline-card border-l-[#454C5F] border-l-[1px] py-[1.5rem] pl-[0.5rem] pr-[1.25rem] md:py-[2.5rem] md:pl-[0.75rem] md:pr-[2rem] md:p-6 h-[20rem] md:h-[20rem] lg:h-[22.5rem] xl:h-[23.75rem] 2xl:h-[26.25rem] 3xl:h-[28.75rem] justify-between flex flex-col transition-all"
                   >
                       <span></span>
                       <div>
                           <div
-                              class="card-year text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] leading-[1.2] font-[400] mb-[32px] md:mb-[24px] lg:mb-[28px] xl:mb-[32px] 2xl:mb-[36px] 3xl:mb-[40px] transition-colors duration-300">
+                              class="card-year text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] leading-[1.2] font-[400] mb-[2rem] md:mb-[1.5rem] lg:mb-[1.75rem] xl:mb-[2rem] 2xl:mb-[2.25rem] 3xl:mb-[2.5rem] transition-colors duration-300">
                               {{ item.year }}
                           </div>
                           <div
-                              class="card-title text-[28px] md:text-[16px] lg:text-[21.32px] xl:text-[26.67px] 2xl:text-[32px] 3xl:text-[40px] leading-[1.2] font-[600] mb-[12px] md:mb-[20px] transition-colors duration-300">
+                              class="card-title text-[1.75rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] leading-[1.2] font-[600] mb-[0.75rem] md:mb-[1.25rem] transition-colors duration-300">
                               {{ item.title }}
                           </div>
                           <p
-                              class="card-desc text-[16px] md:text-[12px] lg:text-[14px] xl:text-[16px] 2xl:text-[18px] 3xl:text-[20px] leading-relaxed transition-colors duration-300">
+                              class="card-desc text-[1rem] md:text-[0.75rem] lg:text-[0.875rem] xl:text-[1rem] 2xl:text-[1.125rem] 3xl:text-[1.25rem] leading-relaxed transition-colors duration-300">
                               {{ item.desc }}
                           </p>
                       </div>
                   </div>
               </SwiperSlide>
           </Swiper>
-        <div class="custom-dev-pagination flex items-center justify-center gap-2 md:gap-[12px] mt-[32px] md:mt-[64px]"></div>
+        <div class="custom-dev-pagination flex items-center justify-center gap-2 md:gap-[0.75rem] mt-[2rem] md:mt-[4rem]"></div>
       </div>
     </div>
   </div>
@@ -231,8 +231,8 @@ const timeline = computed(() => {
 }
 @media screen and (min-width: 768px) {
     .swiper-progress svg {
-        width: 20px;
-        height: 20px;
+        width: 1.25rem;
+        height: 1.25rem;
     }
 }
 
@@ -287,8 +287,8 @@ const timeline = computed(() => {
     }
 }
 :deep(.custom-dev-pagination .swiper-pagination-bullet) {
-    width: 12px;
-    height: 12px;
+    width: 0.75rem;
+    height: 0.75rem;
     background-color: #454C5F;
     border-radius: 2px;
     opacity: 1;
@@ -302,8 +302,8 @@ const timeline = computed(() => {
 }
 @media screen and (max-width: 767px) {
     :deep(.custom-dev-pagination .swiper-pagination-bullet) {
-        width: 6px;
-        height: 6px;
+        width: 0.375rem;
+        height: 0.375rem;
     }
 }
 </style>

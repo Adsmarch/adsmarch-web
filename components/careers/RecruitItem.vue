@@ -1,13 +1,13 @@
 <template>
-    <div class="pt-[56px] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] pb-[0] md:pb-[0]">
+    <div class="pt-[3.5rem] md:pt-[3rem] lg:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem] pb-[0] md:pb-[0]">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pt-[0] md:pt-[48px] lg:pt-[80px] 2xl:pt-[96px] 3xl:pt-[120px] mb-[32px] 3xl:mb-[48px]"
+            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pt-[0] md:pt-[3rem] lg:pt-[5rem] 2xl:pt-[6rem] 3xl:pt-[7.5rem] mb-[2rem] 3xl:mb-[3rem]"
         >
             <div class="flex items-start gap-3 xl:gap-6">
-                <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2]">
+                <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
                     {{ $t('careers.recruitItem.title') }}
                 </h2>
             </div>
@@ -36,7 +36,7 @@
                     class="group bg-[#F2F4F7] md:bg-white md:border-l md:border-[#D9DDE8] p-4 mb-3 md:px-4 md:py-6 xl:px-6 xl:py-8 flex flex-col justify-between transition cursor-pointer relative"
                 >
                     <div>
-                        <div class="w-full aspect-[9/3.83] rounded-[4px] overflow-hidden mb-3 xl:mb-8 bg-[#E5E9F0]">
+                        <div class="w-full aspect-[9/3.83] rounded-[0.25rem] overflow-hidden mb-3 xl:mb-8 bg-[#E5E9F0]">
                             <img 
                                 :src="item.image || fallbackImage" 
                                 :alt="item.title" 
@@ -46,7 +46,7 @@
                         </div>
 
                         <div class="flex items-start gap-3 flex-col">
-                            <h3 class="text-[20px] md:text-[12.8px] lg:text-[17px] xl:text-[21px] 2xl:text-[25.6px] 3xl:text-[32px] font-semibold leading-[1.2] text-[#131416] group-hover:text-[#0043FF] transition line-clamp-2">
+                            <h3 class="text-[1.25rem] md:text-[0.8rem] lg:text-[1.0625rem] xl:text-[1.3125rem] 2xl:text-[1.6rem] 3xl:text-[2rem] font-semibold leading-[1.2] text-[#131416] group-hover:text-[#0043FF] transition line-clamp-2">
                                 {{ item.title }}
                             </h3>
                         </div>
@@ -62,12 +62,12 @@
                 </NuxtLink>
             </div>
 
-            <div v-if="hasMore" class="flex justify-center mt-[24px] md:mt-[32px]">
+            <div v-if="hasMore" class="flex justify-center mt-[1.5rem] md:mt-[2rem]">
                 <button 
                     type="button" 
                     @click="loadMore"
                     :disabled="loadingMore"
-                    class="px-4 py-2.5 3xl:px-8 3xl:py-4 w-[144px] md:w-[96px] lg:w-[128px] xl:w-[160px] 2xl:w-[192px] 3xl:w-[240px] h-[40px] md:h-[25.6px] lg:h-[34.13px] xl:h-[42.67px] 2xl:h-[51.2px] 3xl:h-[64px] bg-[#0043FF] text-white text-[14px] md:text-[8px] lg:text-[10.6px] xl:text-[13.3px] 2xl:text-[16px] 3xl:text-[20px] font-[600] rounded-[4px] hover:bg-[#103C93] disabled:cursor-not-allowed"
+                    class="px-4 py-2.5 3xl:px-8 3xl:py-4 w-[9rem] md:w-[6rem] lg:w-[8rem] xl:w-[10rem] 2xl:w-[12rem] 3xl:w-[15rem] h-[2.5rem] md:h-[1.6rem] lg:h-[2.1331rem] xl:h-[2.6669rem] 2xl:h-[3.2rem] 3xl:h-[4rem] bg-[#0043FF] text-white text-[0.875rem] md:text-[0.5rem] lg:text-[0.6625rem] xl:text-[0.8313rem] 2xl:text-[1rem] 3xl:text-[1.25rem] font-[600] rounded-[0.25rem] hover:bg-[#103C93] disabled:cursor-not-allowed"
                 >
                     {{ loadingMore ? $t('insights.loading') : $t('insights.loadMore') }}
                 </button>
@@ -89,11 +89,11 @@
                         ease: 'easeOut' 
                     } 
                 }"
-                class="p-4 bg-[#F2F4F7] md:bg-white rounded-[4px]"
+                class="p-4 bg-[#F2F4F7] md:bg-white rounded-[0.25rem]"
             >
-                <div class="w-full aspect-[16/10] bg-[#E5E9F0] rounded-[4px] mb-5"></div>
-                <div class="h-[24px] bg-[#E5E9F0] rounded-[4px] w-[80%] mb-2"></div>
-                <div class="h-[24px] bg-[#E5E9F0] rounded-[4px] w-[50%]"></div>
+                <div class="w-full aspect-[16/10] bg-[#E5E9F0] rounded-[0.25rem] mb-5"></div>
+                <div class="h-[1.5rem] bg-[#E5E9F0] rounded-[0.25rem] w-[80%] mb-2"></div>
+                <div class="h-[1.5rem] bg-[#E5E9F0] rounded-[0.25rem] w-[50%]"></div>
             </div>
         </div>
 

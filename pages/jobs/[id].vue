@@ -1,6 +1,6 @@
 <template>
-    <div class="relative w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] mt-[56px] md:mt-[120px] mb-[56px] md:mb-[120px] mx-auto text-[#131416] bg-white max-w-site">
-        <button @click="$router.back()" class="inline-flex items-center gap-[10px] text-[16px] md:text-[20px] text-[#7D86A1] hover:text-[#0043FF] transition-colors mb-[32px] md:mb-[64px] cursor-pointer">
+    <div class="relative w-full px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem] mt-[3.5rem] md:mt-[7.5rem] mb-[3.5rem] md:mb-[7.5rem] mx-auto text-[#131416] bg-white max-w-site">
+        <button @click="$router.back()" class="inline-flex items-center gap-[0.625rem] text-[1rem] md:text-[1.25rem] text-[#7D86A1] hover:text-[#0043FF] transition-colors mb-[2rem] md:mb-[4rem] cursor-pointer">
             <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0.00792897 6.0069L3.45614 12L6 12L2.54781 6L6 -2.62268e-07L3.45614 -1.51073e-07L0.00792897 5.9931L0 5.9931L0.00395105 6L0 6.0069L0.00792897 6.0069Z" fill="#7D86A1"/>
             </svg>
@@ -14,22 +14,22 @@
         </div>
 
         <template v-else-if="career">
-            <div class="pb-[32px] mb-[32px] md:pb-[64px] md:mb-[64px] border-b border-[#D9DDE8]">
-                <h1 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] text-[#131416] mb-[16px] md:mb-[32px]">
+            <div class="pb-[2rem] mb-[2rem] md:pb-[4rem] md:mb-[4rem] border-b border-[#D9DDE8]">
+                <h1 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2] text-[#131416] mb-[1rem] md:mb-[2rem]">
                     {{ career.title }}
                 </h1>
-                <p class="text-[18px] md:text-[24px] xl:text-[32px] leading-[1.2] text-[#7D86A1]">
+                <p class="text-[1.125rem] md:text-[1.5rem] xl:text-[2rem] leading-[1.2] text-[#7D86A1]">
                     {{ career.type }} <span class="mx-1">|</span> {{ Array.isArray(career.city) ? career.city.join('/') : career.city }}
                 </p>
             </div>
 
-            <div class="jobs_description mb-[32px] md:mb-[64px] text-[#454C5F] leading-[1.5] md:text-[24px] text-[16px] prose max-w-none" v-html="career.description"></div>
+            <div class="jobs_description mb-[2rem] md:mb-[4rem] text-[#454C5F] leading-[1.5] md:text-[1.5rem] text-[1rem] prose max-w-none" v-html="career.description"></div>
             <NuxtLink 
                 :to="localePath(`/resume?jobId=${career.id}`)"
-                class="inline-flex items-center justify-center md:px-[48px] md:py-[16px] bg-[#0043FF] text-white font-semibold md:text-[20px] rounded-[4px] hover:bg-[#103C93] transition-colors md:min-w-[280px] md:h-[64px] gap-[8px] min-w-[200px] h-[40px] px-[40px] text-[14px]"
+                class="inline-flex items-center justify-center md:px-[3rem] md:py-[1rem] bg-[#0043FF] text-white font-semibold md:text-[1.25rem] rounded-[0.25rem] hover:bg-[#103C93] transition-colors md:min-w-[17.5rem] md:h-[4rem] gap-[0.5rem] min-w-[12.5rem] h-[2.5rem] px-[2.5rem] text-[0.875rem]"
             >
                 <span>{{ $t('jobs.apply') }}</span>
-                <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[4px] h-[8px] md:w-[6px] md:h-[12px]">
+                <svg width="6" height="12" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[0.25rem] h-[0.5rem] md:w-[0.375rem] md:h-[0.75rem]">
                     <path d="M5.99207 6.0069L2.54386 12L0 12L3.45219 6L0 -2.62268e-07L2.54386 -1.51073e-07L5.99207 5.9931L6 5.9931L5.99605 6L6 6.0069L5.99207 6.0069Z" fill="white"/>
                 </svg>
             </NuxtLink>
@@ -131,11 +131,11 @@ onMounted(() => {
 </script>
 <style scoped>
 .jobs_description :deep(h1){
-    font-size: 40px;
+    font-size: 2.5rem;
     font-weight: 600;
     line-height: 120%;
     color: #131416;
-    margin: 64px 0 32px;
+    margin: 4rem 0 2rem;
 }
 .jobs_description :deep(h1):first-child{
     margin-top: 0;
@@ -143,15 +143,15 @@ onMounted(() => {
 .jobs_description :deep(ul) {
     list-style: none;
     padding-left: 0;
-    margin: 16px 0;
+    margin: 1rem 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
 }
 
 .jobs_description :deep(li) {
     position: relative;
-    padding-left: 24px;
+    padding-left: 1.5rem;
 }
 
 .jobs_description :deep(li::before) {
@@ -159,35 +159,35 @@ onMounted(() => {
     position: absolute;
     left: 0;
     top: 0.65em;
-    width: 8px;
-    height: 8px;
+    width: 0.5rem;
+    height: 0.5rem;
     background-color: #0043FF;
     border-radius: 2px;
 }
 @media screen and (max-width: 768px) {
     .jobs_description :deep(h1){
-        font-size: 28px;
-        margin: 32px 0  16px;
+        font-size: 1.75rem;
+        margin: 2rem 0  1rem;
     }
     .jobs_description :deep(h1):first-child{
         margin-top: 0;
     }
     .jobs_description :deep(ul) {
-        gap: 8px;
+        gap: 0.5rem;
     }
     .jobs_description :deep(li::before) {
         content: '';
         position: absolute;
         left: 0;
         top: 0.65em;
-        width: 4px;
-        height: 4px;
+        width: 0.25rem;
+        height: 0.25rem;
         background-color: #0043FF;
         border-radius: 2px;
     }
     .jobs_description :deep(li) {
         position: relative;
-        padding-left: 12px;
+        padding-left: 0.75rem;
     }
 }
 </style>

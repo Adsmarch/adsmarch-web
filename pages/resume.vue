@@ -1,5 +1,5 @@
 <template>
-    <div class="text-[#131416] w-full px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px] m-auto max-w-site">
+    <div class="text-[#131416] w-full px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem] m-auto max-w-site">
         <ResumeForm />
     </div>
 </template>
@@ -13,7 +13,9 @@ useSeoMeta({
   ogTitle: () => `${t('resume.title')} | ${t('seoMeta.title')}`,
   ogDescription: () => t('seoMeta.description'),
   twitterTitle: () => `${t('resume.title')} | ${t('seoMeta.title')}`,
-  twitterDescription: () => t('seoMeta.description')
+  twitterDescription: () => t('seoMeta.description'),
+  // 简历投递页不进索引
+  robots: 'noindex, follow'
 })
 </script>
 <style scoped></style>

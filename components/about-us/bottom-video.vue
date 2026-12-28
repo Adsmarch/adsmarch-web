@@ -1,13 +1,13 @@
 <template>
-    <div class="pb-14 md:pb-[48px] lg:pb-[64px] xl:pb-[80px] 2xl:pb-[96px] 3xl:pb-[120px] m-auto"
-        :class="showOfficeSwiper ? '' : 'px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]'">
+    <div class="pb-14 md:pb-[3rem] lg:pb-[4rem] xl:pb-[5rem] 2xl:pb-[6rem] 3xl:pb-[7.5rem] m-auto"
+        :class="showOfficeSwiper ? '' : 'px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]'">
         <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-            class="flex items-start justify-end gap-3 mb-[32px] md:mb-[38px] lg:mb-[42px] xl:mb-[48px] 2xl:mb-[52px] 3xl:mb-[64px] px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]"
+            class="flex items-start justify-end gap-3 mb-[2rem] md:mb-[2.375rem] lg:mb-[2.625rem] xl:mb-[3rem] 2xl:mb-[3.25rem] 3xl:mb-[4rem] px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]"
         >
-            <h2 class="text-[40px] md:text-[38.4px] lg:text-[51.2px] xl:text-[64px] 2xl:text-[76.8px] 3xl:text-[96px] font-semibold leading-[1.2] text-right">
+            <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2] text-right">
                 {{ $t('about.bottomVideo.title') }}
             </h2>
         </div>
@@ -56,8 +56,8 @@
             </div>
         </div>
 
-        <div class="hidden lg:grid grid-cols-5 gap-3 mt-[40px]"
-             :class="showOfficeSwiper ? 'px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]' : ''"
+        <div class="hidden lg:grid grid-cols-5 gap-3 mt-[2.5rem]"
+             :class="showOfficeSwiper ? 'px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]' : ''"
         >
             <div v-for="(city, index) in cities" :key="index"
                 @click="selectCity(index)"
@@ -76,14 +76,14 @@
                 :class="{ 'active': activeIndex === index }">
                 <div class="flex items-start justify-between mb-3">
                     <span></span>
-                    <span class="card-num text-[20px] font-[600]">
+                    <span class="card-num text-[1.25rem] font-[600]">
                         0{{ index + 1 }}
                     </span>
                 </div>
-                <div class="card-name text-[32px] font-[600] mb-2">
+                <div class="card-name text-[2rem] font-[600] mb-2">
                     {{ city.name }}
                 </div>
-                <p class="card-addr text-[20px] font-[400]">
+                <p class="card-addr text-[1.25rem] font-[400]">
                     {{ city.address }}
                 </p>
             </div>
@@ -93,40 +93,40 @@
             :initial="{ opacity: 0, y: 30 }"
             :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, delay: 300, ease: 'easeOut' } }"
             class="lg:hidden"
-            :class="showOfficeSwiper ? 'px-[15px] md:px-[48px] lg:px-[64px] xl:px-[80px] 2xl:px-[96px] 3xl:px-[120px]' : ''"
+            :class="showOfficeSwiper ? 'px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem]' : ''"
         >
-            <div class="mt-[32px] mb-[24px]">
-                <h3 class="text-[32px]  font-[600] mb-[8px] text-white">
+            <div class="mt-[2rem] mb-[1.5rem]">
+                <h3 class="text-[2rem]  font-[600] mb-[0.5rem] text-white">
                     {{ cities[activeIndex]?.name }}
                 </h3>
-                <p class="text-[16px] font-[400] text-[#7D86A1]">
+                <p class="text-[1rem] font-[400] text-[#7D86A1]">
                     {{ cities[activeIndex]?.address }}
                 </p>
             </div>
 
             <div class="mt-4">
-                <Swiper :modules="[SwiperNavigation]" :slides-per-view="2.5" :space-between="8" :loop="false"
+                <Swiper :modules="[SwiperNavigation]" :slides-per-view="2.5" :space-between="$rs(8)" :loop="false"
                    :breakpoints="{
                         768: {
                             slidesPerView: 3.5,
-                            spaceBetween: 12
+                            spaceBetween: $rs(12)
                         }
                     }" 
                     class="w-full" @swiper="onSwiperInit" @slide-change="onSlideChange">
 
                     <SwiperSlide v-for="(city, index) in cities" :key="index">
                         <div @click="selectCity(index)"
-                            class="cursor-pointer px-[8px] py-[16px] transition-all"
+                            class="cursor-pointer px-[0.5rem] py-[1rem] transition-all"
                             :class="activeIndex === index
                                  ? 'border-t-[#0043FF] border-t-[2px] bg-[#131416]'
                                  : 'border-t-[#454C5F] border-t-[2px] bg-[#000] '">
                             <div class="flex items-center justify-between mb-2">
                                 <span></span>
-                                <span class="text-[14px]" :class="activeIndex === index ? 'text-[#fff]' : 'text-[#454C5F]'">
+                                <span class="text-[0.875rem]" :class="activeIndex === index ? 'text-[#fff]' : 'text-[#454C5F]'">
                                     0{{ index + 1 }}
                                 </span>
                             </div>
-                            <div class="text-[20px] font-[600]" :class="activeIndex === index ? 'text-[#0043FF]' : 'text-[#fff]'">
+                            <div class="text-[1.25rem] font-[600]" :class="activeIndex === index ? 'text-[#0043FF]' : 'text-[#fff]'">
                                 {{ city.name }}
                             </div>
                         </div>
