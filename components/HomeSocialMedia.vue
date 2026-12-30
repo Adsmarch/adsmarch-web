@@ -4,30 +4,14 @@
     v-motion
     :initial="{ opacity: 0, y: 50 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 800, ease: 'easeOut' } }" 
-    class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-12 md:mb-[7.5rem] px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem] max-w-site mx-auto">
+    class="flex flex-col justify-center items-center gap-3 md:gap-6 mb-12 md:mb-[7.5rem] px-[0.9375rem] md:px-[3rem] lg:px-[4rem] xl:px-[5rem] 2xl:px-[6rem] 3xl:px-[7.5rem] max-w-site mx-auto">
       
       <h2 class="text-[2.5rem] md:text-[2.4rem] lg:text-[3.2rem] xl:text-[4rem] 2xl:text-[4.8rem] 3xl:text-[6rem] font-semibold leading-[1.2]">
         {{ $t('homeSocialMedia.title') }}
       </h2>
-
-      <div class="flex items-start gap-3 xl:gap-6 justify-end">
-        <div class="w-[70%] xl:w-[auto]">
-          <i18n-t 
-            keypath="homeSocialMedia.subtitle" 
-            tag="div" 
-            class="text-[1.75rem] md:text-[1.6rem] lg:text-[2.1331rem] xl:text-[2.6669rem] 2xl:text-[3.2rem] 3xl:text-[4rem] font-semibold leading-[1.2] mb-3"
-          >
-            <template #count>
-              <span class="text-[#0043FF] font-semibold">200+</span>
-            </template>
-          </i18n-t>
-
-          <p class="text-[#0043FF] text-[1.125rem] md:text-[1rem] lg:text-[1.3325rem] xl:text-[1.6669rem] 2xl:text-[2rem] 3xl:text-[2.5rem] font-semibold">
-            {{ $t('homeSocialMedia.tag') }}
-          </p>
-        </div>
-      </div>
-
+      <p class="text-[#0043FF] text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] xl:text-[2.5rem] 3xl:text-[3rem] font-semibold">
+        {{ $t('homeSocialMedia.tag') }}
+      </p>
     </div>
 
     <div class="relative w-full overflow-hidden mask-gradient max-w-site mx-auto">
